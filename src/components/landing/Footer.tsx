@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/guardian-logo.png.asset.json";
 import StoreBadges from "@/components/StoreBadges";
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <img src={logo} alt="Detach Guardian" className="w-7 h-7 rounded-lg" />
+              <img src={logo.url} alt="Detach Guardian" className="w-7 h-7 rounded-lg" />
               <span className="text-lg font-bold">Detach Guardian</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">

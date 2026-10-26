@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/guardian-logo.png.asset.json";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -24,7 +24,7 @@ const Navbar = () => {
     >
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-bold text-base tracking-tight">
-          <img src={logo} alt="Detach Guardian" className="w-6 h-6 rounded-md" />
+          <img src={logo.url} alt="Detach Guardian" className="w-6 h-6 rounded-md" />
           Detach Guardian
         </Link>
 
