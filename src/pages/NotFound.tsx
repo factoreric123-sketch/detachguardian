@@ -10,9 +10,9 @@ const NotFound = () => {
 
     setCanonical(location.pathname || "/404");
     setSocialMeta({
-      title: "Page Not Found (404) | Detach",
+      title: "Page Not Found (404) | Detach Guardian",
       description:
-        "The page you're looking for doesn't exist. Head back to the Detach homepage to learn about the app blocker that helps you reduce screen time.",
+        "The page you're looking for doesn't exist. Head back to the Detach Guardian homepage for iPhone parental controls.",
       path: location.pathname || "/404",
       type: "website",
     });
@@ -29,8 +29,8 @@ const NotFound = () => {
     return () => {
       resetCanonical();
       resetSocialMeta();
-      if (prev) robots!.setAttribute("content", prev);
-      else robots!.remove();
+      if (prev) robots?.setAttribute("content", prev);
+      else robots?.remove();
     };
   }, [location.pathname]);
 

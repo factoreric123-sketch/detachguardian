@@ -1,15 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://getdetach.app/sitemap-pages.xml</loc>
-    <lastmod>2026-04-29</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://getdetach.app/sitemap-blog.xml</loc>
-    <lastmod>2026-04-29</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://getdetach.app/sitemap-images.xml</loc>
-    <lastmod>2026-04-29</lastmod>
-  </sitemap>
-</sitemapindex>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://detach-focus-guardian.lovable.app/sitemap-pages.xml</loc></sitemap></sitemapindex>

@@ -13,9 +13,9 @@ const Contact = () => {
   useEffect(() => {
     setCanonical("/contact");
     setSocialMeta({
-      title: "Contact Us | Detach",
+      title: "Contact Us | Detach Guardian",
       description:
-        "Get in touch with the Detach team for support, partnerships, or questions about the app and Detach card.",
+        "Get in touch with the Detach Guardian team for support, school orders or questions about iPhone screen-time rules.",
       path: "/contact",
       type: "website",
     });
@@ -66,7 +66,7 @@ const Contact = () => {
           <h1 className="text-3xl font-bold">Contact Us</h1>
         </div>
         <p className="text-muted-foreground mb-8">
-          Have a question or feedback? Fill out the form below and we'll get back to you.
+          Have a question about Detach Guardian or ordering for a school? We’ll get back to you.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">

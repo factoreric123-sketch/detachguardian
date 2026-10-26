@@ -1,28 +1,20 @@
-export const SITE = "https://getdetach.app";
-export const APP_STORE_URL = "https://apps.apple.com/us/app/detach-screen-break/id6759267252";
-export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.detach&pli=1";
+export const SITE = "https://detach-focus-guardian.lovable.app";
+export const APP_STORE_URL = "";
+export const GOOGLE_PLAY_URL = "";
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE}${path}`);
 
 export const softwareApplicationSchema = (path: string) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Detach",
-  operatingSystem: ["iOS 17 or later", "Android"],
-  applicationCategory: "HealthApplication",
-  applicationSubCategory: "App Blocker",
+  name: "Detach Guardian",
+  operatingSystem: ["iOS 17 or later"],
+  applicationCategory: "UtilitiesApplication",
+  applicationSubCategory: "Parental Controls",
   description:
-    "Detach is an iPhone and Android app blocker that uses NFC taps to unlock distracting apps, creating physical friction that reduces impulsive phone use.",
+    "Detach Guardian lets adults set screen-time rules on a child’s or student’s iPhone. Rules are behind a six-digit admin code, strict mode is always on, and schedules start blocks automatically.",
   url: abs(path),
-  downloadUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
   brand: { "@type": "Brand", name: "Detach" },
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    url: APP_STORE_URL,
-  },
 });
 
 export const cardProductSchema = () => ({
@@ -30,23 +22,10 @@ export const cardProductSchema = () => ({
   "@type": "Product",
   name: "Detach Card",
   description:
-    "Physical NFC card that ends focus sessions in the Detach app for iPhone and Android. One time purchase, no subscription, free worldwide shipping.",
+    "The physical key that ends a Detach Guardian block early. Keep the Detach card with the adult.",
   brand: { "@type": "Brand", name: "Detach" },
   category: "App Blocker",
   url: `${SITE}/shop`,
-  offers: {
-    "@type": "Offer",
-    price: "9.99",
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    url: `${SITE}/shop`,
-    priceValidUntil: "2027-12-31",
-    shippingDetails: {
-      "@type": "OfferShippingDetails",
-      shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
-      shippingDestination: { "@type": "DefinedRegion", name: "Worldwide" },
-    },
-  },
 });
 
 export const breadcrumbSchema = (items: Array<{ name: string; path: string }>) => ({
@@ -84,9 +63,8 @@ export const howToSchema = ({
   name,
   description,
   totalTime: "PT5M",
-  estimatedCost: { "@type": "MonetaryAmount", currency: "USD", value: "9.99" },
   supply: [{ "@type": "HowToSupply", name: "Detach card" }],
-  tool: [{ "@type": "HowToTool", name: "iPhone running iOS 17 or later or an Android phone" }],
+  tool: [{ "@type": "HowToTool", name: "iPhone running iOS 17 or later" }],
   step: steps.map((s, i) => ({
     "@type": "HowToStep",
     position: i + 1,

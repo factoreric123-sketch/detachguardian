@@ -7,9 +7,9 @@ const Terms = () => {
   useEffect(() => {
     setCanonical("/terms");
     setSocialMeta({
-      title: "Terms & Conditions | Detach",
+      title: "Terms & Conditions | Detach Guardian",
       description:
-        "The terms that apply when you use the Detach app or buy a Detach card.",
+        "The terms that apply when you use the Detach Guardian app or buy a Detach card.",
       path: "/terms",
       type: "website",
     });
@@ -34,7 +34,7 @@ const Terms = () => {
           <section>
             <h2 className="text-xl font-bold mb-3">Acceptance of Terms</h2>
             <p className="text-muted-foreground">
-              By downloading and using Detach, you agree to be bound by these Terms and Conditions.
+              By downloading and using Detach Guardian, you agree to be bound by these Terms and Conditions.
               If you do not agree to these terms, please do not use the app.
             </p>
           </section>
@@ -42,34 +42,30 @@ const Terms = () => {
           <section>
             <h2 className="text-xl font-bold mb-3">Use of the App</h2>
             <p className="text-muted-foreground">
-              Detach is a digital wellness tool that helps you manage screen time by blocking apps and websites
-              during focus sessions. The app uses system-level blocking controls and NFC technology to provide its functionality.
-              You are responsible for your own use of the app and any consequences thereof.
+              Detach Guardian lets parents, guardians and schools set screen-time rules on a child's or student's iPhone.
+              Screen Time permission and iOS 17 or later are required. Adults are responsible for setting the rules and keeping the admin code and Detach card private.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-bold mb-3">Strict Mode</h2>
             <p className="text-muted-foreground">
-              When Strict Mode is enabled, you cannot end a focus session by deleting the app.
-              By enabling Strict Mode, you acknowledge that you are voluntarily restricting your ability to
-              end sessions early. Detach is not responsible for any inconvenience caused by Strict Mode.
+              Strict mode is always on. The app can't be deleted while a block is running.
+              Rules, schedules and modes are protected by a six-digit admin code.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-3">Emergency Overrides</h2>
+            <h2 className="text-xl font-bold mb-3">Ending a Block</h2>
             <p className="text-muted-foreground">
-              Emergency overrides allow you to end a session without tapping your NFC tag.
-              These are limited in number and intended only for genuine emergencies.
-              Misuse of emergency overrides is at your own discretion and responsibility.
+              A block ends when its schedule ends, when an adult ends it from Admin, or early with the Detach card or the Detach Guardian QR code. There are no emergency unlocks.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-bold mb-3">Disclaimer</h2>
             <p className="text-muted-foreground">
-              Detach is provided "as is" without warranty of any kind. We do not guarantee that the app will
+              Detach Guardian is provided "as is" without warranty of any kind. We do not guarantee that the app will
               be error-free or uninterrupted. We are not responsible for any damages arising from the use of
               the app, including but not limited to missed communications during focus sessions.
             </p>

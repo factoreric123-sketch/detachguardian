@@ -1,4 +1,4 @@
-const SITE = "https://getdetach.app";
+const SITE = "https://detach-focus-guardian.lovable.app";
 
 const toAbsoluteUrl = (input: string): string => {
   if (!input) return `${SITE}/`;
@@ -37,9 +37,9 @@ const setMeta = (selector: string, attr: "name" | "property", key: string, conte
 };
 
 const DEFAULTS = {
-  title: "Detach App Blocker – Block Social Media & Reduce Screen Time",
+  title: "Detach Guardian – Screen Time Rules Kids Can't Undo",
   description:
-    "Detach is an app blocker for iPhone and Android that helps reduce screen time by blocking social media and distracting apps.",
+    "Parental controls for iPhone that hold. Block apps, games and adult sites, run school and bedtime schedules, and end blocks only with the Detach card.",
   type: "website" as const,
   url: `${SITE}/`,
 };

@@ -1,85 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://getdetach.app/</loc>
-    <lastmod>2026-04-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/shop</loc>
-    <lastmod>2026-04-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/detach-app</loc>
-    <lastmod>2026-04-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/detach-app-blocker-facts</loc>
-    <lastmod>2026-07-22</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/reviews</loc>
-    <lastmod>2026-05-31</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/life-in-dots</loc>
-    <lastmod>2026-05-31</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/blog</loc>
-    <lastmod>2026-04-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/contact</loc>
-    <lastmod>2026-04-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/privacy-policy</loc>
-    <lastmod>2026-03-04</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/terms</loc>
-    <lastmod>2026-03-04</lastmod>
-  </url>
-
-
-  <url>
-    <loc>https://getdetach.app/nfc-app-blocker</loc>
-    <lastmod>2026-08-07</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/compare</loc>
-    <lastmod>2026-08-07</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/detach-vs-brick</loc>
-    <lastmod>2026-08-07</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/brick-alternative</loc>
-    <lastmod>2026-08-07</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/how-nfc-focus-apps-work</loc>
-    <lastmod>2026-08-07</lastmod>
-  </url>
-
-  <url>
-    <loc>https://getdetach.app/detach-faq</loc>
-    <lastmod>2026-08-16</lastmod>
-  </url>
-
+  <url><loc>https://detach-focus-guardian.lovable.app/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://detach-focus-guardian.lovable.app/shop</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://detach-focus-guardian.lovable.app/detach-faq</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://detach-focus-guardian.lovable.app/contact</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://detach-focus-guardian.lovable.app/detach-guardian-privacy-policy</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://detach-focus-guardian.lovable.app/terms</loc><lastmod>2026-10-26</lastmod></url>
 </urlset>
