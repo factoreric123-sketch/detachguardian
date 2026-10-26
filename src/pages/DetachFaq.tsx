@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     "question": "How much is it?",
-    "answer": "App: [APP PRICE]. Card: [CARD PRICE]."
+    "answer": "App: [APP PRICE]. Card: $9.99. Optional magnet: $2."
   },
   {
     "question": "Is it the same as Detach?",
@@ -126,7 +126,7 @@ const DetachFaq = () => {
           <section className="text-center glass-card p-10">
             <h2 className="text-2xl font-bold mb-3">Ready to set up Detach Guardian?</h2>
             <p className="text-muted-foreground mb-6">
-              App: [APP PRICE]. Card: [CARD PRICE]. [APP PRICING MODEL]
+              App: [APP PRICE]. Card: $9.99. [APP PRICING MODEL]
             </p>
             <div className="flex flex-col items-center justify-center gap-4">
               <StoreBadges className="justify-center" />

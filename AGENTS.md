@@ -3,5 +3,6 @@
 - Keep Guardian legal content in its own route component, separate from the main Detach privacy policy, so the two products' disclosures remain independent.
 - Serve only Guardian-reviewed pages from the remix router and discovery files; keep legacy Detach source unmounted so old-product claims cannot appear as Guardian content.
 - Omit structured-data prices and download URLs until Guardian values are confirmed; visible brackets are not valid commerce metadata.
+- Use shared commerce constants for card metadata and displayed quantity/magnet totals so confirmed prices stay consistent.
 - Keep existing checkout and email services unchanged during the content-only conversion; do not display legacy Detach QR activation instructions as Guardian instructions.
 - Assign confirmation order numbers through the service-role-only `get_or_create_order_number` RPC keyed by Stripe checkout session in both confirmation send paths; a unique nullable confirmation code and per-session transaction lock keep new random numbers collision-safe and retry-stable while preserving historical identity-based numbers privately.

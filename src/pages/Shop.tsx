@@ -8,6 +8,9 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import AppScreenshots from "@/components/shop/AppScreenshots";
 import nfcDevice from "@/assets/nfc-device.jpg";
+import magnetFridge from "@/assets/magnet-fridge.jpg.asset.json";
+import { Checkbox } from "@/components/ui/checkbox";
+import { orderTotal } from "@/lib/commerce";
 import { cardProductSchema } from "@/lib/schema";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 
@@ -212,7 +215,7 @@ const Shop = () => {
               </p>
 
               <div className="mb-5 flex items-baseline gap-3">
-                <span className="text-5xl font-black tracking-tight">[CARD PRICE]</span>
+                <span className="text-5xl font-black tracking-tight">$9.99</span>
                 <span className="text-sm text-muted-foreground">One-time purchase</span>
               </div>
 
@@ -253,7 +256,19 @@ const Shop = () => {
                 </div>
               </div>
 
-              <p className="text-sm text-muted-foreground mb-6">[KEEP MAGNET? Y/N]</p>
+              <label className="w-full flex items-center gap-3 text-left border border-foreground/40 rounded-2xl px-4 py-4 mb-6 cursor-pointer">
+                <Checkbox
+                  checked={addMagnet}
+                  onCheckedChange={(checked) => setAddMagnet(checked === true)}
+                  aria-label="Add a Magnet · $2"
+                  className="w-5 h-5 shrink-0 rounded-md border-foreground/40 data-[state=checked]:bg-foreground data-[state=checked]:text-background data-[state=checked]:border-foreground"
+                />
+                <span className="flex-1">
+                  <span className="block text-sm font-semibold">Add a Magnet · $2</span>
+                  <span className="block text-xs text-muted-foreground mt-0.5">Put it on your fridge.</span>
+                </span>
+                <img src={magnetFridge.url} onError={(event) => { const image = event.currentTarget; if (!image.dataset.fallback) { image.dataset.fallback = "true"; image.src = "https://getdetach.app/__l5e/assets-v1/7eb8cbc8-0122-49dd-a7c6-330ec99e0cd4/magnet-fridge.jpg"; } }} alt="Detach card magnet on a stainless steel fridge" className="ml-auto shrink-0 w-28 h-[72px] object-cover rounded-lg border border-border/40" loading="lazy" />
+              </label>
 
               {/* Buy Button */}
               <button
@@ -264,7 +279,7 @@ const Shop = () => {
                 <ShoppingBag className="w-4.5 h-4.5" />
                 {loading
                   ? "Redirecting…"
-                  : "Buy Now · [CARD PRICE]"}
+                  : `Buy Now · $${orderTotal(quantity, addMagnet)}`}
               </button>
 
               <div className="mt-4 flex items-center justify-center gap-x-8 gap-y-3">

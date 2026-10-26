@@ -43,7 +43,7 @@ const Product = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="mb-8">
-              <span className="text-5xl font-black tracking-tight">[CARD PRICE]</span>
+              <span className="text-5xl font-black tracking-tight">$9.99</span>
               <p className="text-muted-foreground text-sm mt-2">The key that ends a block early. Keep it with the adult, not the child.</p>
             </div>
 
@@ -54,7 +54,7 @@ const Product = () => {
                   "Works with iPhone (iOS 17+)",
                   "Card Lock: link the app to this exact card",
                   "30-day 100% money-back guarantee",
-                  "[KEEP MAGNET? Y/N]",
+                  "Add a magnet for $2",
                 ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-foreground/40 shrink-0" />
