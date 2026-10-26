@@ -3,21 +3,21 @@ import { motion } from "framer-motion";
 const practices = [
   {
     number: "1",
-    title: "Own your morning",
+    title: "Keep the card with the adult",
     description:
-      "Schedule Detach to start before you wake up. Don't end the session for 1–2 hours after you wake up. It sets the tone for your entire day. You don't want to spike your dopamine first thing in the morning.",
+      "The card ends a block early. If the child can reach it, so can the rule.",
   },
   {
     number: "2",
-    title: "No way out",
+    title: "Use schedules, not arguments",
     description:
-      "Leaving the house? Activate Detach and leave the card at home. No card means no way out.",
+      "Set school hours and bedtime once. Blocks start on their own, every day.",
   },
   {
     number: "3",
-    title: "Shut it down at night",
+    title: "Keep the admin code private",
     description:
-      "Activate Detach before bed and leave the card outside your room. Let your brain turn off.",
+      "Anyone with the code can change the rules. Don't write it down near the phone.",
   },
 ];
 
@@ -32,10 +32,10 @@ const BestPractices = () => {
           viewport={{ once: true }}
           className="mb-10"
         >
-          <p className="section-label mb-3">Best practices</p>
+          <p className="section-label mb-3">Practical tips</p>
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
-            Get the most{" "}
-            <span className="text-gradient">out of it.</span>
+            Tips for parents{" "}
+            <span className="text-gradient">and schools</span>
           </h2>
         </motion.div>
 

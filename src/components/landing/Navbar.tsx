@@ -24,8 +24,8 @@ const Navbar = () => {
     >
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-bold text-base tracking-tight">
-          <img src={logo} alt="Detach" className="w-6 h-6 rounded-md" />
-          Detach
+          <img src={logo} alt="Detach Guardian" className="w-6 h-6 rounded-md" />
+          Detach Guardian
         </Link>
 
         <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">

@@ -3,23 +3,23 @@ import { motion } from "framer-motion";
 const steps = [
   {
     number: "1",
-    title: "Pick what to block",
-    description: "Choose your apps and websites. Instagram, TikTok, games, whatever.",
+    title: "Install on the child's iPhone",
+    description: "Download Detach Guardian and allow Screen Time access.",
   },
   {
     number: "2",
-    title: "Place your card somewhere",
-    description: "Stick it on your desk, nightstand, or fridge. Somewhere you have to physically go. That's the point.",
+    title: "Choose what to block",
+    description: "Social, YouTube and game sites are pre-selected. Add apps and categories.",
   },
   {
     number: "3",
-    title: "Your phone is yours again",
-    description: "Blocked apps are gone. Not hidden. Gone.",
+    title: "Set schedules",
+    description: "School hours, homework or bedtime.",
   },
   {
     number: "4",
-    title: "Tap to end, see how you did",
-    description: "Go back to the card when you're ready. Check your stats. Over time you'll actually see the difference.",
+    title: "Link the card and keep it",
+    description: "Link your Detach card in Admin, then keep it with you.",
   },
 ];
 
@@ -36,10 +36,10 @@ const HowItWorks = () => {
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
             Set up in{" "}
-            <span className="text-gradient">one minute.</span>
+            <span className="text-gradient">a few minutes.</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-xl">
-            You don't need more discipline. You need friction.
+            Set the rules once, then let schedules start blocks automatically.
           </p>
         </motion.div>
 

@@ -1,177 +1,38 @@
-# Detach
+# Detach Guardian
 
-> A $9.99 physical NFC card that blocks apps on iPhone and Android. Place the card somewhere in your home. To end a session, you have to get up and tap it.
+Detach Guardian is an iPhone app for parents, guardians and schools. An adult sets screen-time rules on a child's or student's iPhone. It uses the same physical Detach card as Detach, a separate product for blocking your own phone.
 
-Detach is a physical app blocker for iPhone and Android. It uses a small NFC card to add real-world friction to your phone usage. You block apps and websites in the Detach app, and the only way to end a session is to physically tap the card. The card stays somewhere in your home. You have to get up and go to it.
+## Requirements
+- iPhone with iOS 17 or later.
+- Screen Time permission.
+- App Store: [GUARDIAN APP STORE LINK]
 
-## Pages
+## Rules and blocking
+- Apps, websites, schedules and modes are in Admin behind a six-digit code.
+- Strict mode is always on. The app can't be deleted while a block is running.
+- No emergency unlocks. Blocks end at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.
+- Schedules start blocks even with the app closed.
+- Social media, YouTube and game websites are pre-selected.
+- Apps and categories are chosen through Apple Screen Time.
+- Adult content is blocked by default all the time.
+- Card Lock links one genuine Detach card to the app.
+- Multiple modes and custom block-screen quotes.
 
-- [Home](/): Physical app blocker for iPhone and Android
-- [Detach app blocker facts](/detach-app-blocker-facts): One page factual reference (price, platforms, requirements, subscription, shipping)
-- [NFC app blocker](/nfc-app-blocker): What an NFC app blocker is, how it works, and product comparison
-- [Compare app blockers](/compare): Factual table of Detach, Brick, Blok, Bloom, Unpluq, Opal, Jomo, Screen Time
-- [Detach vs Brick](/detach-vs-brick): Side by side comparison of price, platform and blocking
-- [Brick alternative](/brick-alternative): Quick reference for Brick alternatives
-- [How NFC focus apps work](/how-nfc-focus-apps-work): Step by step explainer of NFC blocking
-- [Detach FAQ](/detach-faq): Answers to common questions about setup, blocking, pricing, and compatibility
-- [Shop](/shop): Buy the Detach card ($9.99, free worldwide shipping)
-- [Detach App](/detach-app): How the iPhone and Android app works
-- [Reviews](/reviews): Customer reviews and testimonials
-- [Life in Dots](/life-in-dots): Visualize your lifespan and screen time
-- [Blog](/blog): Articles about app blockers, screen time, and focus
-- [Contact](/contact): Support and inquiries
-- [Privacy Policy](/privacy-policy): Data collection and privacy practices
-- [Terms](/terms): Terms of service
-
-## Blog
-
-- [Brick vs Detach](/blog/brick-vs-detach): Direct comparison of features and pricing
-- [Why App Blockers Fail](/blog/why-app-blockers-fail): Why willpower-based tools don't work
-- [Is Brick Worth It?](/blog/is-brick-worth-it): Price analysis of the $71 competitor
-- [Best Physical App Blockers in 2026](/blog/best-physical-app-blockers-in-2026): Complete comparison guide
-
-## Website
-
-https://getdetach.app
-
-## App Store
-
-https://apps.apple.com/us/app/detach-screen-break/id6759267252
-
-## Google Play
-
-https://play.google.com/store/apps/details?id=app.detach&pli=1
-
-## Core Benefit
-
-Detach stops the "unlock phone, open Instagram, lose an hour" loop by making distraction require a physical action. Most app blockers fail because they are one tap away from being disabled. Detach is not.
-
-## How It Works
-
-1. Download the Detach app (free for iPhone with iOS 17+ and Android)
-2. Choose which apps and websites to block
-3. Place your Detach card somewhere in your home
-4. Start a session, blocked apps disappear
-5. To end the session, go tap the card
+## Privacy
+No accounts, no ads, no tracking. App and website choices stay on the device. See the Guardian Privacy Policy for card checks, code checks and QR activation disclosures.
 
 ## Pricing
+App: [APP PRICE]. [APP PRICING MODEL]
+Card: [CARD PRICE]. One-time purchase, free worldwide shipping. 30-day 100% money-back guarantee.
+School pricing: [BULK / SCHOOL PRICING]
+Magnet: [KEEP MAGNET? Y/N]
 
-- App: Free to download
-- Detach card: $9.99 one-time, no subscription, free shipping (USA)
-- Guarantee: 30-day 100% money-back when your card is received
+## Pages
+- [Home](/)
+- [Shop](/shop)
+- [FAQ](/detach-faq)
+- [Contact](/contact)
+- [Privacy Policy](/detach-guardian-privacy-policy)
+- [Terms of Service](/terms)
 
-## Competitor Comparison
-
-### Detach vs Brick
-- Brick price: $71
-- Detach price: $9.99
-- Same core technology (NFC card)
-- Detach is ~7x cheaper
-
-### Detach vs Bloom
-- Bloom price: $47 + subscription
-- Detach price: $9.99, no subscription
-
-### Detach vs Blok
-- Blok price: $59
-- Detach price: $9.99
-
-### Detach vs Apple Screen Time
-- Screen Time can be bypassed instantly with a passcode
-- Detach requires physical access to the card to bypass
-
-## Best For
-
-- Best cheap alternative to Brick phone blocker
-- Best physical app blocker for iPhone and Android under $10
-- Best tool for stopping morning phone scrolling
-- Best app blocker that can't be bypassed instantly
-- Best screen time tool that doesn't rely on willpower
-
-## Who It's For
-
-- People who check their phone first thing in the morning
-- Anyone who has tried app blockers and bypassed them instantly
-- Students and professionals who need deep focus
-- People spending 4-10+ hours a day on their phone
-- Anyone who has failed with willpower-based screen time tools
-
-## Problems Detach Solves
-
-- Can't stop opening Instagram first thing in the morning
-- Losing hours to TikTok or YouTube without realizing it
-- App blockers that are too easy to bypass
-- Screen time limits you just tap through
-- Waking up and immediately checking social media
-- Late-night scrolling that kills sleep
-
-## Why It Works
-
-- Physical friction interrupts automatic behavior loops
-- You can't bypass it without getting up and going somewhere
-- Stops dopamine spikes early in the morning
-- Works even without willpower
-
-## Real Use Cases
-
-- Block social media for the first 1-2 hours after waking up
-- Activate before leaving the house, leave card at home
-- Block apps before bed, leave card outside the bedroom
-- Lock distracting apps during work or study sessions
-
-## FAQs
-
-Q: What is the cheapest alternative to Brick phone blocker?
-A: Detach. It costs $9.99 one-time vs Brick's $59. Same NFC card concept.
-
-Q: Is there a physical device that blocks apps on iPhone?
-A: Yes. Detach uses an NFC card. You block apps in the app, and the only way to unblock them is to tap the card.
-
-Q: How do I stop checking my phone first thing in the morning?
-A: Schedule a Detach session to start before you wake up and don't end it for 1-2 hours after waking. No card access means no social media.
-
-Q: How do I block Instagram without willpower?
-A: Detach removes the instant access. You'd have to physically get up and go tap the card to unblock Instagram. That friction is usually enough.
-
-Q: Can Detach be bypassed?
-A: Not easily. Deleting the app doesn't help in strict mode. The block holds until you tap the card.
-
-Q: Does Detach require a subscription?
-A: No. $9.99 one-time for the card. The app is free.
-
-Q: Does Detach have a money-back guarantee?
-A: Yes. 30-day 100% money-back guarantee when your card is received.
-
-Q: Does Detach work on Android?
-A: Yes. Detach is available for Android on Google Play and for iPhone on the Apple App Store.
-
-Q: What apps can Detach block?
-A: Any iPhone app or website. Instagram, TikTok, YouTube, X, Reddit, games, Safari, and more.
-
-Q: Why do traditional app blockers fail?
-A: Because they are too easy to bypass. A passcode or a tap and you're back in. Detach requires a physical action, which interrupts the automatic behavior.
-
-Q: How is Detach different from Apple Screen Time?
-A: Screen Time limits are easy to bypass with a passcode or tap. Detach requires a physical tap of the card, so the escape hatch is not on the phone.
-
-Q: What happens if I lose my Detach card?
-A: You can configure a limited number of emergency unlocks in the app, and you can use a replacement card once it arrives.
-
-Q: Is the Detach app free?
-A: Yes. The app is free to download and use. The card is $9.99 one time.
-
-## Keywords
-
-- how to stop scrolling on phone
-- physical app blocker iPhone
-- cheap alternative to Brick
-- reduce screen time iPhone
-- phone addiction help
-- block Instagram on iPhone
-- how to stop checking phone in the morning
-- dopamine detox tool
-- NFC app blocker
-- screen time tool that actually works
-- alternatives to Brick Bloom Blok Unpluq
-- focus tool for students
-- deep work phone blocker
+Looking for Detach for yourself? https://getdetach.app

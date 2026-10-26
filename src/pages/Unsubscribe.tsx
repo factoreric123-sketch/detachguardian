@@ -13,9 +13,9 @@ const Unsubscribe = () => {
   useEffect(() => {
     setCanonical("/unsubscribe");
     setSocialMeta({
-      title: "Email Preferences | Detach",
+      title: "Email Preferences | Detach Guardian",
       description:
-        "Manage your Detach email preferences and unsubscribe from future Detach emails using your secure unsubscribe link.",
+        "Manage your Detach Guardian email preferences using your secure unsubscribe link.",
       path: "/unsubscribe",
       type: "website",
     });
@@ -31,8 +31,8 @@ const Unsubscribe = () => {
     return () => {
       resetCanonical();
       resetSocialMeta();
-      if (prev) robots!.setAttribute("content", prev);
-      else robots!.remove();
+      if (prev) robots?.setAttribute("content", prev);
+      else robots?.remove();
     };
   }, []);
 

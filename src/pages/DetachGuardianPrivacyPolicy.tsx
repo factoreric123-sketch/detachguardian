@@ -54,7 +54,7 @@ const DetachGuardianPrivacyPolicy = () => {
   useEffect(() => {
     setCanonical("/detach-guardian-privacy-policy");
     setSocialMeta({
-      title: "Detach Guardian Privacy Policy | Detach",
+      title: "Privacy Policy | Detach Guardian",
       description: "How Detach Guardian handles data on students’ devices, including on-device storage, card checks, QR activation, and deletion requests.",
       path: "/detach-guardian-privacy-policy",
     });

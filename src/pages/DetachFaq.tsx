@@ -13,82 +13,58 @@ const PATH = "/detach-faq";
 
 const faqs = [
   {
-    question: "How is Detach different from Apple Screen Time?",
-    answer:
-      "Screen Time limits are easy to bypass. A tap on 'ignore limit' or a passcode you already know and you are back in. Detach creates physical separation. Blocked apps stay blocked until you tap the Detach card, which you keep somewhere outside easy reach. That physical step is what makes the habit stick.",
+    "question": "What is Detach Guardian?",
+    "answer": "Parental controls for iPhone. An adult sets which apps and websites are blocked and when, and the child can't change it."
   },
   {
-    question: "Can’t I just delete the app or find a workaround?",
-    answer:
-      "We built Detach with Strict Mode for exactly this. In Strict Mode, which is optional, you can not delete the app when a detach session is active.",
+    "question": "Who is it for?",
+    "answer": "Parents, guardians and schools."
   },
   {
-    question: "What’s included with a Detach purchase?",
-    answer:
-      "Your purchase includes the physical Detach card and full access to the Detach app for iPhone and Android. No subscriptions, no extra fees. Buy once, use forever.",
+    "question": "Can my child delete the app or turn it off?",
+    "answer": "Not during a block: strict mode is always on, so the app can't be deleted while a block is running. All settings are behind the admin code."
   },
   {
-    question: "Does Detach ship internationally?",
-    answer: "Yes. We ship worldwide and shipping is free.",
+    "question": "How does a block end?",
+    "answer": "When its schedule ends, when an adult ends it in the Admin area, or early with the Detach card or the Detach Guardian QR code. There are no emergency unlocks."
   },
   {
-    question: "Is my phone compatible with Detach?",
-    answer:
-      "Detach works with Android phones and iPhones running iOS 17.0 or later. The Detach card needs a phone with an NFC reader. Most Android phones have one, but if yours doesn't, you can use a printable QR code instead: email us at getdetach@gmail.com and we'll send you one.",
+    "question": "What can I block?",
+    "answer": "Any apps or app categories through Apple's Screen Time, plus websites. Social media, YouTube and game websites are pre-selected, and adult content is blocked by default."
   },
   {
-    question: "Is Detach available on Android?",
-    answer:
-      "Yes. Detach is available for Android on Google Play. Keep in mind the card works with your phone's NFC reader, so make sure your Android has NFC. If it doesn't, email us at getdetach@gmail.com and we'll send you a printable QR code you can scan with your camera instead of tapping the card.",
+    "question": "Is my phone compatible?",
+    "answer": "iPhone with iOS 17 or later. Requires Screen Time permission."
   },
   {
-    question: "What can I block with Detach?",
-    answer:
-      "You can block apps and selected websites on iPhone and Android.",
+    "question": "What if the card is lost?",
+    "answer": "[YOUR ANSWER: replacement card / admin can end blocks from Admin meanwhile]."
   },
   {
-    question: "How many apps can I block with Detach?",
-    answer:
-      "On iPhone, you can block up to 50 apps per configuration because of Apple's limit. Android limits may differ.",
+    "question": "Does it work for a whole class or school?",
+    "answer": "[YOUR ANSWER / BULK OPTIONS]."
   },
   {
-    question: "What happens if I lose my Detach card?",
-    answer:
-      "Accidents happen. You can configure a limited number of emergency unlocks in the app so you are not permanently locked out. If you run out of emergency unlocks and you are also in strict mode, please reach out to us and we will help disable Detach.",
+    "question": "Does Detach Guardian collect data?",
+    "answer": "No accounts, no ads, no tracking. App choices stay on the device. See the Privacy Policy."
   },
   {
-    question: "Does Detach track your data?",
-    answer:
-      "No. Your blocking information and session history are stored locally on your phone. Detach cannot see or access your block lists or session data.",
+    "question": "How much is it?",
+    "answer": "App: [APP PRICE]. Card: [CARD PRICE]."
   },
   {
-    question: "How do I set up Detach?",
-    answer:
-      "1. Download the free Detach app from the App Store or Google Play. 2. Grant the requested blocking permission. 3. Choose the apps and websites to block. 4. Start a session. 5. Scan your Detach card to stop a session.",
-  },
-  {
-    question: "Can I block apps without my card?",
-    answer: "Yes. You can start a focus session manually from the app without the card.",
-  },
-  {
-    question: "Can I block websites?",
-    answer:
-      "Yes. You can block selected websites.",
-  },
-  {
-    question: "Is the app free?",
-    answer:
-      "Yes. The Detach app is free to download and use. There are no hidden fees or subscriptions. The only purchase is the Detach card, which is $9.99 one time.",
-  },
+    "question": "Is it the same as Detach?",
+    "answer": "Same card, different purpose: Detach is for blocking your own phone. Guardian is for adults setting rules on a child's or student's phone."
+  }
 ];
 
 const DetachFaq = () => {
   useEffect(() => {
     setCanonical(PATH);
     setSocialMeta({
-      title: "Detach FAQ – Pricing, Compatibility, Blocking, and Setup",
+      title: "Detach Guardian FAQ | Setup, Rules and Compatibility",
       description:
-      "Answers to the most common Detach questions: strict mode, blocking, iPhone and Android compatibility, shipping, and setup.",
+      "Answers for parents and schools about Detach Guardian, admin rules, schedules, iPhone compatibility and the Detach card.",
       path: PATH,
       type: "website",
     });
@@ -116,10 +92,9 @@ const DetachFaq = () => {
         <div className="max-w-3xl mx-auto">
           <Breadcrumbs current="FAQ" />
 
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Detach FAQ</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Detach Guardian FAQ</h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            Quick answers about how Detach works, what it costs, and what makes it different from
-            software-only app blockers.
+            Quick answers about setting screen-time rules on a child’s or student’s iPhone.
           </p>
 
           <section className="mb-12">
@@ -129,7 +104,12 @@ const DetachFaq = () => {
                   <AccordionTrigger className="text-left font-semibold hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
+                  <AccordionContent className="text-muted-foreground">
+                    {faq.answer}
+                    {faq.question === "Does Detach Guardian collect data?" && (
+                      <Link to="/detach-guardian-privacy-policy" className="text-foreground underline ml-1">Privacy Policy</Link>
+                    )}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -138,31 +118,15 @@ const DetachFaq = () => {
           <section className="mb-10">
             <h2 className="text-2xl font-semibold mb-3">Still have questions?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Visit the product facts page for a one-page technical reference, or reach out directly.
+              Contact us for help with Detach Guardian or school orders.
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground leading-relaxed">
-              <li>
-                <Link to="/detach-app-blocker-facts" className="text-foreground underline underline-offset-2">
-                  Detach product facts
-                </Link>
-              </li>
-              <li>
-                <Link to="/compare" className="text-foreground underline underline-offset-2">
-                  Compare app blockers
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-foreground underline underline-offset-2">
-                  Contact support
-                </Link>
-              </li>
-            </ul>
+            <Link to="/contact" className="text-foreground underline underline-offset-2">Contact support</Link>
           </section>
 
           <section className="text-center glass-card p-10">
-            <h2 className="text-2xl font-bold mb-3">Ready to try Detach?</h2>
+            <h2 className="text-2xl font-bold mb-3">Ready to set up Detach Guardian?</h2>
             <p className="text-muted-foreground mb-6">
-              Download the free app and buy the $9.99 card when you are ready.
+              App: [APP PRICE]. Card: [CARD PRICE]. [APP PRICING MODEL]
             </p>
             <div className="flex flex-col items-center justify-center gap-4">
               <StoreBadges className="justify-center" />

@@ -3,15 +3,15 @@ import { Check, X } from "lucide-react";
 
 type CellValue = true | false | string;
 
-const columns = ["Detach", "Apple Screen Time", "Flip Phone"];
+const columns = ["Detach Guardian", "Apple Screen Time alone"];
 
-const features: { label: string; values: [CellValue, CellValue, CellValue] }[] = [
-  { label: "Physical barrier", values: [true, false, true] },
-  { label: "No bypass", values: [true, false, true] },
-  { label: "Custom modes", values: [true, true, false] },
-  { label: "Keep essentials", values: [true, "Limited", false] },
-  { label: "Track focus", values: [true, true, false] },
-  { label: "No subscription", values: [true, true, false] },
+const features: { label: string; values: [CellValue, CellValue] }[] = [
+  { label: "Rules behind an admin code", values: [true, true] },
+  { label: "Can’t delete the app mid-block", values: [true, false] },
+  { label: "Physical card needed to end a block early", values: [true, false] },
+  { label: "No emergency unlocks or ask for more time", values: [true, false] },
+  { label: "Automatic schedules", values: [true, true] },
+  { label: "Adult websites blocked by default", values: [true, false] },
 ];
 
 const CellContent = ({ value }: { value: CellValue }) => {
@@ -31,8 +31,8 @@ const WhyDetach = () => {
           className="mb-12 text-center"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            Why Detach{" "}
-            <span className="text-gradient">works better</span>
+            Why Guardian{" "}
+            <span className="text-gradient">holds</span>
           </h2>
         </motion.div>
 

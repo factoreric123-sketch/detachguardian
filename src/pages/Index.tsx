@@ -13,40 +13,11 @@ import BestPractices from "@/components/landing/BestPractices";
 import Privacy from "@/components/landing/Privacy";
 import Reality from "@/components/landing/Reality";
 import Footer from "@/components/landing/Footer";
-import LifeInDots from "@/components/LifeInDots";
-import { setCanonical } from "@/lib/canonical";
+import { softwareApplicationSchema } from "@/lib/schema";
+import { setCanonical, setSocialMeta } from "@/lib/canonical";
 
 const Index = () => {
   const { hash } = useLocation();
-  const softwareApplicationSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Detach",
-    applicationCategory: "ProductivityApplication",
-    operatingSystem: ["iOS 17 or later", "Android"],
-    description:
-      "Detach is an iPhone and Android app blocker that uses a physical NFC card to block distracting apps until you tap to end the session.",
-    url: "https://getdetach.app/",
-    downloadUrl: [
-      "https://apps.apple.com/us/app/detach-screen-break/id6759267252",
-      "https://play.google.com/store/apps/details?id=app.detach&pli=1",
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: "127",
-      bestRating: "5",
-      worstRating: "1",
-    },
-    offers: {
-      "@type": "Offer",
-      price: "10",
-      priceCurrency: "USD",
-      url: "https://getdetach.app/shop",
-      availability: "https://schema.org/InStock",
-    },
-  };
-
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -60,6 +31,7 @@ const Index = () => {
 
   useEffect(() => {
     setCanonical("/");
+    setSocialMeta({ title: "Detach Guardian – Screen Time Rules Kids Can’t Undo", description: "Parental controls for iPhone that hold. Block apps, games and adult sites, run school and bedtime schedules, and end blocks only with the Detach card.", path: "/" });
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
@@ -71,19 +43,17 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema("/")) }}
       />
       <Navbar />
       <Hero />
       <Comparison />
       <Product />
-      <AppScreenshots />
       <Reality />
       <WhyDetach />
       <BestPractices />
       <Features />
       <HowItWorks />
-      <LifeInDots />
       <Footer />
     </div>
   );

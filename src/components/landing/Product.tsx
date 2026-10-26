@@ -43,17 +43,18 @@ const Product = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="mb-8">
-              <span className="text-5xl font-black tracking-tight">$9.99</span>
-              <p className="text-muted-foreground text-sm mt-2">One-time. No subscription. Free shipping worldwide.</p>
+              <span className="text-5xl font-black tracking-tight">[CARD PRICE]</span>
+              <p className="text-muted-foreground text-sm mt-2">The key that ends a block early. Keep it with the adult, not the child.</p>
             </div>
 
+            <p className="text-sm text-muted-foreground mb-4">Ordering for a class or school? [BULK / SCHOOL PRICING].</p>
             <div className="space-y-3 mb-10">
                 {[
-                  "Soft-touch matte finish",
-                  "No battery, no charging, ever",
-                  "Works with iPhone (iOS 17+) and Android",
+                  "No battery, no charging",
+                  "Works with iPhone (iOS 17+)",
+                  "Card Lock: link the app to this exact card",
                   "30-day 100% money-back guarantee",
-                  "Add a magnet for $2",
+                  "[KEEP MAGNET? Y/N]",
                 ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-foreground/40 shrink-0" />
@@ -66,7 +67,7 @@ const Product = () => {
               href="/shop"
               className="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded-full font-semibold text-base hover:bg-white/90 transition-colors duration-150 cursor-pointer shadow-[0_0_25px_rgba(255,255,255,0.12)]"
             >
-              Order Now
+              Order the card
             </a>
 
           </motion.div>
