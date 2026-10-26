@@ -1,11 +1,11 @@
 {
+  "version": 1,
   "asset_id": "2480f820-003e-476e-b43f-4aab25fee564",
-  "content_type": "image/webp",
-  "created_at": "2026-10-19T02:43:20Z",
-  "original_filename": "06-shield-real.png",
-  "project_id": "ba27b3bb-ff2c-4ff1-9b4a-01301fd88102",
-  "r2_key": "a/v1/ba27b3bb-ff2c-4ff1-9b4a-01301fd88102/2480f820-003e-476e-b43f-4aab25fee564/06-shield-real.png",
-  "size": 20888,
+  "project_id": "f27795d6-7639-412e-8146-a47983d4fa70",
   "url": "/__l5e/assets-v1/2480f820-003e-476e-b43f-4aab25fee564/06-shield-real.png",
-  "version": 1
+  "r2_key": "a/v1/f27795d6-7639-412e-8146-a47983d4fa70/2480f820-003e-476e-b43f-4aab25fee564/06-shield-real.png",
+  "original_filename": "06-shield-real.png",
+  "size": 20888,
+  "content_type": "image/webp",
+  "created_at": "2026-10-19T02:43:20Z"
 }
