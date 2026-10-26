@@ -1,36 +1,36 @@
 import { motion } from "framer-motion";
-import { Layers, Calendar, Lock, AlertTriangle, BarChart3, BadgeDollarSign } from "lucide-react";
+import { KeyRound, Calendar, Lock, ShieldCheck, CreditCard, Unlock } from "lucide-react";
 
 const secondary = [
   {
-    icon: Layers,
-    title: "Different modes",
-    description: "Work, sleep, deep focus. Each blocks different apps on its own schedule.",
+    icon: KeyRound,
+    title: "Admin code",
+    description: "Rules, schedules and modes are behind a 6-digit code.",
   },
   {
     icon: Calendar,
     title: "Scheduled blocking",
-    description: "Sessions start automatically. No willpower needed to even begin.",
+    description: "School hours, homework, bedtime. Starts automatically.",
   },
   {
     icon: Lock,
-    title: "Strict mode",
-    description: "Deleting the app won't help. The block holds until you physically tap out.",
+    title: "Strict mode, always on",
+    description: "The app can't be deleted while a block is running.",
   },
   {
-    icon: AlertTriangle,
-    title: "Emergency Unlocks",
-    description: "Choose how many unlocks you get and how often they reset. You decide how strict you want it.",
+    icon: ShieldCheck,
+    title: "Adult content filter",
+    description: "On by default. Works all the time.",
   },
   {
-    icon: BarChart3,
-    title: "Progress stats",
-    description: "See how much time you've actually spent away from your phone.",
+    icon: CreditCard,
+    title: "Card Lock",
+    description: "Only your Detach card works with this phone.",
   },
   {
-    icon: BadgeDollarSign,
-    title: "No subscription",
-    description: "Pay once. $9.99 and it's yours forever. No monthly fee, ever.",
+    icon: Unlock,
+    title: "End a block from Admin",
+    description: "Adults can end a block early from the Admin area.",
   },
 ];
 
@@ -47,8 +47,8 @@ const Features = () => {
           className="mb-10"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
-            Built to actually{" "}
-            <span className="text-gradient">work.</span>
+            Built for adults{" "}
+            <span className="text-gradient">to control</span>
           </h2>
         </motion.div>
 

@@ -10,7 +10,7 @@ const Hero = () => {
       <div className="absolute inset-0">
         <img
           src={heroImage}
-          alt="Detach app"
+          alt="Detach Guardian"
           width={1920}
           height={1080}
           fetchPriority="high"
@@ -31,10 +31,8 @@ const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
           className="text-[clamp(2.8rem,8vw,5.5rem)] font-black tracking-tight leading-[0.95] mb-7"
         >
-          Put down your{" "}
-          <span className="text-gradient">phone.</span>
-          <br />
-          For real this time.
+          Screen time rules that{" "}
+          <span className="text-gradient">actually stick.</span>
         </motion.h1>
 
         {/* Sub */}
@@ -44,7 +42,7 @@ const Hero = () => {
           transition={{ duration: 0.7, delay: 0.22 }}
           className="text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Detach locks your apps and websites so you can't open them. A physical card that you leave at home is the only way to end a session, making it impossible to give in.
+          Detach Guardian lets parents and schools block apps and websites on a child's iPhone. The rules are behind an admin code, the app can't be deleted during a block, and only the Detach card ends a block early.
         </motion.p>
 
         {/* Buttons */}
@@ -59,7 +57,7 @@ const Hero = () => {
             href="/shop"
             className="inline-flex items-center justify-center gap-2 border border-black/10 bg-white px-4 py-2.5 rounded-xl text-center font-semibold text-sm text-black no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            Order Now
+            Order the card
           </a>
         </motion.div>
 

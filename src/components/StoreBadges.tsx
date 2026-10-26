@@ -1,4 +1,4 @@
-import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/schema";
+
 
 type StoreBadgesProps = {
   className?: string;
@@ -14,10 +14,9 @@ const StoreBadges = ({ className = "", compact = false }: StoreBadgesProps) => {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Download Detach on the Apple App Store"
+        aria-disabled="true"
+        title="[GUARDIAN APP STORE LINK]"
+        aria-label="Download Detach Guardian on the Apple App Store"
         className={storeButtonClass}
       >
         <svg
@@ -37,32 +36,7 @@ const StoreBadges = ({ className = "", compact = false }: StoreBadgesProps) => {
           </span>
         </span>
       </a>
-      <a
-        href={GOOGLE_PLAY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Download Detach on the Play Store"
-        className={storeButtonClass}
-      >
-        <svg
-          className={compact ? "h-6 w-4 shrink-0" : "h-8 w-6 shrink-0"}
-          viewBox="0 0 48 54"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M5 4.5 31.8 27 5 49.5V4.5Z" fill="currentColor" />
-          <path d="m31.8 27 7.7-6.5c2.5-2.1 2.5-5.3-.1-7.1L9.4 1.1A8.2 8.2 0 0 0 5 0v4.5L31.8 27Z" fill="currentColor" opacity=".72" />
-          <path d="m31.8 27 7.7 6.5c2.5 2.1 2.5 5.3-.1 7.1L9.4 52.9A8.2 8.2 0 0 1 5 54v-4.5L31.8 27Z" fill="currentColor" opacity=".48" />
-        </svg>
-        <span className="flex flex-col gap-0.5 text-center leading-none">
-          <span className={`font-normal uppercase text-black/60 ${compact ? "text-[8px]" : "text-[10px]"}`}>
-            Download on the
-          </span>
-          <span className={`font-bold ${compact ? "text-base" : "text-xl"}`}>
-            Play Store
-          </span>
-        </span>
-      </a>
+      <span className="text-xs text-muted-foreground">[GUARDIAN APP STORE LINK]</span>
     </div>
   );
 };
