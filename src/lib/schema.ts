@@ -1,3 +1,5 @@
+import { CARD_PRICE_CENTS } from "./commerce";
+
 export const SITE = "https://detach-focus-guardian.lovable.app";
 export const APP_STORE_URL = "";
 export const GOOGLE_PLAY_URL = "";
@@ -26,6 +28,12 @@ export const cardProductSchema = () => ({
   brand: { "@type": "Brand", name: "Detach" },
   category: "App Blocker",
   url: `${SITE}/shop`,
+  offers: {
+    "@type": "Offer",
+    price: (CARD_PRICE_CENTS / 100).toFixed(2),
+    priceCurrency: "USD",
+    url: `${SITE}/shop`,
+  },
 });
 
 export const breadcrumbSchema = (items: Array<{ name: string; path: string }>) => ({

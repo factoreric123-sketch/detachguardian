@@ -10,8 +10,9 @@ describe("Guardian product constraints", () => {
     expect(softwareApplicationSchema("/")).not.toHaveProperty("offers");
   });
 
-  it("does not publish an unconfirmed card price", () => {
-    expect(cardProductSchema()).not.toHaveProperty("offers");
+  it("publishes the confirmed $9.99 card price in USD", () => {
+    expect(cardProductSchema().offers.price).toBe("9.99");
+    expect(cardProductSchema().offers.priceCurrency).toBe("USD");
   });
 
   it("does not direct downloads to the original Detach app", () => {
