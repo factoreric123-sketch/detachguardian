@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "bf72eb5a-78f2-494b-b08e-bd0105b35066",
-  "project_id": "f27795d6-7639-412e-8146-a47983d4fa70",
-  "url": "/__l5e/assets-v1/bf72eb5a-78f2-494b-b08e-bd0105b35066/detach-schedules-6.5in-v2.jpg",
-  "r2_key": "a/v1/f27795d6-7639-412e-8146-a47983d4fa70/bf72eb5a-78f2-494b-b08e-bd0105b35066/detach-schedules-6.5in-v2.jpg",
-  "original_filename": "detach-schedules-6.5in-v2.jpg",
-  "size": 57734,
   "content_type": "image/jpeg",
-  "created_at": "2026-09-14T06:19:53Z"
+  "created_at": "2026-09-14T06:19:53Z",
+  "original_filename": "detach-schedules-6.5in-v2.jpg",
+  "project_id": "ba27b3bb-ff2c-4ff1-9b4a-01301fd88102",
+  "r2_key": "a/v1/ba27b3bb-ff2c-4ff1-9b4a-01301fd88102/bf72eb5a-78f2-494b-b08e-bd0105b35066/detach-schedules-6.5in-v2.jpg",
+  "size": 57734,
+  "url": "/__l5e/assets-v1/bf72eb5a-78f2-494b-b08e-bd0105b35066/detach-schedules-6.5in-v2.jpg",
+  "version": 1
 }
