@@ -267,7 +267,7 @@ const Shop = () => {
                   <span className="block text-sm font-semibold">Add a Magnet · $2</span>
                   <span className="block text-xs text-muted-foreground mt-0.5">Put it on your fridge.</span>
                 </span>
-                <img src={magnetFridge.url} alt="Detach card magnet on a stainless steel fridge" className="ml-auto shrink-0 w-28 h-[72px] object-cover rounded-lg border border-border/40" loading="lazy" />
+                <img src={magnetFridge.url} onError={(event) => { const image = event.currentTarget; if (!image.dataset.fallback) { image.dataset.fallback = "true"; image.src = "https://getdetach.app/__l5e/assets-v1/7eb8cbc8-0122-49dd-a7c6-330ec99e0cd4/magnet-fridge.jpg"; } }} alt="Detach card magnet on a stainless steel fridge" className="ml-auto shrink-0 w-28 h-[72px] object-cover rounded-lg border border-border/40" loading="lazy" />
               </label>
 
               {/* Buy Button */}
