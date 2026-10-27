@@ -10,8 +10,8 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <img src={logo.url} alt="Detach Guardian" className="w-7 h-7 rounded-lg" />
-              <span className="text-lg font-bold">Detach Guardian</span>
+              <img src={logo.url} alt="Detach Guardian" className="w-9 h-9 shrink-0 rounded-lg object-contain" />
+              <span className="text-lg font-bold leading-none whitespace-nowrap">Detach Guardian</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               Detach Guardian: parental controls for iPhone that use a physical card, so screen-time rules actually hold.
