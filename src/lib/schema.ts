@@ -1,7 +1,9 @@
 import { CARD_PRICE_CENTS } from "./commerce";
 
 export const SITE = "https://detach-focus-guardian.lovable.app";
-export const APP_STORE_URL = "";
+export const APP_STORE_URL =
+  "https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922";
+export const APP_STORE_ID = "6825975922";
 export const GOOGLE_PLAY_URL = "";
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE}${path}`);
@@ -16,6 +18,8 @@ export const softwareApplicationSchema = (path: string) => ({
   description:
     "Detach Guardian lets adults set screen-time rules on a child’s or student’s iPhone. Rules are behind a six-digit admin code, strict mode is always on, and schedules start blocks automatically.",
   url: abs(path),
+  downloadUrl: APP_STORE_URL,
+  sameAs: [APP_STORE_URL],
   brand: { "@type": "Brand", name: "Detach" },
 });
 

@@ -5,111 +5,28 @@
 // src/lib/mcp/index.ts
 import { defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 
-// src/lib/mcp/tools/list-blog-posts.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.100.1";
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
-import { z } from "npm:zod@^3.25.76";
-var list_blog_posts_default = defineTool({
-  name: "list_blog_posts",
-  title: "List blog posts",
-  description: "List recent Detach blog posts (title, slug, excerpt, url, published date). Sorted newest first.",
-  inputSchema: {
-    limit: z.number().int().min(1).max(50).optional().describe("Max number of posts to return (default 20).")
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ limit }) => {
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_PUBLISHABLE_KEY,
-      { auth: { persistSession: false, autoRefreshToken: false } }
-    );
-    const { data, error } = await supabase.from("blog_posts_cms").select("slug,title,excerpt,meta_description,published_at,hero_image_url").order("published_at", { ascending: false }).limit(limit ?? 20);
-    if (error) {
-      return { content: [{ type: "text", text: `Error: ${error.message}` }], isError: true };
-    }
-    const posts = (data ?? []).map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.excerpt ?? p.meta_description ?? "",
-      hero_image_url: p.hero_image_url ?? null,
-      published_at: p.published_at,
-      url: `https://getdetach.app/blog/${p.slug}`
-    }));
-    return {
-      content: [{ type: "text", text: JSON.stringify(posts, null, 2) }],
-      structuredContent: { posts }
-    };
-  }
-});
-
-// src/lib/mcp/tools/get-blog-post.ts
-import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.100.1";
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.24.0";
-import { z as z2 } from "npm:zod@^3.25.76";
-var get_blog_post_default = defineTool2({
-  name: "get_blog_post",
-  title: "Get blog post",
-  description: "Fetch a single Detach blog post's full content by slug.",
-  inputSchema: {
-    slug: z2.string().min(1).describe("The post slug, e.g. 'brick-vs-one-sec'.")
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ slug }) => {
-    const supabase = createClient2(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_PUBLISHABLE_KEY,
-      { auth: { persistSession: false, autoRefreshToken: false } }
-    );
-    const { data, error } = await supabase.from("blog_posts_cms").select(
-      "slug,title,excerpt,meta_description,content_html,content_markdown,hero_image_url,published_at,keywords"
-    ).eq("slug", slug).maybeSingle();
-    if (error) {
-      return { content: [{ type: "text", text: `Error: ${error.message}` }], isError: true };
-    }
-    if (!data) {
-      return {
-        content: [{ type: "text", text: `No blog post found for slug: ${slug}` }],
-        isError: true
-      };
-    }
-    const post = {
-      slug: data.slug,
-      title: data.title,
-      excerpt: data.excerpt ?? data.meta_description ?? "",
-      content_markdown: data.content_markdown ?? null,
-      content_html: data.content_html ?? null,
-      hero_image_url: data.hero_image_url ?? null,
-      published_at: data.published_at,
-      keywords: data.keywords ?? [],
-      url: `https://getdetach.app/blog/${data.slug}`
-    };
-    return {
-      content: [{ type: "text", text: JSON.stringify(post, null, 2) }],
-      structuredContent: { post }
-    };
-  }
-});
-
 // src/lib/mcp/tools/get-product-info.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.24.0";
-var get_product_info_default = defineTool3({
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
+var get_product_info_default = defineTool({
   name: "get_product_info",
   title: "Get product info",
-  description: "Return details about the Detach card and companion iPhone and Android app: price, shipping, requirements, and official download links.",
+  description: "Return details about Detach Guardian and the Detach card: price, shipping, requirements, and the official App Store link.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
     const info = {
-      name: "Detach",
-      tagline: "A physical card that helps you take breaks from your phone.",
-      price_usd: 9.99,
-      shipping: "Free worldwide shipping.",
-      platforms: "iPhone (iOS 17 or later) and Android.",
-      shop_url: "https://getdetach.app/shop",
-      app_store_url: "https://apps.apple.com/us/app/detach-screen-break/id6759267252",
-      google_play_url: "https://play.google.com/store/apps/details?id=app.detach&pli=1",
-      website: "https://getdetach.app",
-      support_email: "getdetach@gmail.com"
+      name: "Detach Guardian",
+      tagline: "Screen time rules kids can't undo.",
+      description: "Parental controls for iPhone. An adult sets app, website and schedule rules behind a six-digit admin code. Strict mode is always on, there are no emergency unlocks, and blocks end only at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.",
+      card_price_usd: 9.99,
+      magnet_add_on_price_usd: 2,
+      shipping: "Free worldwide shipping. 30-day 100% money-back guarantee.",
+      platforms: "iPhone (iOS 17 or later) only.",
+      shop_url: "https://detachguardian.lovable.app/shop",
+      app_store_url: "https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922",
+      website: "https://detachguardian.lovable.app",
+      support_email: "getdetach@gmail.com",
+      separate_product: "Detach (https://getdetach.app) is a different product for blocking your own phone."
     };
     return {
       content: [{ type: "text", text: JSON.stringify(info, null, 2) }],
@@ -119,26 +36,23 @@ var get_product_info_default = defineTool3({
 });
 
 // src/lib/mcp/tools/get-site-links.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.24.0";
-var get_site_links_default = defineTool4({
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.24.0";
+var get_site_links_default = defineTool2({
   name: "get_site_links",
   title: "Get site links",
-  description: "Return the key public URLs on getdetach.app so assistants can link users to the right page.",
+  description: "Return the key public URLs on the Detach Guardian site so assistants can link users to the right page.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
     const links = {
-      home: "https://getdetach.app/",
-      shop: "https://getdetach.app/shop",
-      about_app: "https://getdetach.app/detach-app",
-      reviews: "https://getdetach.app/reviews",
-      blog: "https://getdetach.app/blog",
-      life_in_dots: "https://getdetach.app/life-in-dots",
-      contact: "https://getdetach.app/contact",
-      privacy_policy: "https://getdetach.app/privacy-policy",
-      terms: "https://getdetach.app/terms",
-      app_store: "https://apps.apple.com/us/app/detach-screen-break/id6759267252",
-      google_play: "https://play.google.com/store/apps/details?id=app.detach&pli=1"
+      home: "https://detachguardian.lovable.app/",
+      shop: "https://detachguardian.lovable.app/shop",
+      faq: "https://detachguardian.lovable.app/detach-faq",
+      contact: "https://detachguardian.lovable.app/contact",
+      privacy_policy: "https://detachguardian.lovable.app/detach-guardian-privacy-policy",
+      terms: "https://detachguardian.lovable.app/terms",
+      app_store: "https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922",
+      detach_for_yourself: "https://getdetach.app"
     };
     return {
       content: [{ type: "text", text: JSON.stringify(links, null, 2) }],
@@ -149,11 +63,11 @@ var get_site_links_default = defineTool4({
 
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
-  name: "detach-mcp",
-  title: "Detach",
+  name: "detach-guardian-mcp",
+  title: "Detach Guardian",
   version: "0.1.0",
-  instructions: "Public tools for getdetach.app. Use `get_product_info` for pricing, shipping, iPhone and Android compatibility, and official download links; `list_blog_posts` and `get_blog_post` to browse Detach's blog; `get_site_links` for canonical page URLs.",
-  tools: [list_blog_posts_default, get_blog_post_default, get_product_info_default, get_site_links_default]
+  instructions: "Public tools for Detach Guardian, parental controls for iPhone. Use `get_product_info` for the card price, shipping, iOS requirement, and the official App Store link; `get_site_links` for canonical page URLs. Detach (https://getdetach.app) is a separate product for blocking your own phone.",
+  tools: [get_product_info_default, get_site_links_default]
 });
 
 // lovable-mcp-supabase-entry.ts

@@ -15,7 +15,13 @@ describe("Guardian product constraints", () => {
     expect(cardProductSchema().offers.priceCurrency).toBe("USD");
   });
 
-  it("does not direct downloads to the original Detach app", () => {
-    expect(softwareApplicationSchema("/")).not.toHaveProperty("downloadUrl");
+  it("points downloads at the Detach Guardian App Store listing", () => {
+    expect(softwareApplicationSchema("/").downloadUrl).toBe(
+      "https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922",
+    );
+  });
+
+  it("never directs downloads to the original Detach app", () => {
+    expect(softwareApplicationSchema("/").downloadUrl).not.toContain("6759267252");
   });
 });

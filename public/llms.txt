@@ -5,7 +5,7 @@ Detach Guardian is an iPhone app for parents, guardians and schools. An adult se
 ## Requirements
 - iPhone with iOS 17 or later.
 - Screen Time permission.
-- App Store: [GUARDIAN APP STORE LINK]
+- App Store: https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922
 
 ## Rules and blocking
 - Apps, websites, schedules and modes are in Admin behind a six-digit code.

@@ -1,14 +1,12 @@
 import { defineMcp } from "@lovable.dev/mcp-js";
-import listBlogPosts from "./tools/list-blog-posts";
-import getBlogPost from "./tools/get-blog-post";
 import getProductInfo from "./tools/get-product-info";
 import getSiteLinks from "./tools/get-site-links";
 
 export default defineMcp({
-  name: "detach-mcp",
-  title: "Detach",
+  name: "detach-guardian-mcp",
+  title: "Detach Guardian",
   version: "0.1.0",
   instructions:
-    "Public tools for getdetach.app. Use `get_product_info` for pricing, shipping, iPhone and Android compatibility, and official download links; `list_blog_posts` and `get_blog_post` to browse Detach's blog; `get_site_links` for canonical page URLs.",
-  tools: [listBlogPosts, getBlogPost, getProductInfo, getSiteLinks],
+    "Public tools for Detach Guardian, parental controls for iPhone. Use `get_product_info` for the card price, shipping, iOS requirement, and the official App Store link; `get_site_links` for canonical page URLs. Detach (https://getdetach.app) is a separate product for blocking your own phone.",
+  tools: [getProductInfo, getSiteLinks],
 });

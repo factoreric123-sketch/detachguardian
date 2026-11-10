@@ -1,4 +1,4 @@
-
+import { APP_STORE_URL } from "@/lib/schema";
 
 type StoreBadgesProps = {
   className?: string;
@@ -14,8 +14,9 @@ const StoreBadges = ({ className = "", compact = false }: StoreBadgesProps) => {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a
-        aria-disabled="true"
-        title="[GUARDIAN APP STORE LINK]"
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Download Detach Guardian on the Apple App Store"
         className={storeButtonClass}
       >
@@ -36,7 +37,6 @@ const StoreBadges = ({ className = "", compact = false }: StoreBadgesProps) => {
           </span>
         </span>
       </a>
-      <span className="text-xs text-muted-foreground">[GUARDIAN APP STORE LINK]</span>
     </div>
   );
 };
