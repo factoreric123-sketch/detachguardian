@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     "question": "How much is it?",
-    "answer": "App: [APP PRICE]. Card: $14.99. Optional magnet: $2."
+    "answer": "App: [APP PRICE]. Card: $14.99."
   },
   {
     "question": "Is it the same as Detach?",

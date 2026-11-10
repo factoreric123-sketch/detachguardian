@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { Link } from "react-router-dom";
 import nfcDevice from "@/assets/nfc-device.jpg";
 
 const Product = () => {
@@ -47,14 +48,13 @@ const Product = () => {
               <p className="text-muted-foreground text-sm mt-2">The key that ends a block early. Keep it with the adult, not the child.</p>
             </div>
 
-            <p className="text-sm text-muted-foreground mb-4">Ordering for a class or school? [BULK / SCHOOL PRICING].</p>
+            <p className="text-sm text-muted-foreground mb-4">Ordering for a class or school? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
             <div className="space-y-3 mb-10">
                 {[
                   "No battery, no charging",
                   "Works with iPhone (iOS 17+)",
                   "Card Lock: link the app to this exact card",
                   "30-day 100% money-back guarantee",
-                  "Add a magnet for $2",
                 ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <Check className="w-4 h-4 text-foreground/40 shrink-0" />

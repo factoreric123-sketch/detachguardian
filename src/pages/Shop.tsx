@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Download, Lock, Minus, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
 
@@ -8,8 +8,6 @@ import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import AppScreenshots from "@/components/shop/AppScreenshots";
 import nfcDevice from "@/assets/nfc-device.jpg";
-import magnetFridge from "@/assets/magnet-fridge.jpg.asset.json";
-import { Checkbox } from "@/components/ui/checkbox";
 import { orderTotal } from "@/lib/commerce";
 import { cardProductSchema } from "@/lib/schema";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
@@ -28,7 +26,6 @@ const Shop = () => {
   }, [searchParams, navigate]);
 
   const [quantity, setQuantity] = useState(1);
-  const [addMagnet, setAddMagnet] = useState(false);
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [orderCode, setOrderCode] = useState<{ code: string; qrImageUrl: string } | null>(null);
@@ -89,7 +86,7 @@ const Shop = () => {
       let affiliateCode: string | null = null;
       try { affiliateCode = localStorage.getItem("detach_affiliate_ref"); } catch {}
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: { quantity, magnetQuantity: addMagnet ? quantity : 0, affiliateCode },
+        body: { quantity, affiliateCode },
       });
       if (error) throw error;
       if (data?.url) {
@@ -232,7 +229,7 @@ const Shop = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mb-4">Buying for a school? [BULK ORDER CONTACT / LINK].</p>
+              <p className="text-sm text-muted-foreground mb-4">Buying for a school? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
 
               {/* Quantity */}
               <div className="flex items-center gap-4 mb-6">
@@ -256,20 +253,6 @@ const Shop = () => {
                 </div>
               </div>
 
-              <label className="w-full flex items-center gap-3 text-left border border-foreground/40 rounded-2xl px-4 py-4 mb-6 cursor-pointer">
-                <Checkbox
-                  checked={addMagnet}
-                  onCheckedChange={(checked) => setAddMagnet(checked === true)}
-                  aria-label="Add a Magnet · $2"
-                  className="w-5 h-5 shrink-0 rounded-md border-foreground/40 data-[state=checked]:bg-foreground data-[state=checked]:text-background data-[state=checked]:border-foreground"
-                />
-                <span className="flex-1">
-                  <span className="block text-sm font-semibold">Add a Magnet · $2</span>
-                  <span className="block text-xs text-muted-foreground mt-0.5">Put it on your fridge.</span>
-                </span>
-                <img src={magnetFridge.url} onError={(event) => { const image = event.currentTarget; if (!image.dataset.fallback) { image.dataset.fallback = "true"; image.src = "https://getdetach.app/__l5e/assets-v1/7eb8cbc8-0122-49dd-a7c6-330ec99e0cd4/magnet-fridge.jpg"; } }} alt="Detach card magnet on a stainless steel fridge" className="ml-auto shrink-0 w-28 h-[72px] object-cover rounded-lg border border-border/40" loading="lazy" />
-              </label>
-
               {/* Buy Button */}
               <button
                 onClick={handleCheckout}
@@ -279,7 +262,7 @@ const Shop = () => {
                 <ShoppingBag className="w-4.5 h-4.5" />
                 {loading
                   ? "Redirecting…"
-                  : `Buy Now · $${orderTotal(quantity, addMagnet)}`}
+                  : `Buy Now · $${orderTotal(quantity)}`}
               </button>
 
               <div className="mt-4 flex items-center justify-center gap-x-8 gap-y-3">
