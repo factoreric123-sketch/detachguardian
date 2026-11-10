@@ -13,7 +13,7 @@ export default defineTool({
       tagline: "Screen time rules kids can't undo.",
       description:
         "Parental controls for iPhone. An adult sets app, website and schedule rules behind a six-digit admin code. Strict mode is always on, there are no emergency unlocks, and blocks end only at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.",
-      card_price_usd: 9.99,
+      card_price_usd: 14.99,
       magnet_add_on_price_usd: 2,
       shipping: "Free worldwide shipping. 30-day 100% money-back guarantee.",
       platforms: "iPhone (iOS 17 or later) only.",

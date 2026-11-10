@@ -43,7 +43,7 @@ const Product = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="mb-8">
-              <span className="text-5xl font-black tracking-tight">$9.99</span>
+              <span className="text-5xl font-black tracking-tight">$14.99</span>
               <p className="text-muted-foreground text-sm mt-2">The key that ends a block early. Keep it with the adult, not the child.</p>
             </div>
 

@@ -19,7 +19,7 @@ serve(async (req) => {
 
     // Redirect targets are never derived from the request (Origin/Referer can be
     // spoofed by a third-party site calling this function).
-    const SITE_URL = (Deno.env.get("SITE_URL") || "https://getdetach.app").replace(/\/+$/, "");
+    const SITE_URL = (Deno.env.get("SITE_URL") || "https://detachguardian.com").replace(/\/+$/, "");
 
     const body = await req.json();
     const { affiliateCode } = body;
@@ -34,7 +34,7 @@ serve(async (req) => {
     const magnetQty = Math.min(Math.max(requestedMagnets, 0), cardQty);
 
     const line_items: Array<{ price: string; quantity: number }> = [
-      { price: "price_1TGWQ8IZGOywGX0dCQgVfK4G", quantity: cardQty },
+      { price: "price_1UaNJUIZGOywGX0dB8NTNcDd", quantity: cardQty },
     ];
     if (magnetQty > 0) {
       line_items.push({ price: "price_1U2JKxIZGOywGX0d16zufVPi", quantity: magnetQty });

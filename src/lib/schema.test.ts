@@ -10,8 +10,8 @@ describe("Guardian product constraints", () => {
     expect(softwareApplicationSchema("/")).not.toHaveProperty("offers");
   });
 
-  it("publishes the confirmed $9.99 card price in USD", () => {
-    expect(cardProductSchema().offers.price).toBe("9.99");
+  it("publishes the confirmed $14.99 card price in USD", () => {
+    expect(cardProductSchema().offers.price).toBe("14.99");
     expect(cardProductSchema().offers.priceCurrency).toBe("USD");
   });
 

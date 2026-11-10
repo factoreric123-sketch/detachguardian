@@ -215,7 +215,7 @@ const Shop = () => {
               </p>
 
               <div className="mb-5 flex items-baseline gap-3">
-                <span className="text-5xl font-black tracking-tight">$9.99</span>
+                <span className="text-5xl font-black tracking-tight">$14.99</span>
                 <span className="text-sm text-muted-foreground">One-time purchase</span>
               </div>
 
