@@ -11,11 +11,11 @@ import schedule from "@/assets/guardian-09-schedule.png.asset.json";
 import quotes from "@/assets/guardian-10-quotes.png.asset.json";
 
 const screenshots = [
+  { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
   { src: home.url, alt: "Detach Guardian home screen with focus mode blocking apps and websites" },
   { src: appsLocked.url, alt: "Detach Guardian active block keeping distracting apps locked" },
-  { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
-  { src: modes.url, alt: "Detach Guardian modes for focus and school blocking" },
   { src: cardLock.url, alt: "Detach Guardian Card Lock linking the app to one Detach card" },
+  { src: modes.url, alt: "Detach Guardian modes for focus and school blocking" },
   { src: schedule.url, alt: "Detach Guardian schedule editor for automatic daily blocking" },
   { src: quotes.url, alt: "Detach Guardian quotes shown when a blocked app is opened" },
 ];
