@@ -2,34 +2,22 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import home from "@/assets/01-home.png.asset.json";
-import scan from "@/assets/02-scan.png.asset.json";
-import hold from "@/assets/03-hold.png.asset.json";
-import active from "@/assets/04-active.png.asset.json";
-import unlock from "@/assets/05-unlock.png.asset.json";
-import shield from "@/assets/06-shield-real.png.asset.json";
-import sessionLength from "@/assets/07-session-length.png.asset.json";
-import endsAt from "@/assets/08-ends-at.png.asset.json";
-import modes from "@/assets/09-modes.png.asset.json";
-import schedules from "@/assets/12-schedules.png.asset.json";
-import editSchedule from "@/assets/13-edit.png.asset.json";
-import activity from "@/assets/14-activity-real.png.asset.json";
-import settings from "@/assets/21-settings.png.asset.json";
+import home from "@/assets/guardian-01-home.png.asset.json";
+import appsLocked from "@/assets/guardian-03-apps-locked.png.asset.json";
+import adminCode from "@/assets/guardian-06-admin-code.png.asset.json";
+import modes from "@/assets/guardian-07-modes.png.asset.json";
+import cardLock from "@/assets/guardian-08-card-lock.png.asset.json";
+import schedule from "@/assets/guardian-09-schedule.png.asset.json";
+import quotes from "@/assets/guardian-10-quotes.png.asset.json";
 
 const screenshots = [
-  { src: home.url, alt: "Detach home screen with focus mode and session timer" },
-  { src: scan.url, alt: "Scan your Detach card to start a focus session" },
-  { src: hold.url, alt: "Hold to start a Detach focus session" },
-  { src: active.url, alt: "Active Detach focus session" },
-  { src: unlock.url, alt: "Unlock apps with your Detach card" },
-  { src: shield.url, alt: "Detach blocked app reminder screen" },
-  { src: sessionLength.url, alt: "Choose your Detach session length" },
-  { src: endsAt.url, alt: "Set when your Detach focus session ends" },
-  { src: modes.url, alt: "Detach blocking modes" },
-  { src: schedules.url, alt: "Detach schedules for morning and night blocking" },
-  { src: editSchedule.url, alt: "Create and edit a Detach blocking schedule" },
-  { src: activity.url, alt: "Detach activity screen showing daily and weekly focus time" },
-  { src: settings.url, alt: "Detach settings for strict mode and emergency overrides" },
+  { src: home.url, alt: "Detach Guardian home screen with focus mode blocking apps and websites" },
+  { src: appsLocked.url, alt: "Detach Guardian active block keeping distracting apps locked" },
+  { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
+  { src: modes.url, alt: "Detach Guardian modes for focus and school blocking" },
+  { src: cardLock.url, alt: "Detach Guardian Card Lock linking the app to one Detach card" },
+  { src: schedule.url, alt: "Detach Guardian schedule editor for automatic daily blocking" },
+  { src: quotes.url, alt: "Detach Guardian quotes shown when a blocked app is opened" },
 ];
 
 const AppScreenshots = () => {
