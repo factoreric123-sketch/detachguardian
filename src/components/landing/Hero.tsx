@@ -31,8 +31,8 @@ const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
           className="text-[clamp(2.8rem,8vw,5.5rem)] font-black tracking-tight leading-[0.95] mb-7"
         >
-          Screen time rules that{" "}
-          <span className="text-gradient">actually stick.</span>
+          Screen time rules your kids{" "}
+          <span className="text-gradient">can’t undo.</span>
         </motion.h1>
 
         {/* Sub */}
@@ -42,7 +42,7 @@ const Hero = () => {
           transition={{ duration: 0.7, delay: 0.22 }}
           className="text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Detach Guardian lets parents and schools block apps and websites on a child's iPhone. The rules are behind an admin code, the app can't be deleted during a block, and only the Detach card ends a block early.
+          Block apps and websites on your child’s iPhone. Rules sit behind your admin code, the app can’t be deleted mid-block, and only an adult can end a block early, with a tap of the Detach card or the admin code.
         </motion.p>
 
         {/* Buttons */}

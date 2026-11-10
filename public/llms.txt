@@ -9,7 +9,7 @@ Detach Guardian is an iPhone app for parents, guardians and schools. An adult se
 
 ## Rules and blocking
 - Apps, websites, schedules and modes are in Admin behind a six-digit code.
-- Strict mode is always on. The app can't be deleted while a block is running.
+- Strict mode is on by default. The app can't be deleted while a block is running.
 - No emergency unlocks. Blocks end at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.
 - Schedules start blocks even with the app closed.
 - Social media, YouTube and game websites are pre-selected.

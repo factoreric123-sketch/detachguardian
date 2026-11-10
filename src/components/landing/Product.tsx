@@ -46,6 +46,7 @@ const Product = () => {
             <div className="mb-8">
               <span className="text-5xl font-black tracking-tight">$14.99</span>
               <p className="text-muted-foreground text-sm mt-2">The key that ends a block early. Keep it with the adult, not the child.</p>
+              <p className="text-muted-foreground text-sm mt-2">Lost the card? Adults can still end blocks from the Admin area while you order a replacement.</p>
             </div>
 
             <p className="text-sm text-muted-foreground mb-4">Ordering for a class or school? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
@@ -53,7 +54,7 @@ const Product = () => {
                 {[
                   "No battery, no charging",
                   "Works with iPhone (iOS 17+)",
-                  "Card Lock: link the app to this exact card",
+                  "Only your card works. Another Detach card can’t unlock this phone",
                   "30-day 100% money-back guarantee",
                 ].map((item) => (
                 <div key={item} className="flex items-center gap-3">

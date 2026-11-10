@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     "question": "Can my child delete the app or turn it off?",
-    "answer": "Not during a block: strict mode is always on, so the app can't be deleted while a block is running. All settings are behind the admin code."
+    "answer": "Not during a block: strict mode is on by default, so the app can't be deleted while a block is running. All settings are behind the admin code."
   },
   {
     "question": "How does a block end?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     "question": "What if the card is lost?",
-    "answer": "[YOUR ANSWER: replacement card / admin can end blocks from Admin meanwhile]."
+    "answer": "Adults can still end blocks from the Admin area, and you can order a replacement card."
   },
   {
     "question": "Does it work for a whole class or school?",

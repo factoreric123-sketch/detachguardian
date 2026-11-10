@@ -7,9 +7,8 @@ const columns = ["Detach Guardian", "Apple Screen Time alone"];
 
 const features: { label: string; values: [CellValue, CellValue] }[] = [
   { label: "Rules behind an admin code", values: [true, true] },
-  { label: "Can’t delete the app mid-block", values: [true, false] },
   { label: "Physical card needed to end a block early", values: [true, false] },
-  { label: "No emergency unlocks or ask for more time", values: [true, false] },
+  { label: "Child can’t ask for more time", values: [true, false] },
   { label: "Automatic schedules", values: [true, true] },
   { label: "Adult websites blocked by default", values: [true, false] },
 ];

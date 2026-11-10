@@ -1,36 +1,21 @@
 import { motion } from "framer-motion";
-import { KeyRound, Calendar, Lock, ShieldCheck, CreditCard, Unlock } from "lucide-react";
+import { KeyRound, CreditCard, Smartphone } from "lucide-react";
 
 const secondary = [
   {
     icon: KeyRound,
     title: "Admin code",
-    description: "Rules, schedules and modes are behind a 6-digit code.",
-  },
-  {
-    icon: Calendar,
-    title: "Scheduled blocking",
-    description: "School hours, homework, bedtime. Starts automatically.",
-  },
-  {
-    icon: Lock,
-    title: "Strict mode, always on",
-    description: "The app can't be deleted while a block is running.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Adult content filter",
-    description: "On by default. Works all the time.",
+    description: "Rules, schedules and modes are behind a 6-digit code only adults hold.",
   },
   {
     icon: CreditCard,
-    title: "Card Lock",
-    description: "Only your Detach card works with this phone.",
+    title: "How the card works",
+    description: "Tap the card on the back of the iPhone to end a block. A code can be overheard or guessed. A card in your wallet can’t.",
   },
   {
-    icon: Unlock,
-    title: "End a block from Admin",
-    description: "Adults can end a block early from the Admin area.",
+    icon: Smartphone,
+    title: "Nothing on your phone",
+    description: "No app to install on your own phone and no Family Sharing needed. Everything is set on the child’s iPhone.",
   },
 ];
 

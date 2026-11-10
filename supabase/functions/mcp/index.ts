@@ -17,7 +17,7 @@ var get_product_info_default = defineTool({
     const info = {
       name: "Detach Guardian",
       tagline: "Screen time rules kids can't undo.",
-      description: "Parental controls for iPhone. An adult sets app, website and schedule rules behind a six-digit admin code. Strict mode is always on, there are no emergency unlocks, and blocks end only at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.",
+      description: "Parental controls for iPhone. An adult sets app, website and schedule rules behind a six-digit admin code. Strict mode is on by default, there are no emergency unlocks, and blocks end only at their scheduled time, from Admin, or early with the Detach card or Guardian QR code.",
       card_price_usd: 14.99,
       shipping: "Free worldwide shipping. 30-day 100% money-back guarantee.",
       platforms: "iPhone (iOS 17 or later) only.",

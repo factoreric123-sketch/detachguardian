@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const audiences = [
   { name: "Parents & guardians", description: "Bedtime, homework and weekend rules your child can't switch off." },
   { name: "Schools", description: "School-hours blocking on student iPhones, run by staff." },
-  { name: "Kids & teens", description: "Clear limits, no arguments. Just a card." },
+  { name: "What your child sees", description: "A calm block screen with a quote. No way to ask for more time." },
 ];
 
 const Comparison = () => {
