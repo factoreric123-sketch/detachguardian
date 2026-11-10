@@ -7,65 +7,15 @@
   },
   "mcp": {
     "server": {
-      "name": "detach-mcp",
+      "name": "detach-guardian-mcp",
       "version": "0.1.0",
-      "title": "Detach"
+      "title": "Detach Guardian"
     },
     "tools": [
       {
-        "name": "list_blog_posts",
-        "title": "List blog posts",
-        "description": "List recent Detach blog posts (title, slug, excerpt, url, published date). Sorted newest first.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "limit": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50,
-              "description": "Max number of posts to return (default 20)."
-            }
-          },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "get_blog_post",
-        "title": "Get blog post",
-        "description": "Fetch a single Detach blog post's full content by slug.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "slug": {
-              "type": "string",
-              "minLength": 1,
-              "description": "The post slug, e.g. 'brick-vs-one-sec'."
-            }
-          },
-          "required": [
-            "slug"
-          ],
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
         "name": "get_product_info",
         "title": "Get product info",
-        "description": "Return details about the Detach card and companion iPhone and Android app: price, shipping, requirements, and official download links.",
+        "description": "Return details about Detach Guardian and the Detach card: price, shipping, requirements, and the official App Store link.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -81,7 +31,7 @@
       {
         "name": "get_site_links",
         "title": "Get site links",
-        "description": "Return the key public URLs on getdetach.app so assistants can link users to the right page.",
+        "description": "Return the key public URLs on the Detach Guardian site so assistants can link users to the right page.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
