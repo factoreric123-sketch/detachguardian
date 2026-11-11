@@ -1,6 +1,6 @@
 import { CARD_PRICE_CENTS } from "./commerce";
 
-export const SITE = "https://detach-focus-guardian.lovable.app";
+export const SITE = "https://detachguardian.com";
 export const APP_STORE_URL =
   "https://apps.apple.com/us/app/detach-guardian-app-blocker/id6825975922";
 export const APP_STORE_ID = "6825975922";

@@ -30,6 +30,6 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://detach-focus-guardian.lovable.app/sitemap-index.xml
-Sitemap: https://detach-focus-guardian.lovable.app/sitemap-pages.xml
-LLMS: https://detach-focus-guardian.lovable.app/llms.txt
+Sitemap: https://detachguardian.com/sitemap-index.xml
+Sitemap: https://detachguardian.com/sitemap-pages.xml
+LLMS: https://detachguardian.com/llms.txt

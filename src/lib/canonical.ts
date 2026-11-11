@@ -1,4 +1,4 @@
-const SITE = "https://detach-focus-guardian.lovable.app";
+const SITE = "https://detachguardian.com";
 
 const toAbsoluteUrl = (input: string): string => {
   if (!input) return `${SITE}/`;
