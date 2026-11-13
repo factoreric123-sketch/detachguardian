@@ -1,35 +1,4 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-# AI search crawlers (citations in ChatGPT search / Perplexity / Google AI Overviews)
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-# Model training crawler (change to Disallow: / to opt out of training)
-User-agent: GPTBot
-Allow: /
-
 User-agent: *
 Allow: /
 
-Sitemap: https://detachguardian.com/sitemap-index.xml
-Sitemap: https://detachguardian.com/sitemap-pages.xml
-LLMS: https://detachguardian.com/llms.txt
+Sitemap: https://www.detachguardian.com/sitemap.xml

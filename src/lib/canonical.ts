@@ -1,4 +1,4 @@
-const SITE = "https://detachguardian.com";
+const SITE = "https://www.detachguardian.com";
 
 const toAbsoluteUrl = (input: string): string => {
   if (!input) return `${SITE}/`;
@@ -6,7 +6,9 @@ const toAbsoluteUrl = (input: string): string => {
   if (/^https?:\/\//i.test(input)) return input;
   // Strip any accidental leading copies of the site host (e.g. "getdetach.app/foo").
   let path = input.replace(/^(https?:\/\/)?(www\.)?getdetach\.app/i, "");
+  path = path.split(/[?#]/)[0];
   if (!path.startsWith("/")) path = `/${path}`;
+  if (path.length > 1) path = path.replace(/\/+$/, "");
   return `${SITE}${path}`;
 };
 

@@ -7,6 +7,7 @@ import StoreBadges from "@/components/StoreBadges";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 import { JsonLd, Breadcrumbs } from "@/components/geo/GeoBlocks";
+import { APP_PRICING } from "@/lib/commerce";
 import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
 
 const PATH = "/detach-faq";
@@ -68,7 +69,13 @@ const DetachFaq = () => {
       path: PATH,
       type: "website",
     });
+    const faqScript = document.createElement("script");
+    faqScript.type = "application/ld+json";
+    faqScript.id = "faq-page-schema";
+    faqScript.textContent = JSON.stringify(faqPageSchema(faqs));
+    document.head.appendChild(faqScript);
     return () => {
+      faqScript.remove();
       resetCanonical();
       resetSocialMeta();
     };
@@ -80,7 +87,6 @@ const DetachFaq = () => {
       <JsonLd
         data={[
           softwareApplicationSchema(PATH),
-          faqPageSchema(faqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "FAQ", path: PATH },
@@ -104,7 +110,7 @@ const DetachFaq = () => {
                   <AccordionTrigger className="text-left font-semibold hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
+                  <AccordionContent forceMount className="text-muted-foreground">
                     {faq.answer}
                     {faq.question === "Does Detach Guardian collect data?" && (
                       <Link to="/detach-guardian-privacy-policy" className="text-foreground underline ml-1">Privacy Policy</Link>
@@ -126,7 +132,7 @@ const DetachFaq = () => {
           <section className="text-center glass-card p-10">
             <h2 className="text-2xl font-bold mb-3">Ready to set up Detach Guardian?</h2>
             <p className="text-muted-foreground mb-6">
-              App: [APP PRICE]. Card: $14.99. [APP PRICING MODEL]
+              App: {APP_PRICING}. Card: $14.99, one-time purchase.
             </p>
             <div className="flex flex-col items-center justify-center gap-4">
               <StoreBadges className="justify-center" />
