@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Replace the standalone FAQ with the supplied 16 answers, preserving the two existing answers.
+- [x] Add FAQ and Shop breadcrumb metadata and verify collapsed answers and links.
 - [x] Convert homepage, shop, FAQ, navigation and metadata to Guardian without redesigning.
 - [x] Verify Guardian pages, links and mobile layout; keep checkout and email behavior unchanged.
 - [x] Add stable unique order numbers to confirmation emails and verify deployment.

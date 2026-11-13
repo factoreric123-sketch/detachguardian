@@ -8,56 +8,85 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 import { JsonLd, Breadcrumbs } from "@/components/geo/GeoBlocks";
 import { APP_PRICING } from "@/lib/commerce";
-import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
+import { APP_STORE_URL, breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
 
 const PATH = "/detach-faq";
 
 const faqs = [
   {
     "question": "What is Detach Guardian?",
-    "answer": "Parental controls for iPhone. An adult sets which apps and websites are blocked and when, and the child can't change it."
+    "answer": "Detach Guardian is an iPhone parental control app that blocks apps, games and websites on a child's iPhone. Only an adult can end a block early, using a physical Detach card or a 6-digit admin code. Detach Guardian runs on the child's iPhone and uses Apple's Screen Time to choose what gets blocked."
   },
   {
-    "question": "Who is it for?",
-    "answer": "Parents, guardians and schools."
+    "question": "How is Detach Guardian different from Apple Screen Time?",
+    "answer": "With Apple Screen Time alone, a child can often ask for more time. Detach Guardian puts the rules behind an admin code and ends a block early only with the Detach card or the code, so there is no way to ask for more time. Detach Guardian is built on Screen Time rather than replacing it."
   },
   {
-    "question": "Can my child delete the app or turn it off?",
-    "answer": "Not during a block: strict mode is on by default, so the app can't be deleted while a block is running. All settings are behind the admin code."
+    "question": "Who is Detach Guardian for?",
+    "answer": "Detach Guardian is for parents and guardians who want bedtime, homework and weekend rules their child can't switch off. It is also for schools that want school-hours blocking on student iPhones, run by staff."
+  },
+  {
+    "question": "Can my child delete Detach Guardian or turn it off?",
+    "answer": "Not during a block. Detach Guardian can't be deleted mid-block, and the rules, schedules and modes sit behind a 6-digit admin code that only adults hold. Keep the admin code private, because anyone who knows it can change the rules."
   },
   {
     "question": "How does a block end?",
-    "answer": "When its schedule ends, when an adult ends it in the Admin area, or early with the Detach card or the Detach Guardian QR code. There are no emergency unlocks."
+    "answer": "A block ends at its scheduled time, or earlier when an adult taps the Detach card on the back of the iPhone or enters the admin code. The child cannot ask for more time."
   },
   {
-    "question": "What can I block?",
-    "answer": "Any apps or app categories through Apple's Screen Time, plus websites. Social media, YouTube and game websites are pre-selected, and adult content is blocked by default."
+    "question": "Can my child use another Detach card to end a block?",
+    "answer": "No. Each Detach card is linked to one phone through Card Lock in the Admin area, so another Detach card can't unlock that phone."
   },
   {
-    "question": "Is my phone compatible?",
-    "answer": "iPhone with iOS 17 or later. Requires Screen Time permission."
+    "question": "What if the Detach card is lost?",
+    "answer": "An adult can still end blocks from the Admin area using the admin code while you order a replacement. The Detach card is $14.99 with free worldwide shipping."
   },
   {
-    "question": "What if the card is lost?",
-    "answer": "Adults can still end blocks from the Admin area, and you can order a replacement card."
+    "question": "Do I need Family Sharing or an app on my own phone?",
+    "answer": "No. Detach Guardian needs no app on your own phone and no Family Sharing. Everything is set up on the child's iPhone."
   },
   {
-    "question": "Does it work for a whole class or school?",
-    "answer": "[YOUR ANSWER / BULK OPTIONS]."
+    "question": "Which iPhones does Detach Guardian work with?",
+    "answer": "Detach Guardian works with iPhone running iOS 17 or later. The Detach card needs no battery and no charging."
+  },
+  {
+    "question": "How do I set up Detach Guardian?",
+    "answer": "Install Detach Guardian on the child's iPhone and allow Screen Time access. Then choose what to block, set your schedules, link your Detach card in the Admin area, and keep the card with you. Setup takes a few minutes."
+  },
+  {
+    "question": "What can Detach Guardian block?",
+    "answer": "Social media apps, YouTube and game sites are pre-selected from day one, and adult content is blocked by default. You can also add any app or category using Apple's Screen Time."
+  },
+  {
+    "question": "Can I schedule school hours and bedtime?",
+    "answer": "Yes. Set school hours, homework time or bedtime once, and blocks start automatically every day."
+  },
+  {
+    "question": "Can schools use Detach Guardian?",
+    "answer": "Yes. Detach Guardian offers school-hours blocking on student iPhones, run by staff. If you are ordering for a class or a whole school, contact us."
+  },
+  {
+    "question": "How much does Detach Guardian cost?",
+    "answer": "The Detach card is $14.99 as a one-time purchase, with free worldwide shipping and a 30-day money-back guarantee. For the app price, see the App Store listing."
   },
   {
     "question": "Does Detach Guardian collect data?",
     "answer": "No accounts, no ads, no tracking. App choices stay on the device. See the Privacy Policy."
   },
   {
-    "question": "How much is it?",
-    "answer": "App: [APP PRICE]. Card: $14.99."
-  },
-  {
     "question": "Is it the same as Detach?",
     "answer": "Same card, different purpose: Detach is for blocking your own phone. Guardian is for adults setting rules on a child's or student's phone."
   }
 ];
+
+const renderAnswer = (answer: string) =>
+  answer.split(/(Detach card|contact us|App Store listing)/g).map((part, i) => {
+    const className = "text-foreground underline underline-offset-2";
+    if (part === "Detach card") return <Link key={i} to="/shop" className={className}>{part}</Link>;
+    if (part === "contact us") return <Link key={i} to="/contact" className={className}>{part}</Link>;
+    if (part === "App Store listing") return <a key={i} href={APP_STORE_URL} className={className}>{part}</a>;
+    return part;
+  });
 
 const DetachFaq = () => {
   useEffect(() => {
@@ -74,8 +103,17 @@ const DetachFaq = () => {
     faqScript.id = "faq-page-schema";
     faqScript.textContent = JSON.stringify(faqPageSchema(faqs));
     document.head.appendChild(faqScript);
+    const breadcrumbScript = document.createElement("script");
+    breadcrumbScript.type = "application/ld+json";
+    breadcrumbScript.id = "faq-breadcrumb-schema";
+    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "FAQ", path: PATH },
+    ]));
+    document.head.appendChild(breadcrumbScript);
     return () => {
       faqScript.remove();
+      breadcrumbScript.remove();
       resetCanonical();
       resetSocialMeta();
     };
@@ -87,10 +125,6 @@ const DetachFaq = () => {
       <JsonLd
         data={[
           softwareApplicationSchema(PATH),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "FAQ", path: PATH },
-          ]),
         ]}
       />
 
@@ -111,10 +145,7 @@ const DetachFaq = () => {
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent forceMount className="text-muted-foreground">
-                    {faq.answer}
-                    {faq.question === "Does Detach Guardian collect data?" && (
-                      <Link to="/detach-guardian-privacy-policy" className="text-foreground underline ml-1">Privacy Policy</Link>
-                    )}
+                    {renderAnswer(faq.answer)}
                   </AccordionContent>
                 </AccordionItem>
               ))}

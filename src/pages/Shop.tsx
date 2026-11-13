@@ -9,7 +9,8 @@ import Footer from "@/components/landing/Footer";
 import AppScreenshots from "@/components/shop/AppScreenshots";
 import nfcDevice from "@/assets/nfc-device.jpg";
 import { orderTotal } from "@/lib/commerce";
-import { cardProductSchema } from "@/lib/schema";
+import { breadcrumbSchema, cardProductSchema } from "@/lib/schema";
+import { Breadcrumbs } from "@/components/geo/GeoBlocks";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 
 const Shop = () => {
@@ -74,7 +75,16 @@ const Shop = () => {
       path: "/shop",
       type: "website",
     });
+    const breadcrumbScript = document.createElement("script");
+    breadcrumbScript.type = "application/ld+json";
+    breadcrumbScript.id = "shop-breadcrumb-schema";
+    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Shop", path: "/shop" },
+    ]));
+    document.head.appendChild(breadcrumbScript);
     return () => {
+      breadcrumbScript.remove();
       resetCanonical();
       resetSocialMeta();
     };
@@ -176,7 +186,7 @@ const Shop = () => {
           }}
         />
         <div className="max-w-5xl mx-auto">
-
+          <Breadcrumbs current="Shop" />
           <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Product Image */}
             <motion.div
