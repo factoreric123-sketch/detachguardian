@@ -6,9 +6,9 @@ import Footer from "@/components/landing/Footer";
 import StoreBadges from "@/components/StoreBadges";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
-import { JsonLd, Breadcrumbs } from "@/components/geo/GeoBlocks";
+import { Breadcrumbs } from "@/components/geo/GeoBlocks";
 import { APP_PRICING } from "@/lib/commerce";
-import { APP_STORE_URL, breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
+import { APP_STORE_URL, breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 
 const PATH = "/detach-faq";
 
@@ -71,20 +71,22 @@ const faqs = [
   },
   {
     "question": "Does Detach Guardian collect data?",
-    "answer": "No accounts, no ads, no tracking. App choices stay on the device. See the Privacy Policy."
+    "answer": "No. Detach Guardian has no accounts, no ads and no tracking, and your app choices stay on the device. Read the Privacy Policy for details."
   },
   {
-    "question": "Is it the same as Detach?",
-    "answer": "Same card, different purpose: Detach is for blocking your own phone. Guardian is for adults setting rules on a child's or student's phone."
+    "question": "Is Detach Guardian the same as Detach?",
+    "answer": "No, but they use the same Detach card. Detach is for blocking your own phone. Detach Guardian is for adults setting rules on a child's or student's iPhone."
   }
 ];
 
 const renderAnswer = (answer: string) =>
-  answer.split(/(Detach card|contact us|App Store listing)/g).map((part, i) => {
+  answer.split(/(Detach card|contact us|App Store listing|Privacy Policy|Detach(?= is for blocking your own phone))/g).map((part, i) => {
     const className = "text-foreground underline underline-offset-2";
     if (part === "Detach card") return <Link key={i} to="/shop" className={className}>{part}</Link>;
     if (part === "contact us") return <Link key={i} to="/contact" className={className}>{part}</Link>;
     if (part === "App Store listing") return <a key={i} href={APP_STORE_URL} className={className}>{part}</a>;
+    if (part === "Privacy Policy") return <Link key={i} to="/detach-guardian-privacy-policy" className={className}>{part}</Link>;
+    if (part === "Detach") return <a key={i} href="https://getdetach.app" className={className}>{part}</a>;
     return part;
   });
 
@@ -122,11 +124,6 @@ const DetachFaq = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <JsonLd
-        data={[
-          softwareApplicationSchema(PATH),
-        ]}
-      />
 
       <main className="pt-24 pb-16 px-6">
         <div className="max-w-3xl mx-auto">
@@ -141,7 +138,7 @@ const DetachFaq = () => {
             <Accordion type="single" collapsible className="space-y-3">
               {faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`faq-${i}`} className="glass-card px-6 border-none">
-                  <AccordionTrigger className="text-left font-semibold hover:no-underline">
+                  <AccordionTrigger headingLevel="h2" className="text-left font-semibold hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent forceMount className="text-muted-foreground">

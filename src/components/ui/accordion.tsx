@@ -16,9 +16,14 @@ AccordionItem.displayName = "AccordionItem";
 
 const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex">
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & { headingLevel?: "h2" | "h3" }
+>(({ className, children, headingLevel = "h3", ...props }, ref) => (
+  <AccordionPrimitive.Header asChild>
+    {React.createElement(headingLevel, {
+      className: "flex",
+      // Preserve the existing h3 typography when only the semantic level changes.
+      ...(headingLevel === "h2" ? { style: { letterSpacing: "-0.015em", lineHeight: "inherit" } } : {}),
+    },
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
@@ -29,7 +34,7 @@ const AccordionTrigger = React.forwardRef<
     >
       {children}
       <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-    </AccordionPrimitive.Trigger>
+    </AccordionPrimitive.Trigger>)}
   </AccordionPrimitive.Header>
 ));
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;

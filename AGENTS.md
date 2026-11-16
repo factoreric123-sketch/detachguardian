@@ -3,6 +3,7 @@
 - Keep Guardian legal content in its own route component, separate from the main Detach privacy policy, so the two products' disclosures remain independent.
 - Serve only Guardian-reviewed pages from the remix router and discovery files; keep legacy Detach source unmounted so old-product claims cannot appear as Guardian content.
 - Generate standalone FAQ text and FAQPage metadata from one plain-text question list, keeping answers mounted; manage FAQ and Shop breadcrumb metadata in head with cleanup so navigation cannot leave stale schemas.
+- Mount Guardian SoftwareApplication metadata only on the homepage with its homepage URL; allow FAQ accordion heading levels to change without changing interaction or typography.
 - Omit structured-data prices and download URLs until Guardian values are confirmed; visible brackets are not valid commerce metadata.
 - Use shared commerce constants for card metadata and displayed quantity/magnet totals so confirmed prices stay consistent.
 - Use the uploaded Guardian logo through its CDN asset pointer for site branding and a locally resized derivative for the favicon, preserving the supplied artwork.

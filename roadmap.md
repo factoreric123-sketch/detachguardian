@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Correct homepage-only SoftwareApplication metadata, replace the two FAQ answers and links, and preserve accordion styling with H2 questions; verify all three fixes.
 - [x] Replace the standalone FAQ with the supplied 16 answers, preserving the two existing answers.
 - [x] Add FAQ and Shop breadcrumb metadata and verify collapsed answers and links.
 - [x] Convert homepage, shop, FAQ, navigation and metadata to Guardian without redesigning.

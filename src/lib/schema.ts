@@ -17,7 +17,7 @@ export const softwareApplicationSchema = (path: string) => ({
   applicationSubCategory: "Parental Controls",
   description:
     "Detach Guardian lets adults set screen-time rules on a child’s or student’s iPhone. Rules are behind a six-digit admin code, strict mode is always on, and schedules start blocks automatically.",
-  url: abs(path),
+  url: `${SITE}/`,
   downloadUrl: APP_STORE_URL,
   sameAs: [APP_STORE_URL],
   brand: { "@type": "Brand", name: "Detach" },
@@ -30,6 +30,7 @@ export const DEFINITION_LINE =
   "Detach Guardian is an iPhone parental control app. Only an adult can end a block, using a physical Detach card or a 6-digit admin code.";
 
 export const homepageSchemas = (logoUrl: string) => [
+  softwareApplicationSchema("/"),
   {
     "@context": "https://schema.org",
     "@type": "Organization",
