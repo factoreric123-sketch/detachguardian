@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const audiences = [
   { name: "Parents & guardians", description: "Bedtime, homework and weekend rules your child can't switch off." },
@@ -17,7 +18,7 @@ const Comparison = () => {
           className="mb-12 text-center"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            Who it’s <span className="text-gradient">for</span>
+            Who Detach Guardian is <span className="text-gradient">for</span>
           </h2>
         </motion.div>
 
@@ -31,7 +32,7 @@ const Comparison = () => {
           <div className="grid md:grid-cols-3 gap-px bg-border/20 rounded-xl overflow-hidden">
             {audiences.map((audience) => (
               <div key={audience.name} className="bg-background p-6">
-                <h3 className="text-base font-semibold mb-2 text-foreground">{audience.name}</h3>
+                <h3 className="text-base font-semibold mb-2 text-foreground">{audience.name === "Schools" ? <Link to="/contact" className="hover:underline">Schools</Link> : audience.name}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{audience.description}</p>
               </div>
             ))}

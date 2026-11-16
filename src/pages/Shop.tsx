@@ -9,7 +9,7 @@ import Footer from "@/components/landing/Footer";
 import AppScreenshots from "@/components/shop/AppScreenshots";
 import nfcDevice from "@/assets/nfc-device.jpg";
 import { orderTotal } from "@/lib/commerce";
-import { breadcrumbSchema, cardProductSchema } from "@/lib/schema";
+import { breadcrumbSchema, cardProductSchema, SHOP_DESCRIPTION } from "@/lib/schema";
 import { Breadcrumbs } from "@/components/geo/GeoBlocks";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 
@@ -69,9 +69,8 @@ const Shop = () => {
     window.scrollTo(0, 0);
     setCanonical("/shop");
     setSocialMeta({
-      title: "The Detach Card for Detach Guardian",
-      description:
-        "The physical key that ends a block early. Keep it with the adult. Free worldwide shipping and a 30-day money-back guarantee.",
+      title: "Detach Card: Physical Key for iPhone Parental Controls | $14.99",
+      description: SHOP_DESCRIPTION,
       path: "/shop",
       type: "website",
     });
@@ -182,7 +181,7 @@ const Shop = () => {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(cardProductSchema()),
+            __html: JSON.stringify(cardProductSchema(nfcDevice)),
           }}
         />
         <div className="max-w-5xl mx-auto">

@@ -13,7 +13,8 @@ import BestPractices from "@/components/landing/BestPractices";
 import Privacy from "@/components/landing/Privacy";
 import Reality from "@/components/landing/Reality";
 import Footer from "@/components/landing/Footer";
-import { softwareApplicationSchema } from "@/lib/schema";
+import { homepageSchemas } from "@/lib/schema";
+import logo from "@/assets/guardian-logo.png.asset.json";
 import { setCanonical, setSocialMeta } from "@/lib/canonical";
 
 const Index = () => {
@@ -31,7 +32,7 @@ const Index = () => {
 
   useEffect(() => {
     setCanonical("/");
-    setSocialMeta({ title: "Detach Guardian – Screen Time Rules Kids Can’t Undo", description: "Parental controls for iPhone that hold. Block apps, games and adult sites, run school and bedtime schedules, and end blocks only with the Detach card.", path: "/" });
+    setSocialMeta({ title: "Detach Guardian | iPhone Parental Controls Kids Can't Undo", description: "Parental controls for iPhone that hold. Block apps, games and adult sites, run school and bedtime schedules, and end blocks only with the Detach card.", path: "/" });
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
@@ -43,7 +44,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationSchema("/")) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchemas(logo.url)) }}
       />
       <Navbar />
       <Hero />

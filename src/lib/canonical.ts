@@ -39,7 +39,7 @@ const setMeta = (selector: string, attr: "name" | "property", key: string, conte
 };
 
 const DEFAULTS = {
-  title: "Detach Guardian – Screen Time Rules Kids Can't Undo",
+  title: "Detach Guardian | iPhone Parental Controls Kids Can't Undo",
   description:
     "Parental controls for iPhone that hold. Block apps, games and adult sites, run school and bedtime schedules, and end blocks only with the Detach card.",
   type: "website" as const,

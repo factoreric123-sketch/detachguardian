@@ -15,7 +15,7 @@ const Product = () => {
           className="mb-10"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
-            The <span className="text-gradient">Detach Card</span>
+            <Link to="/shop" className="no-underline">The <span className="text-gradient">Detach Card</span></Link>
           </h2>
         </motion.div>
 

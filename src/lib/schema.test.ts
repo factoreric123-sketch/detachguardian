@@ -25,3 +25,16 @@ describe("Guardian product constraints", () => {
     expect(softwareApplicationSchema("/").downloadUrl).not.toContain("6759267252");
   });
 });
+import { homepageSchemas } from "./schema";
+describe("homepage and shop schema", () => {
+  it("MobileApplication has no offers and targets iOS 17", () => {
+    const app = homepageSchemas("/logo.png")[2];
+    expect(app.operatingSystem).toBe("iOS 17 or later");
+    expect(app).not.toHaveProperty("offers");
+  });
+  it("card offer has free shipping and 30-day returns", () => {
+    const o = cardProductSchema("/card.jpg").offers;
+    expect(o.shippingDetails.shippingRate.value).toBe(0);
+    expect(o.hasMerchantReturnPolicy.merchantReturnDays).toBe(30);
+  });
+});

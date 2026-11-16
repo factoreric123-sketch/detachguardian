@@ -11,8 +11,8 @@ const Reality = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-6">
-            What Guardian{" "}
-            <span className="text-gradient">blocks</span>
+            What Detach Guardian blocks on your child’s{" "}
+            <span className="text-gradient">iPhone</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed mb-10">
             Choose apps, websites and whole categories with Apple's Screen Time.

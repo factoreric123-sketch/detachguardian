@@ -40,10 +40,13 @@ const Hero = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.22 }}
-          className="text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
+          className="text-lg text-muted-foreground max-w-xl mx-auto mb-4 leading-relaxed"
         >
           Block apps and websites on your child’s iPhone. Rules sit behind your admin code, the app can’t be deleted mid-block, and only an adult can end a block early, with a tap of the Detach card or the admin code.
         </motion.p>
+        <p className="text-xs text-muted-foreground/70 max-w-xl mx-auto mb-8 leading-relaxed">
+          Detach Guardian is an iPhone parental control app. Only an adult can end a block, using a physical Detach card or a 6-digit admin code.
+        </p>
 
         {/* Buttons */}
         <motion.div

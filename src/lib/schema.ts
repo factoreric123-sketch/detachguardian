@@ -23,20 +23,57 @@ export const softwareApplicationSchema = (path: string) => ({
   brand: { "@type": "Brand", name: "Detach" },
 });
 
-export const cardProductSchema = () => ({
+export const SHOP_DESCRIPTION =
+  "The Detach card ends a block early on a child's iPhone running Detach Guardian. $14.99 one-time, free worldwide shipping, 30-day money-back guarantee.";
+
+export const DEFINITION_LINE =
+  "Detach Guardian is an iPhone parental control app. Only an adult can end a block, using a physical Detach card or a 6-digit admin code.";
+
+export const homepageSchemas = (logoUrl: string) => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Detach Guardian",
+    url: `${SITE}/`,
+    logo: abs(logoUrl),
+    sameAs: ["https://getdetach.app", APP_STORE_URL],
+  },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Detach Guardian", url: `${SITE}/` },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "Detach Guardian",
+    operatingSystem: "iOS 17 or later",
+    applicationCategory: "UtilitiesApplication",
+    url: APP_STORE_URL,
+    description: DEFINITION_LINE,
+  },
+];
+
+export const cardProductSchema = (imagePath?: string) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Detach Card",
-  description:
-    "The physical key that ends a Detach Guardian block early. Keep the Detach card with the adult.",
-  brand: { "@type": "Brand", name: "Detach" },
-  category: "App Blocker",
+  description: SHOP_DESCRIPTION,
+  ...(imagePath ? { image: abs(imagePath) } : {}),
+  brand: { "@type": "Brand", name: "Detach Guardian" },
   url: `${SITE}/shop`,
   offers: {
     "@type": "Offer",
     price: (CARD_PRICE_CENTS / 100).toFixed(2),
     priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
     url: `${SITE}/shop`,
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" },
+    },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 30,
+      refundType: "https://schema.org/FullRefund",
+    },
   },
 });
 

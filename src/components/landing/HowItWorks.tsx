@@ -35,8 +35,8 @@ const HowItWorks = () => {
           className="mb-10"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
-            Set up in{" "}
-            <span className="text-gradient">a few minutes.</span>
+            How to set up Detach Guardian on your child’s{" "}
+            <span className="text-gradient">iPhone</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-xl">
             Set the rules once, then let schedules start blocks automatically.
