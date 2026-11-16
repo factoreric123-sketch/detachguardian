@@ -25,7 +25,8 @@ export const setCanonical = (path: string) => {
 
 export const resetCanonical = () => {
   const link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-  if (link) link.href = `${SITE}/`;
+  // No fallback canonical: each route sets its own.
+  if (link) link.remove();
 };
 
 const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
@@ -72,4 +73,5 @@ export const resetSocialMeta = () => {
     path: "/",
     type: "website",
   });
+  document.head.querySelector('meta[property="og:url"]')?.remove();
 };
