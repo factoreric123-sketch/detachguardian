@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { contactSchema } from "./validation.ts";
+import { sendTemplateEmail } from "../_shared/transactional-email-templates/send-email.ts";
 
 const respond = (body: object, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -30,8 +31,20 @@ Deno.serve(async (req) => {
       return respond({ error: "Your message could not be saved. Please try again." }, 500);
     }
 
-    // Keep messages safe while the owner restores a verified email connection.
-    return respond({ success: true, submissionId: data.id, notificationStatus: "pending" });
+    let notificationStatus = "pending";
+    try {
+      const sent = await sendTemplateEmail("contact-notification", "getdetach@gmail.com", {
+        templateData: parsed.data,
+        replyTo: parsed.data.email,
+        idempotencyKey: `contact-notification-${data.id}`,
+      });
+      notificationStatus = sent.sent ? "sent" : "suppressed";
+    } catch (error) {
+      console.error("Contact notification failed", error instanceof Error ? error.message : "Unknown email error");
+      notificationStatus = "failed";
+    }
+    await db.from("contact_submissions").update({ notification_status: notificationStatus }).eq("id", data.id);
+    return respond({ success: true, submissionId: data.id, notificationStatus });
   } catch {
     return respond({ error: "Contact service is unavailable. Please try again." }, 500);
   }

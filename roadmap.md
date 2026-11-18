@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Restore contact submissions and verify private storage through phone and desktop submissions.
-- [ ] Turn on Lovable Emails for contact notifications to getdetach@gmail.com; blocked until the sending domain is verified.
+- [x] Deploy the missing auth email hook and verify Lovable Emails contact notifications to getdetach@gmail.com.
 - [x] Correct homepage-only SoftwareApplication metadata, replace the two FAQ answers and links, and preserve accordion styling with H2 questions; verify all three fixes.
 - [x] Replace the standalone FAQ with the supplied 16 answers, preserving the two existing answers.
 - [x] Add FAQ and Shop breadcrumb metadata and verify collapsed answers and links.

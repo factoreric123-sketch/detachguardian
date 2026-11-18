@@ -1,19 +1,20 @@
 import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
-import { EmailAPIError, sendLovableEmail } from 'npm:@lovable.dev/email-js@0.1.0'
+import { EmailAPIError, sendLovableEmail } from 'npm:@lovable.dev/email-js@0.8.0'
 import { TEMPLATES } from './registry.ts'
 
 // Server-only: reads LOVABLE_API_KEY. Import from edge functions only — never
 // expose sending to the browser.
 
 // Configuration baked in at scaffold time
-const SITE_NAME = "Detach"
-// SENDER_DOMAIN is the verified sender subdomain FQDN (e.g., "notify.example.com").
-// It MUST match the subdomain delegated to Lovable's nameservers. NEVER use the root domain.
+const SITE_NAME = "Detach Guardian"
+// SENDER_DOMAIN is the verified sender FQDN: a delegated subdomain (e.g., "notify.example.com"), or, on a
+// domain registered through Lovable, the domain itself or a name under it (e.g., "example.com", "app.example.com").
+// It MUST match the sender verified in Lovable's email setup.
 const SENDER_DOMAIN = "notify.getdetach.app"
 // FROM_DOMAIN is the domain shown in the From: header (e.g., "example.com").
 // Can be the root domain when display_from_root is enabled — this is cosmetic only.
-const FROM_DOMAIN = "getdetach.app"
+const FROM_DOMAIN = "notify.getdetach.app"
 
 export type SendTemplateEmailResult =
   | { sent: true }

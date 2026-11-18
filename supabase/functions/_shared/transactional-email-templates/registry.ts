@@ -15,8 +15,10 @@ import { template as startUsingDetach } from './start-using-detach.tsx'
 import { template as paymentFailedFollowup } from './payment-failed-followup.tsx'
 import { template as reviewOffer } from './review-offer.tsx'
 import { template as shippingConfirmation } from './shipping-confirmation.tsx'
+import { template as contactNotification } from './contact-notification.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'contact-notification': contactNotification,
   'order-confirmation': orderConfirmation,
   'order-notification-internal': orderNotificationInternal,
   'start-using-detach': startUsingDetach,
