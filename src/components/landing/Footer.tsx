@@ -17,6 +17,22 @@ const Footer = () => {
               Detach Guardian: parental controls for iPhone that use a physical card, so screen-time rules actually hold.
             </p>
             <StoreBadges compact />
+            <a
+              href="https://fazier.com/launches/www.detachguardian.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Detach Guardian launched on Fazier"
+              className="mt-4 inline-flex items-center justify-center rounded-lg border border-black/10 bg-white px-3 py-2 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <img
+                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=neutral"
+                width={120}
+                height={51}
+                alt="Detach Guardian launched on Fazier"
+                className="block h-auto"
+                loading="lazy"
+              />
+            </a>
           </div>
 
           {/* Product links */}
