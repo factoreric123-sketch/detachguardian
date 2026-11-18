@@ -18,3 +18,17 @@ describe("Hero pricing note", () => {
     expect(Number(stated![1]) * 100).toBe(CARD_PRICE_CENTS);
   });
 });
+
+describe("Hero privacy note", () => {
+  it("sits under the pricing line with the full sentence", () => {
+    const priceAt = hero.indexOf("one time.");
+    const privacyAt = hero.indexOf("Your app choices stay on the device.");
+    expect(privacyAt).toBeGreaterThan(priceAt);
+    expect(hero).toContain("No accounts, no ads, no");
+  });
+
+  it("links the word tracking to the Guardian privacy policy route", () => {
+    expect(hero).toMatch(/href="\/detach-guardian-privacy-policy"/);
+    expect(hero).toMatch(/>\s*tracking\s*<\/a>/);
+  });
+});

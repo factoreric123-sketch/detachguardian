@@ -66,6 +66,16 @@ const Hero = () => {
           <p className="text-xs text-muted-foreground max-w-xs md:max-w-md mx-auto pt-1 leading-relaxed text-pretty">
             Free to download. The Detach card is $14.99, one time.
           </p>
+          <p className="text-xs text-muted-foreground max-w-xs md:max-w-2xl mx-auto pt-1 leading-relaxed text-pretty">
+            No accounts, no ads, no{" "}
+            <a
+              href="/detach-guardian-privacy-policy"
+              className="text-foreground underline decoration-foreground/40 underline-offset-2 transition-colors hover:text-foreground/80"
+            >
+              tracking
+            </a>
+            . Your app choices stay on the device.
+          </p>
         </motion.div>
 
 
