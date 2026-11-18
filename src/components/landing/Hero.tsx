@@ -63,6 +63,9 @@ const Hero = () => {
           >
             Order the card
           </a>
+          <p className="text-xs text-muted-foreground max-w-xs md:max-w-md mx-auto pt-1 leading-relaxed text-pretty">
+            Free to download. The Detach card is $14.99, one time.
+          </p>
         </motion.div>
 
 
