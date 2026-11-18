@@ -10,3 +10,4 @@
 - [x] Replace the getting-started email with QR setup instructions and shared iOS activation code.
 - [x] Import 5,000 unique QR values and assign a stable distinct QR per completed order.
 - [x] Deploy and verify email functions and QR assignment safeguards.
+- [x] Add the Fazier launch badge to the footer on Home, Shop and FAQ only, linking to fazier.com until the launch page is live.
