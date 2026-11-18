@@ -47,7 +47,7 @@ const Contact = () => {
     if (error) {
       toast({ title: "Something went wrong", description: "Please try again.", variant: "destructive" });
     } else {
-      toast({ title: "Message sent!", description: "We'll get back to you soon." });
+      toast({ title: "Message received!", description: "Thank you for contacting Detach Guardian." });
       setName("");
       setEmail("");
       setMessage("");

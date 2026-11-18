@@ -152,6 +152,36 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          notification_id: string | null
+          notification_status: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          notification_id?: string | null
+          notification_status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          notification_id?: string | null
+          notification_status?: string
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string

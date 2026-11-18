@@ -8,4 +8,5 @@
 - Use shared commerce constants for card metadata and displayed quantity/magnet totals so confirmed prices stay consistent.
 - Use the uploaded Guardian logo through its CDN asset pointer for site branding and a locally resized derivative for the favicon, preserving the supplied artwork.
 - Keep existing checkout and email services unchanged during the content-only conversion; do not display legacy Detach QR activation instructions as Guardian instructions.
+- Validate and store contact submissions through the server in a service-role-only table before email notification; never discard messages when sending credentials fail.
 - Assign confirmation order numbers through the service-role-only `get_or_create_order_number` RPC keyed by Stripe checkout session in both confirmation send paths; a unique nullable confirmation code and per-session transaction lock keep new random numbers collision-safe and retry-stable while preserving historical identity-based numbers privately.
