@@ -122,7 +122,7 @@ serve(async (req) => {
       // Never send duplicates: once this email has been sent to an address,
       // that address is permanently marked and never emailed again.
       if (existing?.sent_at) {
-        console.log("Follow-up already sent for this email, never resending:", email);
+        console.log("Follow-up already sent for this email, never resending");
         return new Response(JSON.stringify({ received: true }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
           status: 200,
@@ -153,7 +153,7 @@ serve(async (req) => {
           },
         });
         if (sendError) console.error("Failed to send payment follow-up email:", sendError);
-        else console.log("Payment failed follow-up email queued for:", email);
+        else console.log("Payment failed follow-up email queued", pi.id);
       }
 
       return new Response(JSON.stringify({ received: true }), {
@@ -280,10 +280,10 @@ serve(async (req) => {
           .insert({ stripe_session_id: fullSession.id, recipient_email: recipient });
         if (claimError) {
           if ((claimError as any).code === "23505") {
-            console.log(`Order confirmation already sent to ${recipient} for session ${fullSession.id}, skipping.`);
+            console.log(`Order confirmation already sent for session ${fullSession.id}, skipping.`);
             continue;
           }
-          console.error(`Failed to claim send slot for ${recipient}:`, claimError);
+          console.error("Failed to claim send slot:", claimError);
           continue;
         }
         const { error: emailError } = await sendEmailAndLog(supabase, {
@@ -302,9 +302,9 @@ serve(async (req) => {
           },
         });
         if (emailError) {
-          console.error(`Failed to send order confirmation to ${recipient}:`, emailError);
+          console.error("Failed to send order confirmation:", emailError);
         } else {
-          console.log("Order confirmation email queued for:", recipient);
+          console.log("Order confirmation email queued for session:", fullSession.id);
         }
       }
 
@@ -385,7 +385,7 @@ serve(async (req) => {
         if (reviewEmailError) {
           console.error("Failed to send review-offer email:", reviewEmailError);
         } else {
-          console.log("Review-offer email queued for:", customerEmail);
+          console.log("Review-offer email queued for session:", fullSession.id);
         }
       }
 
@@ -408,7 +408,7 @@ serve(async (req) => {
             console.error("Failed to schedule shipping confirmation:", shipError);
           }
         } else {
-          console.log("Shipping confirmation scheduled for", sendAfter.toISOString(), "->", customerEmail);
+          console.log("Shipping confirmation scheduled for", sendAfter.toISOString(), "for session", fullSession.id);
         }
       }
     }

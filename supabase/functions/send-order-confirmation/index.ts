@@ -93,9 +93,9 @@ serve(async (req) => {
         .insert({ stripe_session_id: sessionId, recipient_email: recipient });
       if (dedupeError) {
         if (dedupeError.code === "23505") {
-          console.log(`Order confirmation already sent to ${recipient} for ${sessionId}`);
+          console.log(`Order confirmation already sent for ${sessionId}`);
         } else {
-          console.error(`Dedupe insert failed for ${recipient}:`, dedupeError.message);
+          console.error("Dedupe insert failed:", dedupeError.message);
         }
         continue;
       }
@@ -116,7 +116,7 @@ serve(async (req) => {
         },
       });
       if (emailError) {
-        console.error(`Failed to send order confirmation to ${recipient}:`, emailError);
+        console.error("Failed to send order confirmation:", emailError);
       }
     }
 

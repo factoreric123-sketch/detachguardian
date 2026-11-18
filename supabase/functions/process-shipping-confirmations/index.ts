@@ -7,20 +7,16 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// Sends due shipping-confirmation emails. Called by a scheduled job; the
-// apikey header must match the project's anon key. The function only sends
+// Sends due shipping-confirmation emails. Called by a scheduled job; requires the
+// service role key as a bearer token. The function only sends
 // emails that were already scheduled by the Stripe webhook, so calling it
 // extra times is harmless and idempotent.
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
-  const auth = req.headers.get("apikey") || "";
-  // Accept either the runtime's publishable key or the site's public anon JWT
-  // (both are public, non-secret keys; the function only sends emails that
-  // were already scheduled by the Stripe webhook).
-  const SITE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR4bHBscGxpYXlsdmFnbmVudWNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4MzY0MDYsImV4cCI6MjA5MDQxMjQwNn0.EOXXKbqXKm_UreQz1zrRZJqQHMVR6cPa4i0tfVVOqjw";
-  const expected = Deno.env.get("SUPABASE_ANON_KEY") || "";
-  if (!auth || (auth !== expected && auth !== SITE_ANON_KEY)) {
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!serviceKey || token !== serviceKey) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -63,12 +59,12 @@ Deno.serve(async (req) => {
         },
       });
       if (emailError) {
-        console.error("Failed to send shipping confirmation:", row.recipient_email, emailError);
+        console.error("Failed to send shipping confirmation:", row.id, emailError);
         // Unclaim so it can be retried on the next run.
         await supabase.from("shipping_confirmation_sends").update({ sent_at: null }).eq("id", row.id);
       } else {
         sent++;
-        console.log("Shipping confirmation sent to:", row.recipient_email);
+        console.log("Shipping confirmation sent:", row.id);
       }
     }
 

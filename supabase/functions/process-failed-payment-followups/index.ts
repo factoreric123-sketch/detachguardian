@@ -72,7 +72,7 @@ serve(async (req) => {
       });
 
       if (emailError) {
-        console.error("Failed to send payment-failed follow-up to", row.email, emailError);
+        console.error("Failed to send payment-failed follow-up", row.id, emailError);
         await supabase
           .from("failed_payment_followups")
           .update({ sent_at: null })
@@ -81,7 +81,7 @@ serve(async (req) => {
       }
 
       processed++;
-      console.log("Payment failed follow-up queued for:", row.email);
+      console.log("Payment failed follow-up queued:", row.id);
     }
 
     return new Response(JSON.stringify({ processed }), {

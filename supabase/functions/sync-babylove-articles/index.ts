@@ -89,7 +89,7 @@ function isServiceRole(req: Request): boolean {
   if (!token) return false;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (serviceKey && token === serviceKey) return true;
-  return parseJwtClaims(token)?.role === "service_role";
+  return false;
 }
 
 Deno.serve(async (req) => {
