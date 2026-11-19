@@ -8,7 +8,6 @@ import adminCode from "@/assets/guardian-06-admin-code.png.asset.json";
 import modes from "@/assets/guardian-07-modes.png.asset.json";
 import cardLock from "@/assets/guardian-08-card-lock.png.asset.json";
 import schedule from "@/assets/guardian-09-schedule.png.asset.json";
-import quotes from "@/assets/guardian-10-quotes.png.asset.json";
 
 const screenshots = [
   { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
@@ -17,7 +16,6 @@ const screenshots = [
   { src: cardLock.url, alt: "Detach Guardian Card Lock linking the app to one Detach card" },
   { src: modes.url, alt: "Detach Guardian modes for focus and school blocking" },
   { src: schedule.url, alt: "Detach Guardian schedule editor for automatic daily blocking" },
-  { src: quotes.url, alt: "Detach Guardian quotes shown when a blocked app is opened" },
 ];
 
 const AppScreenshots = () => {
