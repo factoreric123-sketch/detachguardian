@@ -30,7 +30,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
-          className="text-[clamp(2.5rem,8vw,5.5rem)] font-black tracking-[-0.03em] leading-[0.98] mb-6 text-balance"
+          className="text-[clamp(2.5rem,8vw,5.5rem)] font-black tracking-[-0.03em] !leading-[1.18] mb-6 text-balance"
         >
           Screen time rules your kids{" "}
           <span className="text-gradient">can’t undo.</span>
