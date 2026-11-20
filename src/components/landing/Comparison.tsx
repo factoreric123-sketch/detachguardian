@@ -39,6 +39,7 @@ const Comparison = () => {
           </div>
         </motion.div>
 
+        <p className="mt-6 text-center text-sm"><Link to="/parental-controls-iphone" className="text-foreground underline underline-offset-4">Read the iPhone parental controls guide</Link></p>
       </div>
     </section>
   );

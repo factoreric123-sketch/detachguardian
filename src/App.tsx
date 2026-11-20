@@ -12,6 +12,7 @@ import Shop from "./pages/Shop";
 import DetachFaq from "./pages/DetachFaq";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
+import ParentalControlsIphone from "./pages/ParentalControlsIphone";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/parental-controls-iphone" element={<ParentalControlsIphone />} />
           <Route path="/guardian-faq" element={<DetachFaq />} />
           <Route path="/privacy-policy" element={<DetachGuardianPrivacyPolicy />} />
           <Route path="/detach-faq" element={<DetachFaq />} />

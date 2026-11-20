@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add the supplied iPhone parental-controls guide, route-local metadata, open FAQs, sitemap entry and two discovery links; verify navigation and mobile layout.
+- [ ] Confirm the guide's comparison destination: /vs/apple-screen-time is not mounted; awaiting the user's link choice.
 - [x] Restore contact submissions and verify private storage through phone and desktop submissions.
 - [x] Deploy the missing auth email hook and verify Lovable Emails contact notifications to getdetach@gmail.com.
 - [x] Correct homepage-only SoftwareApplication metadata, replace the two FAQ answers and links, and preserve accordion styling with H2 questions; verify all three fixes.
