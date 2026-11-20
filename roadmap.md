@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Add the supplied iPhone parental-controls guide, route-local metadata, open FAQs, sitemap entry and two discovery links; verify navigation and mobile layout.
-- [ ] Confirm the guide's comparison destination: /vs/apple-screen-time is not mounted; awaiting the user's link choice.
+- [x] Keep the requested /vs/apple-screen-time comparison link for the planned page, as confirmed by the user.
 - [x] Restore contact submissions and verify private storage through phone and desktop submissions.
 - [x] Deploy the missing auth email hook and verify Lovable Emails contact notifications to getdetach@gmail.com.
 - [x] Correct homepage-only SoftwareApplication metadata, replace the two FAQ answers and links, and preserve accordion styling with H2 questions; verify all three fixes.
@@ -13,3 +13,5 @@
 - [x] Import 5,000 unique QR values and assign a stable distinct QR per completed order.
 - [x] Deploy and verify email functions and QR assignment safeguards.
 - [x] Add the Fazier launch badge to the footer on Home, Shop and FAQ only, linking to fazier.com until the launch page is live.
+
+- [x] Center page and section headings consistently across Guardian pages; preserve readable left-aligned questions, paragraphs and controls, and verify desktop/mobile.

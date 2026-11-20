@@ -71,12 +71,12 @@ const DetachGuardianPrivacyPolicy = () => {
           <ArrowLeft className="w-4 h-4" />
           Back to home
         </Link>
-        <h1 className="text-4xl font-bold mb-6">Detach Guardian Privacy Policy</h1>
+        <h1 className="text-4xl font-bold mb-6 text-center">Detach Guardian Privacy Policy</h1>
         <p className="text-muted-foreground mb-8">Last updated: October 25, 2026</p>
         <div className="space-y-8 leading-relaxed">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="text-xl font-bold mb-3">{section.title}</h2>
+              <h2 className="text-xl font-bold mb-3 text-center">{section.title}</h2>
               <div className="space-y-3 text-muted-foreground">
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>

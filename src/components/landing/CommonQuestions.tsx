@@ -42,7 +42,7 @@ const CommonQuestions = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-8"
+          className="mb-8 text-center"
         >
           <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
             Common questions

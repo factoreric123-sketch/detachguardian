@@ -29,9 +29,9 @@ const Features = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-10"
+          className="mb-10 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
             Built for adults{" "}
             <span className="text-gradient">to control</span>
           </h2>

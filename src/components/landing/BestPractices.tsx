@@ -30,10 +30,10 @@ const BestPractices = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-10"
+          className="mb-10 text-center"
         >
           <p className="section-label mb-3">Practical tips</p>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
             Tips for parents{" "}
             <span className="text-gradient">and schools</span>
           </h2>

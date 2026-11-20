@@ -32,13 +32,13 @@ const HowItWorks = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-10"
+          className="mb-10 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
             How to set up Detach Guardian on your child’s{" "}
             <span className="text-gradient">iPhone</span>
           </h2>
-          <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-xl">
+          <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-xl mx-auto">
             Set the rules once, then let schedules start blocks automatically.
           </p>
         </motion.div>

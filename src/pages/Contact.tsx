@@ -61,11 +61,11 @@ const Contact = () => {
           <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center justify-center gap-3 mb-2">
           <Mail className="w-6 h-6 text-primary" />
-          <h1 className="text-3xl font-bold">Contact Us</h1>
+          <h1 className="text-3xl font-bold text-center">Contact Us</h1>
         </div>
-        <p className="text-muted-foreground mb-8">
+        <p className="text-muted-foreground mb-8 text-center">
           Have a question about Detach Guardian or ordering for a school? We’ll get back to you.
         </p>
 

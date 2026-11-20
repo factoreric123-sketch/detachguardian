@@ -145,7 +145,7 @@ const Shop = () => {
             </p>
             <div className="grid gap-4 md:grid-cols-2 mb-6 items-stretch">
               <div className="w-full bg-card/50 border border-border/60 rounded-[1.75rem] px-6 py-6 text-left shadow-2xl flex flex-col">
-                <h2 className="text-lg font-semibold tracking-tight mb-2">
+                <h2 className="text-lg font-semibold tracking-tight mb-2 text-center">
                   Want an extra Detach card?
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -209,14 +209,14 @@ const Shop = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="pt-2"
             >
-              <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3">
+              <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3 text-center">
                 Detach Card
               </p>
-              <h1 className="text-3xl md:text-4xl font-black tracking-tight mb-3">
+              <h1 className="text-3xl md:text-4xl font-black tracking-tight mb-3 text-center">
                 The Detach Card for{" "}
                 <span className="text-gradient">Detach Guardian</span>
               </h1>
-              <p className="text-muted-foreground mb-5 leading-relaxed">
+              <p className="text-muted-foreground mb-5 leading-relaxed text-center">
                 The physical key that ends a block early. Keep it with the adult.
               </p>
 

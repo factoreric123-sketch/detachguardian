@@ -7,7 +7,7 @@ import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/
 import { APP_STORE_URL, breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { GUIDE_PATH, guideFaqs } from "./parentalControlsContent";
 
-const heading = "text-2xl md:text-3xl font-bold mb-4";
+const heading = "text-2xl md:text-3xl font-bold mb-4 text-center";
 const paragraph = "text-muted-foreground leading-relaxed";
 const textLink = "text-foreground underline underline-offset-4";
 
@@ -42,7 +42,7 @@ export default function ParentalControlsIphone() {
       <Navbar />
       <main className="pt-28 pb-16 px-6">
         <article className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Parental Controls for iPhone: What Apple Offers and What Detach Guardian Adds</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">Parental Controls for iPhone: What Apple Offers and What Detach Guardian Adds</h1>
           <p className={paragraph}>Parental controls for iPhone let an adult choose which apps and websites a child can use and when. Apple builds them into iPhone as Screen Time. Detach Guardian is an iPhone parental control app that uses Apple's Screen Time to choose what to block, then adds a physical Detach card and a 6-digit admin code so only an adults can end a block.</p>
           <p className="text-sm text-muted-foreground leading-relaxed mt-4 mb-12">Last updated November 20, 2026. Apple features checked against <a href="https://support.apple.com/108806" target="_blank" rel="noopener" className={textLink}>Apple's published Screen Time documentation</a>.</p>
 

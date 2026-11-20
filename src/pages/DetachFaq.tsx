@@ -129,8 +129,8 @@ const DetachFaq = () => {
         <div className="max-w-3xl mx-auto">
           <Breadcrumbs current="FAQ" />
 
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Detach Guardian FAQ</h1>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-10">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-center">Detach Guardian FAQ</h1>
+          <p className="text-lg text-muted-foreground leading-relaxed mb-10 text-center">
             Quick answers about setting screen-time rules on a child’s or student’s iPhone.
           </p>
 
@@ -149,7 +149,7 @@ const DetachFaq = () => {
             </Accordion>
           </section>
 
-          <section className="mb-10">
+          <section className="mb-10 text-center">
             <h2 className="text-2xl font-semibold mb-3">Still have questions?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               Contact us for help with Detach Guardian or school orders.
