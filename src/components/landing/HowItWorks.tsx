@@ -34,7 +34,7 @@ const HowItWorks = () => {
           viewport={{ once: true }}
           className="mb-10 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight max-w-lg mx-auto">
             How to set up Detach Guardian on your child’s{" "}
             <span className="text-gradient">iPhone</span>
           </h2>

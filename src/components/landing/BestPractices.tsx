@@ -33,7 +33,7 @@ const BestPractices = () => {
           className="mb-10 text-center"
         >
           <p className="section-label mb-3">Practical tips</p>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight max-w-lg mx-auto">
             Tips for parents{" "}
             <span className="text-gradient">and schools</span>
           </h2>

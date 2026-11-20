@@ -47,7 +47,7 @@ const Reviews = ({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) => {
             </div>
             <span className="text-2xl md:text-3xl font-black tracking-tight">5/5</span>
           </div>
-          <Heading className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+          <Heading className="text-4xl md:text-5xl font-black tracking-tight !leading-tight">
             What our <span className="text-gradient">customers say</span>
           </Heading>
         </motion.div>

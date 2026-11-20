@@ -10,7 +10,7 @@ const Reality = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-6">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight mb-6">
             What Detach Guardian blocks on your child’s{" "}
             <span className="text-gradient">iPhone</span>
           </h2>

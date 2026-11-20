@@ -31,7 +31,7 @@ const Features = () => {
           viewport={{ once: true }}
           className="mb-10 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight max-w-lg mx-auto">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight max-w-lg mx-auto">
             Built for adults{" "}
             <span className="text-gradient">to control</span>
           </h2>

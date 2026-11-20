@@ -17,7 +17,7 @@ const Comparison = () => {
           viewport={{ once: true }}
           className="mb-12 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight">
             Who Detach Guardian is <span className="text-gradient">for</span>
           </h2>
         </motion.div>

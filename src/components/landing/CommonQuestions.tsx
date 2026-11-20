@@ -44,7 +44,7 @@ const CommonQuestions = () => {
           viewport={{ once: true }}
           className="mb-8 text-center"
         >
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight !leading-tight">
             Common questions
           </h2>
         </motion.div>
