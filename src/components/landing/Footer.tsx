@@ -44,6 +44,7 @@ const Footer = () => {
               <li><a href="/#how-it-works" className="hover:text-foreground transition-colors">How It Works</a></li>
               <li><a href="/shop" className="hover:text-foreground transition-colors">Shop</a></li>
               <li><Link to="/parental-controls-iphone" className="hover:text-foreground transition-colors">iPhone Parental Controls Guide</Link></li>
+              <li><Link to="/vs/apple-screen-time" className="hover:text-foreground transition-colors">Detach Guardian vs Apple Screen Time</Link></li>
             </ul>
           </div>
 

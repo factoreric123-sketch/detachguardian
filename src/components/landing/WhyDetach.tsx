@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 type CellValue = true | false | string;
 
@@ -72,6 +73,7 @@ const WhyDetach = () => {
             </tbody>
           </table>
         </motion.div>
+        <p className="mt-6 text-center text-sm"><Link to="/vs/apple-screen-time" className="text-foreground underline underline-offset-4">See the full comparison</Link></p>
       </div>
     </section>
   );

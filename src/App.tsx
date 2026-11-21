@@ -13,6 +13,7 @@ import DetachFaq from "./pages/DetachFaq";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 import ParentalControlsIphone from "./pages/ParentalControlsIphone";
+import AppleScreenTimeComparison from "./pages/AppleScreenTimeComparison";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/parental-controls-iphone" element={<ParentalControlsIphone />} />
+          <Route path="/vs/apple-screen-time" element={<AppleScreenTimeComparison />} />
           <Route path="/guardian-faq" element={<DetachFaq />} />
           <Route path="/privacy-policy" element={<DetachGuardianPrivacyPolicy />} />
           <Route path="/detach-faq" element={<DetachFaq />} />
