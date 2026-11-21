@@ -84,7 +84,7 @@ const OrderNotificationInternalEmail = ({
 
 export const template = {
   component: OrderNotificationInternalEmail,
-  subject: 'New Detach Order',
+  subject: 'New Detach Guardian Order',
   to: 'getdetach@gmail.com',
   displayName: 'Internal order confirmation',
   previewData: {

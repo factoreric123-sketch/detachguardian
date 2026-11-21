@@ -11,16 +11,16 @@ interface ReviewOfferProps {
 const ReviewOfferEmail = ({ customerName }: ReviewOfferProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Leave a review and we'll include an extra Detach card in your envelope</Preview>
+    <Preview>Leave a review and we'll include an extra Detach Guardian card in your envelope</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={text}>{customerName ? `Hi ${customerName},` : 'Hi,'}</Text>
 
-        <Text style={text}><strong>Want an extra Detach card?</strong></Text>
+        <Text style={text}><strong>Want an extra Detach Guardian card?</strong></Text>
 
         <Text style={text}>
-          We'd love to hear your feedback! If you leave a review on the{' '}
-          <strong>App Store or Google Play</strong>, just email us at{' '}
+          We'd love to hear how Detach Guardian is working for your family! A spare card is handy for a second parent or a backup. If you leave a review on the{' '}
+          <strong>App Store</strong>, just email us at{' '}
           <Link href="mailto:getdetach@gmail.com" style={{ color: '#222', textDecoration: 'none' }}>
             <strong>getdetach@gmail.com</strong>
           </Link>{' '}
@@ -28,7 +28,7 @@ const ReviewOfferEmail = ({ customerName }: ReviewOfferProps) => (
         </Text>
 
         <Text style={text}>
-          As a thank you, we'll include an <strong>extra Detach card</strong> in your envelope.
+          As a thank you, we'll include an <strong>extra Detach Guardian card</strong> in your envelope.
         </Text>
 
         <Text style={text}>
@@ -43,7 +43,7 @@ const ReviewOfferEmail = ({ customerName }: ReviewOfferProps) => (
         <Text style={closing}>
           Eric
           <br />
-          Detach
+          Detach Guardian
         </Text>
 
         <Hr style={hr} />
@@ -58,7 +58,7 @@ const ReviewOfferEmail = ({ customerName }: ReviewOfferProps) => (
 
 export const template = {
   component: ReviewOfferEmail,
-  subject: 'Want an Extra Detach Card?',
+  subject: 'Want an Extra Detach Guardian Card?',
   displayName: 'Review offer',
   previewData: { customerName: 'Jane' },
 } satisfies TemplateEntry

@@ -4,7 +4,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = "Detach"
+const SITE_NAME = "Detach Guardian"
 
 interface OrderConfirmationProps {
   orderNumber?: string
@@ -20,7 +20,7 @@ const OrderConfirmationEmail = ({
   customerName,
   customerEmail,
   quantity = 1,
-  total = '9.99',
+  total = '14.99',
   addressLines = '',
 }: OrderConfirmationProps) => (
   <Html lang="en" dir="ltr">
@@ -31,12 +31,12 @@ const OrderConfirmationEmail = ({
         <Text style={greeting}>{customerName ? `Hi ${customerName},` : 'Hi,'}</Text>
 
         <Text style={text}>
-          Thanks for your order! We've received it and are getting it ready to ship.
+          Thanks for your order! We've received it and are getting your Detach Guardian card ready to ship.
         </Text>
 
         <Text style={sectionHeading}><strong>Order Details</strong></Text>
         {orderNumber ? <Text style={detailText}>Order Number: {orderNumber}</Text> : null}
-        <Text style={detailText}>Item: {SITE_NAME}</Text>
+        <Text style={detailText}>Item: Detach Guardian Card</Text>
         <Text style={detailText}>Quantity: {quantity}</Text>
         <Text style={detailText}>Total: ${total}</Text>
         <Text style={detailText}>Shipping: Free</Text>
@@ -63,6 +63,10 @@ const OrderConfirmationEmail = ({
         </Text>
 
         <Text style={text}>
+          While you wait, you can download Detach Guardian on your child's iPhone and set it up with your 6-digit admin code. Your 30-day money-back guarantee starts today.
+        </Text>
+
+        <Text style={text}>
           Thanks for supporting {SITE_NAME}!
         </Text>
 
@@ -83,13 +87,13 @@ const OrderConfirmationEmail = ({
 
 export const template = {
   component: OrderConfirmationEmail,
-  subject: 'Your Detach Order Confirmation',
+  subject: 'Your Detach Guardian Order Confirmation',
   displayName: 'Order confirmation',
   previewData: {
     orderNumber: '7K42P8',
     customerName: 'Jane',
     quantity: 1,
-    total: '9.99',
+    total: '14.99',
     addressLines: 'Jane Doe\n123 Main St\nNew York, NY 10001\nUS',
   },
 } satisfies TemplateEntry
