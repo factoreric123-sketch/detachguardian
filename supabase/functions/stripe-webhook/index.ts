@@ -320,6 +320,25 @@ serve(async (req) => {
         console.error("Failed to check start-using send slot:", priorStartError);
       } else if (!priorStart) {
         try {
+          // Reserve one code atomically per checkout; a replay gets the same code.
+          const { data: assigned, error: qrError } = await supabase.rpc("assign_order_qr_code", {
+            _session_id: fullSession.id,
+          });
+          // If no code is available, still send the setup email without the QR section.
+          const qrCode = !qrError && typeof assigned === "string" && /^\d{6}$/.test(assigned) ? assigned : null;
+          if (!qrCode) console.error("No QR code available for session:", fullSession.id, qrError);
+
+          // Record who this code was sent to so the pool table shows it.
+          const { error: poolUpdateError } = !qrCode ? { error: null } : await supabase
+            .from("qr_code_pool")
+            .update({ sent_out: true, customer_name: customerName || null, customer_email: customerEmail || null })
+            .eq("code", qrCode);
+          if (poolUpdateError) console.error("Failed to mark QR code as sent:", poolUpdateError);
+
+
+          // Everyone shares the same unlock QR image; only the iOS code is unique.
+          const { data: imageData } = supabase.storage.from("email-assets").getPublicUrl("detach-unlock-qr.png");
+
           const { error: startClaimError } = await supabase
             .from("order_confirmation_sends")
             .insert({ stripe_session_id: fullSession.id, recipient_email: startRecipient });
@@ -331,7 +350,7 @@ serve(async (req) => {
                 templateName: "start-using-detach",
                 recipientEmail: customerEmail,
                 idempotencyKey: `start-using-${session.id}-${customerEmail}`,
-                templateData: { customerName },
+                templateData: qrCode ? { customerName, qrCode, qrImageUrl: imageData.publicUrl } : { customerName },
               },
             });
             if (startEmailError) console.error("Failed to send start-using email:", startEmailError);
