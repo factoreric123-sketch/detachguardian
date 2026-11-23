@@ -14,6 +14,8 @@ import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 import ParentalControlsIphone from "./pages/ParentalControlsIphone";
 import AppleScreenTimeComparison from "./pages/AppleScreenTimeComparison";
+import GuardianBlog from "./pages/GuardianBlog";
+import GuardianBlogPost from "./pages/GuardianBlogPost";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/blog" element={<GuardianBlog />} />
+          <Route path="/blog/:slug" element={<GuardianBlogPost />} />
           <Route path="/parental-controls-iphone" element={<ParentalControlsIphone />} />
           <Route path="/vs/apple-screen-time" element={<AppleScreenTimeComparison />} />
           <Route path="/guardian-faq" element={<DetachFaq />} />

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add the empty Guardian blog, file-based publication controls, article rendering, route-owned metadata, automatic sitemap and conditional footer link; verify empty and published states.
 - [x] Add the supplied Apple Screen Time comparison page, route-local metadata and schemas, sitemap entry and requested homepage/footer links; verify navigation and mobile layout.
 - [x] Add the supplied iPhone parental-controls guide, route-local metadata, open FAQs, sitemap entry and two discovery links; verify navigation and mobile layout.
 - [x] Keep the requested /vs/apple-screen-time comparison link for the planned page, as confirmed by the user.
