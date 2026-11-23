@@ -1,13 +1,33 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { publishedPosts } from "@/content/blog";
 import GuardianBlog from "./GuardianBlog";
 import GuardianBlogPost, { GuardianArticle } from "./GuardianBlogPost";
+import { posts } from "@/content/postRegistry";
+import firstPost from "@/content/posts/parental-controls-iphone-without-family-sharing";
 
-afterEach(cleanup);
+vi.mock("@/content/postRegistry", () => ({ posts: [] }));
+
+afterEach(() => { cleanup(); posts.splice(0); });
 
 describe("Guardian blog route lifecycle", () => {
+  it("makes the published index indexable and cleans the exact article metadata after navigation", () => {
+    posts.push(...publishedPosts([firstPost]));
+    render(<MemoryRouter initialEntries={["/blog"]}><Routes><Route path="/blog" element={<GuardianBlog />} /><Route path="/blog/:slug" element={<GuardianBlogPost />} /><Route path="/shop" element={<p>Shop destination</p>} /></Routes></MemoryRouter>);
+    expect(document.querySelector('meta[name="robots"]')).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: firstPost.title }));
+    expect(document.title).toBe("iPhone Parental Controls Without Family Sharing (2 Ways)");
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(firstPost.metaTitle);
+    expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute("content")).toBe(firstPost.metaTitle);
+    expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(firstPost.description);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://www.detachguardian.com/blog/parental-controls-iphone-without-family-sharing");
+    const faq = document.getElementById("guardian-blog-faq-schema");
+    expect(JSON.parse(faq?.textContent || "{}").mainEntity).toEqual(firstPost.faq?.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })));
+    fireEvent.click(screen.getByRole("link", { name: "Order the card" }));
+    expect(document.getElementById("guardian-blog-faq-schema")).toBeNull();
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+  });
   it("keeps the empty index noindex and does not offer a footer blog link", () => {
     const { unmount } = render(<MemoryRouter><GuardianBlog /></MemoryRouter>);
     expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow");

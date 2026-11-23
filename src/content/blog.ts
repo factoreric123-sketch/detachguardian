@@ -8,6 +8,7 @@ export const BLOG_SITE = "https://www.detachguardian.com";
 export interface BlogPostInput {
   slug: string;
   title: string;
+  metaTitle?: string;
   description: string;
   published: boolean;
   publishedDate: string;
@@ -63,6 +64,7 @@ export function publishedPosts(inputs: BlogPostInput[]): BlogPost[] {
   }).sort((a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate));
 }
 export const blogPath = (post: BlogPostInput) => `/blog/${post.slug}`;
+export const blogTitle = (post: BlogPostInput) => post.metaTitle ?? `${post.title} | Detach Guardian`;
 export const blogImage = (post: BlogPostInput) => post.image ? `${BLOG_SITE}${post.image}` : undefined;
 export const relatedPosts = (post: BlogPostInput, posts: BlogPost[]) => posts.filter((candidate) => candidate.slug !== post.slug && post.related?.includes(candidate.slug)).slice(0, 3);
 export const formatBlogDate = (value: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(value));
@@ -89,6 +91,7 @@ export function blogSchemas(post?: BlogPost) {
 const xml = (value: string) => value.replace(/[<>&"']/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[char] || char));
 export function updateBlogSitemap(existing: string, posts: BlogPost[]) {
   const base = existing.replace(/\s*<url>\s*<loc>https:\/\/www\.detachguardian\.com\/blog(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, "");
-  const entries = posts.length ? [`  <url><loc>${BLOG_SITE}/blog</loc></url>`, ...posts.map((post) => `  <url><loc>${BLOG_SITE}${blogPath(post)}</loc><lastmod>${xml(post.updatedDate || post.publishedDate)}</lastmod></url>`)] : [];
+  const latest = posts.map((post) => post.updatedDate || post.publishedDate).sort().at(-1);
+  const entries = posts.length ? [`  <url><loc>${BLOG_SITE}/blog</loc><lastmod>${xml(latest || posts[0].publishedDate)}</lastmod></url>`, ...posts.map((post) => `  <url><loc>${BLOG_SITE}${blogPath(post)}</loc><lastmod>${xml(post.updatedDate || post.publishedDate)}</lastmod></url>`)] : [];
   return base.replace(/\s*<\/urlset>/, `\n${entries.length ? `${entries.join("\n")}\n` : ""}</urlset>`);
 }

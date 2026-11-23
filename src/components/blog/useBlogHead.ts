@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
-import { blogImage, blogPath, blogSchemas, type BlogPost } from "@/content/blog";
+import { blogImage, blogPath, blogSchemas, blogTitle, type BlogPost } from "@/content/blog";
 
 export function useBlogHead(post?: BlogPost, empty = false) {
   useEffect(() => {
     const path = post ? blogPath(post) : "/blog";
     setCanonical(path);
     setSocialMeta({
-      title: post ? `${post.title} | Detach Guardian` : "Detach Guardian Blog | iPhone Parental Controls Guides",
+      title: post ? blogTitle(post) : "Detach Guardian Blog | iPhone Parental Controls Guides",
       description: post?.description || "Guides on iPhone parental controls, screen time rules and school phone policies from Detach Guardian.",
       path, type: post ? "article" : "website",
     });

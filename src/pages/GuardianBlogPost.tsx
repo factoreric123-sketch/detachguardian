@@ -34,7 +34,7 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
             <span>{post.readingTime} min read</span>
           </div>
           {post.shortAnswer && <aside className="border-l-2 border-primary bg-muted p-5 mb-10"><p className="font-semibold mb-2">Short answer</p><p className="text-muted-foreground leading-relaxed">{post.shortAnswer}</p></aside>}
-          {contents.length > 0 && <nav aria-label="Table of contents" className="border-y border-border py-6 mb-10"><h2 className={heading}>Table of contents</h2><ul className="space-y-3">{contents.map(({ id, title }) => <li key={id}><a href={`#${id}`} className={textLink}>{title}</a></li>)}</ul></nav>}
+          {contents.length > 0 && <nav aria-label="Table of contents" className="border-y border-border py-6 mb-10"><p className={heading}>Table of contents</p><ul className="space-y-3">{contents.map(({ id, title }) => <li key={id}><a href={`#${id}`} className={textLink}>{title}</a></li>)}</ul></nav>}
           <div className="text-muted-foreground leading-relaxed space-y-5">
             <ReactMarkdown remarkPlugins={[remarkGfm, remarkBlogHeadings]} components={{
               h2: ({ node: _node, ...props }) => <h2 {...props} className={`${heading} text-foreground pt-6 scroll-mt-28`} />,
@@ -52,10 +52,10 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
               input: ({ node: _node, ...props }) => <input {...props} disabled aria-label="Checklist item" />,
             }}>{post.body}</ReactMarkdown>
           </div>
-          {post.faq?.length ? <section className="mt-12"><h2 className={heading}>Frequently asked questions</h2><div className="space-y-6">{post.faq.map(({ question, answer }) => <div key={question}><h3 className="text-lg font-semibold !leading-snug tracking-normal mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{answer}</p></div>)}</div></section> : null}
+          {post.faq?.length ? <section className="mt-12"><h2 id="frequently-asked-questions" className={heading}>Frequently asked questions</h2><div className="space-y-6">{post.faq.map(({ question, answer }, index) => <div key={question}><h3 id={`faq-question-${index + 1}`} className="text-lg font-semibold !leading-snug tracking-normal mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{answer}</p></div>)}</div></section> : null}
           {related.length > 0 && <section className="mt-12"><h2 className={heading}>Related posts</h2><div className="grid sm:grid-cols-2 gap-4">{related.map((item) => <BlogPostCard key={item.slug} post={item} />)}</div></section>}
           <section className="mt-12 border-t border-border pt-10 text-center">
-            <h2 className={heading}>Try Detach Guardian</h2>
+            <p className={heading}>Try Detach Guardian</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Button asChild variant="secondary"><a href={APP_STORE_URL}>Download on the App Store</a></Button>
               <Button asChild variant="secondary"><Link to="/shop">Order the card</Link></Button>

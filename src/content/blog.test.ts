@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { blogSchemas, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
+import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 
 // Test-only content. These fixtures never enter the post registry or live site.
 const input: BlogPostInput = { slug: "first-guide", title: "First guide", description: "A concise description", published: true, publishedDate: "2026-11-20", body: "## Rules\n\nRead this guide.\n\n### Details\n\nMore details.\n\n## Rules\n\nA second section." };
 
 describe("Guardian blog publication rules", () => {
+  it("uses metaTitle exactly when supplied and the branded H1 fallback otherwise", () => {
+    expect(blogTitle({ ...input, metaTitle: "iPhone Parental Controls Without Family Sharing (2 Ways)" })).toBe("iPhone Parental Controls Without Family Sharing (2 Ways)");
+    expect(blogTitle(input)).toBe("First guide | Detach Guardian");
+  });
   it("publishes only true posts and sorts newest first", () => {
     const result = publishedPosts([input, { ...input, slug: "draft", published: false }, { ...input, slug: "newest", publishedDate: "2026-11-23" }]);
     expect(result.map((post) => post.slug)).toEqual(["newest", "first-guide"]);
@@ -45,7 +49,7 @@ describe("Guardian blog publication rules", () => {
     expect(empty).not.toContain("/blog");
     expect(empty).toContain("<lastmod>2026-10-01</lastmod>");
     const result = updateBlogSitemap(empty, publishedPosts([{ ...input, updatedDate: "2026-11-23" }]));
-    expect(result).toContain("<loc>https://www.detachguardian.com/blog</loc></url>");
+    expect(result).toContain("<loc>https://www.detachguardian.com/blog</loc><lastmod>2026-11-23</lastmod></url>");
     expect(result).toContain("<loc>https://www.detachguardian.com/blog/first-guide</loc><lastmod>2026-11-23</lastmod>");
     expect(updateBlogSitemap(result, publishedPosts([input]))).not.toContain("2026-11-23");
   });
