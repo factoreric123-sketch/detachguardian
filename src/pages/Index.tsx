@@ -58,6 +58,24 @@ const Index = () => {
       <Features />
       <HowItWorks />
       <CommonQuestions />
+      <section className="px-6 pb-14 pt-2 text-center">
+        <p className="text-xs text-muted-foreground/70 max-w-sm md:max-w-lg mx-auto leading-relaxed text-pretty">
+          Detach Guardian is an iPhone parental control app. Only an adult can end a block, using a physical Detach card or a 6-digit admin code.
+        </p>
+        <p className="text-xs text-muted-foreground max-w-xs md:max-w-md mx-auto pt-3 leading-relaxed text-pretty">
+          Free to download. The Detach card is $14.99, one time.
+        </p>
+        <p className="text-xs text-muted-foreground max-w-xs md:max-w-2xl mx-auto pt-3 leading-relaxed text-pretty">
+          No accounts, no ads, no{" "}
+          <a
+            href="/detach-guardian-privacy-policy"
+            className="text-foreground underline decoration-foreground/40 underline-offset-2 transition-colors hover:text-foreground/80"
+          >
+            tracking
+          </a>
+          . Your app choices stay on the device.
+        </p>
+      </section>
       <Footer />
     </div>
   );
