@@ -40,7 +40,10 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
               h2: ({ node: _node, ...props }) => <h2 {...props} className={`${heading} text-foreground pt-6 scroll-mt-28`} />,
               h3: ({ node: _node, ...props }) => <h3 {...props} className="text-xl font-semibold text-foreground !leading-snug tracking-normal pt-4 scroll-mt-28" />,
               p: ({ children }) => <p className="leading-relaxed">{children}</p>,
-              a: ({ node: _node, ...props }) => <a {...props} className={textLink} />,
+              a: ({ node: _node, href, ...props }) => {
+                const external = typeof href === "string" && /^https?:\/\//i.test(href);
+                return <a {...props} href={href} className={textLink} {...(external ? { target: "_blank", rel: "noopener" } : {})} />;
+              },
               ul: ({ children }) => <ul className="list-disc pl-6 space-y-2">{children}</ul>,
               ol: ({ children }) => <ol className="list-decimal pl-6 space-y-2">{children}</ol>,
               img: ({ node: _node, ...props }) => <img {...props} loading="lazy" className="max-w-full h-auto rounded-lg my-6" />,
@@ -53,7 +56,7 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
             }}>{post.body}</ReactMarkdown>
           </div>
           {post.faq?.length ? <section className="mt-12"><h2 id="frequently-asked-questions" className={heading}>Frequently asked questions</h2><div className="space-y-6">{post.faq.map(({ question, answer }, index) => <div key={question}><h3 id={`faq-question-${index + 1}`} className="text-lg font-semibold !leading-snug tracking-normal mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{answer}</p></div>)}</div></section> : null}
-          {related.length > 0 && <section className="mt-12"><h2 className={heading}>Related posts</h2><div className="grid sm:grid-cols-2 gap-4">{related.map((item) => <BlogPostCard key={item.slug} post={item} />)}</div></section>}
+          {related.length > 0 && <section className="mt-12"><p className={heading}>Related posts</p><div className="grid sm:grid-cols-2 gap-4">{related.map((item) => <BlogPostCard key={item.slug} post={item} headingAs="p" />)}</div></section>}
           <section className="mt-12 border-t border-border pt-10 text-center">
             <p className={heading}>Try Detach Guardian</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
