@@ -7,6 +7,7 @@ import GuardianBlogPost, { GuardianArticle } from "./GuardianBlogPost";
 import { posts } from "@/content/postRegistry";
 import firstPost from "@/content/posts/parental-controls-iphone-without-family-sharing";
 import secondPost from "@/content/posts/nfc-app-blocker-parental-controls-iphone";
+import thirdPost from "@/content/posts/ios-27-screen-time-not-working";
 
 vi.mock("@/content/postRegistry", () => ({ posts: [] }));
 
@@ -64,6 +65,55 @@ describe("Guardian blog route lifecycle", () => {
     expect(JSON.parse(faq?.textContent || "{}").mainEntity).toEqual(secondPost.faq?.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })));
     fireEvent.click(screen.getByRole("link", { name: firstPost.title }));
     expect(screen.getByRole("link", { name: secondPost.title })).toBeVisible();
+  });
+  it("orders all three posts newest first and verifies iOS 27 post headings, meta, schema, links, and mutual related links", () => {
+    posts.push(...publishedPosts([firstPost, secondPost, thirdPost]));
+    render(<MemoryRouter initialEntries={["/blog"]}><Routes><Route path="/blog" element={<GuardianBlog />} /><Route path="/blog/:slug" element={<GuardianBlogPost />} /></Routes></MemoryRouter>);
+    const indexLinks = screen.getAllByRole("heading", { level: 2 }).map((el) => el.textContent);
+    expect(indexLinks).toEqual([thirdPost.title, secondPost.title, firstPost.title]);
+    fireEvent.click(screen.getByRole("link", { name: thirdPost.title }));
+    expect(document.title).toBe("iOS 27 Screen Time Not Working? Fixes for Parents");
+    expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(thirdPost.description);
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(thirdPost.metaTitle);
+    expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute("content")).toBe(thirdPost.metaTitle);
+    expect(document.querySelector('meta[property="og:description"]')?.getAttribute("content")).toBe(thirdPost.description);
+    expect(document.querySelector('meta[name="twitter:description"]')?.getAttribute("content")).toBe(thirdPost.description);
+    expect(document.querySelector('meta[property="og:type"]')?.getAttribute("content")).toBe("article");
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe("https://www.detachguardian.com/blog/ios-27-screen-time-not-working");
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://www.detachguardian.com/blog/ios-27-screen-time-not-working");
+    expect(screen.getAllByRole("heading", { level: 1 }).map((el) => el.textContent)).toEqual([thirdPost.title]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((el) => el.textContent)).toEqual([
+      "Why iOS 27 Screen Time stops working",
+      "Fixes to try, in order",
+      "Why Screen Time settings reset after updates",
+      "When to stop depending on sync",
+      "Frequently asked questions",
+    ]);
+    expect(screen.getAllByRole("heading", { level: 3 }).map((el) => el.textContent)).toEqual(thirdPost.faq?.map(({ question }) => question));
+    for (const [label, href] of [
+      ["Some parents also report", "https://www.bgr.com/2283944/apple-parental-control-update-problems-for-users/"],
+      ["Apple says", "https://support.apple.com/108806"],
+    ]) {
+      const link = screen.getByRole("link", { name: label });
+      expect(link.getAttribute("href")).toBe(href);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener");
+    }
+    const schemas = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map((el) => JSON.parse(el.textContent || "{}"));
+    expect(schemas.map((item) => item["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    const posting = schemas.find((item) => item["@type"] === "BlogPosting");
+    expect(posting.datePublished).toBe("2026-11-26");
+    expect(posting.dateModified).toBe("2026-11-26");
+    const faq = schemas.find((item) => item["@type"] === "FAQPage");
+    expect(faq.mainEntity).toEqual(thirdPost.faq?.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })));
+    expect(screen.getByRole("link", { name: firstPost.title })).toBeVisible();
+    expect(screen.getByRole("link", { name: secondPost.title })).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: firstPost.title }));
+    expect(screen.getByRole("link", { name: thirdPost.title })).toBeVisible();
+    expect(screen.getByRole("link", { name: secondPost.title })).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: secondPost.title }));
+    expect(screen.getByRole("link", { name: thirdPost.title })).toBeVisible();
+    expect(screen.getByRole("link", { name: firstPost.title })).toBeVisible();
   });
   it("keeps the empty index noindex and does not offer a footer blog link", () => {
     const { unmount } = render(<MemoryRouter><GuardianBlog /></MemoryRouter>);
