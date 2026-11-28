@@ -4,18 +4,22 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import home from "@/assets/guardian-01-home.png.asset.json";
 import appsLocked from "@/assets/guardian-03-apps-locked.png.asset.json";
-import adminCode from "@/assets/guardian-06-admin-code.png.asset.json";
-import modes from "@/assets/guardian-07-modes.png.asset.json";
-import cardLock from "@/assets/guardian-08-card-lock.png.asset.json";
-import schedule from "@/assets/guardian-09-schedule.png.asset.json";
+import adminCode from "@/assets/guardian-current-admin-access.png.asset.json";
+import modes from "@/assets/guardian-current-modes.png.asset.json";
+import schedule from "@/assets/guardian-current-schedules.png.asset.json";
+import timer from "@/assets/guardian-current-timer.png.asset.json";
+import settings from "@/assets/guardian-current-settings.png.asset.json";
+import cardLock from "@/assets/guardian-current-settings-card.png.asset.json";
 
 const screenshots = [
-  { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
   { src: home.url, alt: "Detach Guardian home screen with focus mode blocking apps and websites" },
   { src: appsLocked.url, alt: "Detach Guardian active block keeping distracting apps locked" },
-  { src: cardLock.url, alt: "Detach Guardian Card Lock linking the app to one Detach card" },
+  { src: adminCode.url, alt: "Detach Guardian admin access screen with 6-digit admin code" },
   { src: modes.url, alt: "Detach Guardian modes for focus and school blocking" },
   { src: schedule.url, alt: "Detach Guardian schedule editor for automatic daily blocking" },
+  { src: timer.url, alt: "Detach Guardian timer allowing free time before apps lock" },
+  { src: settings.url, alt: "Detach Guardian settings with rules that stay on between sessions" },
+  { src: cardLock.url, alt: "Detach Guardian Card Lock linking the app to one Detach card" },
 ];
 
 const AppScreenshots = () => {
