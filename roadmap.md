@@ -18,3 +18,5 @@
 - [x] Add the Fazier launch badge to the footer on Home, Shop and FAQ only, linking to fazier.com until the launch page is live.
 
 - [x] Center page and section headings consistently across Guardian pages; preserve readable left-aligned questions, paragraphs and controls, and verify desktop/mobile.
+
+- [x] Add the supplied iOS 27 Screen Time bypass article, readable Markdown table and FAQ guide link; connect all four related posts, update sitemap and verify metadata and phone/desktop flow.

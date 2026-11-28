@@ -47,7 +47,7 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
               ul: ({ children }) => <ul className="list-disc pl-6 space-y-2">{children}</ul>,
               ol: ({ children }) => <ol className="list-decimal pl-6 space-y-2">{children}</ol>,
               img: ({ node: _node, ...props }) => <img {...props} loading="lazy" className="max-w-full h-auto rounded-lg my-6" />,
-              table: ({ children }) => <div className="overflow-x-auto max-w-full"><table className="w-full border-collapse text-sm">{children}</table></div>,
+              table: ({ children }) => <div className="overflow-x-auto max-w-full"><table className="w-full min-w-[640px] border-collapse text-sm">{children}</table></div>,
               th: ({ children }) => <th className="text-left p-3 border-b border-border text-foreground bg-muted">{children}</th>,
               td: ({ children }) => <td className="p-3 border-b border-border align-top">{children}</td>,
               blockquote: ({ children }) => <blockquote className="border-l-2 border-primary pl-4 italic">{children}</blockquote>,
@@ -55,7 +55,7 @@ export function GuardianArticle({ post }: { post: BlogPost }) {
               input: ({ node: _node, ...props }) => <input {...props} disabled aria-label="Checklist item" />,
             }}>{post.body}</ReactMarkdown>
           </div>
-          {post.faq?.length ? <section className="mt-12"><h2 id="frequently-asked-questions" className={heading}>Frequently asked questions</h2><div className="space-y-6">{post.faq.map(({ question, answer }, index) => <div key={question}><h3 id={`faq-question-${index + 1}`} className="text-lg font-semibold !leading-snug tracking-normal mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{answer}</p></div>)}</div></section> : null}
+          {post.faq?.length ? <section className="mt-12"><h2 id="frequently-asked-questions" className={heading}>Frequently asked questions</h2><div className="space-y-6">{post.faq.map(({ question, answer, links }, index) => <div key={question}><h3 id={`faq-question-${index + 1}`} className="text-lg font-semibold !leading-snug tracking-normal mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{links?.length ? <ReactMarkdown components={{ p: ({ children }) => <>{children}</>, a: ({ href, children }) => <Link to={href || ""} className={textLink}>{children}</Link> }}>{links.reduce((text, link) => text.replace(link.text, `[${link.text}](${link.href})`), answer)}</ReactMarkdown> : answer}</p></div>)}</div></section> : null}
           {related.length > 0 && <section className="mt-12"><p className={heading}>Related posts</p><div className="grid sm:grid-cols-2 gap-4">{related.map((item) => <BlogPostCard key={item.slug} post={item} headingAs="p" />)}</div></section>}
           <section className="mt-12 border-t border-border pt-10 text-center">
             <p className={heading}>Try Detach Guardian</p>

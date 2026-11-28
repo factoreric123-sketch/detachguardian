@@ -16,7 +16,7 @@ export interface BlogPostInput {
   author?: string;
   body: string;
   shortAnswer?: string;
-  faq?: { question: string; answer: string }[];
+  faq?: { question: string; answer: string; links?: { text: string; href: string }[] }[];
   related?: string[];
   image?: string;
 }

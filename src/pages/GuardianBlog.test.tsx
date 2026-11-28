@@ -8,12 +8,29 @@ import { posts } from "@/content/postRegistry";
 import firstPost from "@/content/posts/parental-controls-iphone-without-family-sharing";
 import secondPost from "@/content/posts/nfc-app-blocker-parental-controls-iphone";
 import thirdPost from "@/content/posts/ios-27-screen-time-not-working";
+import bypassPost from "@/content/posts/how-kids-bypass-screen-time-iphone-ios-27";
 
 vi.mock("@/content/postRegistry", () => ({ posts: [] }));
 
 afterEach(() => { cleanup(); posts.splice(0); });
 
 describe("Guardian blog route lifecycle", () => {
+  it("opens the bypass article from the index and follows its FAQ guide link with metadata cleanup", () => {
+    posts.push(...publishedPosts([firstPost, secondPost, thirdPost, bypassPost]));
+    render(<MemoryRouter initialEntries={["/blog"]}><Routes><Route path="/blog" element={<GuardianBlog />} /><Route path="/blog/:slug" element={<GuardianBlogPost />} /><Route path="/shop" element={<p>Shop destination</p>} /></Routes></MemoryRouter>);
+    fireEvent.click(screen.getByRole("link", { name: bypassPost.title }));
+    expect(document.title).toBe("How Kids Bypass iPhone Screen Time (iOS 27 Guide)");
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://www.detachguardian.com/blog/how-kids-bypass-screen-time-iphone-ios-27");
+    const schema = JSON.parse(document.getElementById("guardian-blog-faq-schema")?.textContent || "{}");
+    const guideLink = screen.getByRole("link", { name: "iOS 27 Screen Time guide" });
+    expect(guideLink.getAttribute("href")).toBe("/blog/ios-27-screen-time-not-working");
+    expect(schema.mainEntity[5].acceptedAnswer.text).toBe(guideLink.closest("p")?.textContent);
+    fireEvent.click(guideLink);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://www.detachguardian.com/blog/ios-27-screen-time-not-working");
+    fireEvent.click(screen.getByRole("link", { name: "Order the card" }));
+    expect(document.getElementById("guardian-blog-posting-schema")).toBeNull();
+    expect(document.getElementById("guardian-blog-faq-schema")).toBeNull();
+  });
   it("makes the published index indexable and cleans the exact article metadata after navigation", () => {
     posts.push(...publishedPosts([firstPost]));
     render(<MemoryRouter initialEntries={["/blog"]}><Routes><Route path="/blog" element={<GuardianBlog />} /><Route path="/blog/:slug" element={<GuardianBlogPost />} /><Route path="/shop" element={<p>Shop destination</p>} /></Routes></MemoryRouter>);

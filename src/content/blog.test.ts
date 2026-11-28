@@ -1,10 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
+import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import firstPost from "./posts/parental-controls-iphone-without-family-sharing";
+import secondPost from "./posts/nfc-app-blocker-parental-controls-iphone";
+import thirdPost from "./posts/ios-27-screen-time-not-working";
 
 // Test-only content. These fixtures never enter the post registry or live site.
 const input: BlogPostInput = { slug: "first-guide", title: "First guide", description: "A concise description", published: true, publishedDate: "2026-11-20", body: "## Rules\n\nRead this guide.\n\n### Details\n\nMore details.\n\n## Rules\n\nA second section." };
 
 describe("Guardian blog publication rules", () => {
+  it("publishes the supplied bypass article first with authoritative November 29 timestamps", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost]);
+    expect(posts.map(({ slug }) => slug)).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "nfc-app-blocker-parental-controls-iphone", "parental-controls-iphone-without-family-sharing"]);
+    expect(blogSchemas(posts[0])[1].data).toMatchObject({ datePublished: "2026-11-29", dateModified: "2026-11-29" });
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain("<loc>https://www.detachguardian.com/blog/how-kids-bypass-screen-time-iphone-ios-27</loc><lastmod>2026-11-29</lastmod>");
+  });
+  it("links all four published articles to the other three", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost]);
+    for (const post of posts) {
+      expect(relatedPosts(post, posts).map(({ slug }) => slug).sort()).toEqual(posts.filter(({ slug }) => slug !== post.slug).map(({ slug }) => slug).sort());
+    }
+  });
   it("uses metaTitle exactly when supplied and the branded H1 fallback otherwise", () => {
     expect(blogTitle({ ...input, metaTitle: "iPhone Parental Controls Without Family Sharing (2 Ways)" })).toBe("iPhone Parental Controls Without Family Sharing (2 Ways)");
     expect(blogTitle(input)).toBe("First guide | Detach Guardian");
