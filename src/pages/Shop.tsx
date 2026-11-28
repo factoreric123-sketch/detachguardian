@@ -222,7 +222,7 @@ const Shop = () => {
 
               <div className="mb-5 flex flex-wrap items-baseline gap-3">
                 <span className="text-5xl font-black tracking-tight">$14.99</span>
-                <span className="text-sm text-muted-foreground">One-time purchase · 30-day money-back guarantee</span>
+                <span className="text-sm text-muted-foreground">One-time purchase</span>
               </div>
 
               {/* Features */}
@@ -243,7 +243,6 @@ const Shop = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground italic mb-4">Lost your card? Your private admin code can still end a block.</p>
               <p className="text-sm text-muted-foreground mb-4">Buying for a school or organization? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
 
               {/* Quantity */}
@@ -279,8 +278,6 @@ const Shop = () => {
                   ? "Redirecting…"
                   : `Buy Now · $${orderTotal(quantity)}`}
               </button>
-
-              <p className="mt-4 text-sm text-muted-foreground italic">Try it for 30 days. If it’s not right for your family, get 100% of your money back.</p>
 
               <div className="mt-4 flex items-center justify-center gap-x-8 gap-y-3">
                 <div className="flex items-center gap-2.5">
