@@ -213,24 +213,29 @@ const Shop = () => {
                 Detach Card
               </p>
               <h1 className="text-3xl md:text-4xl font-black tracking-tight mb-3 text-center">
-                The Detach Card for{" "}
-                <span className="text-gradient">Detach Guardian</span>
+                <span className="text-gradient">Detach Guardian</span> Card
               </h1>
+              <p className="font-semibold mb-3 text-center">Their phone. Your rules.</p>
               <p className="text-muted-foreground mb-5 leading-relaxed text-center">
-                The physical key that ends a block early. Keep it with the adult.
+                Give your child a healthier relationship with their phone, while you stay in control. You set the rules, you keep the card, and you decide when their apps unlock.
               </p>
 
-              <div className="mb-5 flex items-baseline gap-3">
+              <div className="mb-5 flex flex-wrap items-baseline gap-3">
                 <span className="text-5xl font-black tracking-tight">$14.99</span>
-                <span className="text-sm text-muted-foreground">One-time purchase</span>
+                <span className="text-sm text-muted-foreground">One-time purchase · 30-day money-back guarantee</span>
               </div>
 
               {/* Features */}
               <div className="space-y-2.5 mb-2">
                 {[
+                  "One tap starts or ends a block",
+                  "Blocks start on their own with schedules. Only your card ends them early.",
+                  "Blocks adult websites, all the time or only during blocks",
+                  "Detach Guardian can’t be deleted to get around a block",
+                  "No new apps without your OK, when you turn on Block App Installs",
+                  "No subscription, batteries or charging",
                   "Free worldwide shipping",
-                  "Works with iPhone (iOS 17+)",
-                  "No battery, no charging",
+                  "Works with iPhone and iPad (iOS 17+)",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <Check className="w-4 h-4 text-green-500 shrink-0" />
@@ -238,7 +243,8 @@ const Shop = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mb-4">Buying for a school? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
+              <p className="text-sm text-muted-foreground italic mb-4">Lost your card? Your private admin code can still end a block.</p>
+              <p className="text-sm text-muted-foreground mb-4">Buying for a school or organization? <Link to="/contact" className="text-foreground underline">Contact us</Link>.</p>
 
               {/* Quantity */}
               <div className="flex items-center gap-4 mb-6">
@@ -273,6 +279,8 @@ const Shop = () => {
                   ? "Redirecting…"
                   : `Buy Now · $${orderTotal(quantity)}`}
               </button>
+
+              <p className="mt-4 text-sm text-muted-foreground italic">Try it for 30 days. If it’s not right for your family, get 100% of your money back.</p>
 
               <div className="mt-4 flex items-center justify-center gap-x-8 gap-y-3">
                 <div className="flex items-center gap-2.5">
