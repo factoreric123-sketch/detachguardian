@@ -9,7 +9,6 @@ import Product from "@/components/landing/Product";
 
 import AppScreenshots from "@/components/shop/AppScreenshots";
 import Comparison from "@/components/landing/Comparison";
-import WhyDetach from "@/components/landing/WhyDetach";
 import BestPractices from "@/components/landing/BestPractices";
 import Privacy from "@/components/landing/Privacy";
 import Reality from "@/components/landing/Reality";
@@ -53,7 +52,6 @@ const Index = () => {
       <Product />
       <AppScreenshots />
       <Reality />
-      <WhyDetach />
       <BestPractices />
       <Features />
       <HowItWorks />
