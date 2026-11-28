@@ -37,14 +37,16 @@ const Hero = () => {
         </motion.h1>
 
         {/* Sub */}
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.22 }}
-          className="text-base md:text-lg text-muted-foreground max-w-md md:max-w-xl mx-auto mb-6 leading-relaxed text-pretty"
+          className="text-base md:text-lg text-muted-foreground max-w-md md:max-w-xl mx-auto mb-6 leading-relaxed text-pretty space-y-4"
         >
-          Block apps and websites on your child’s iPhone. Rules sit behind your admin code, the app can’t be deleted mid-block, and only an adult can end a block early, with a tap of the Detach card or the admin code.
-        </motion.p>
+          <p>You decide when they get their phone. One tap of the card.</p>
+          <p>Homework done? Chores finished? Tap the card and their apps open. Time for dinner, bed or school? Tap again and everything locks.</p>
+          <p>No arguments, no passwords to crack, no workarounds. They can't delete the app or change the rules. Only your card or your private admin code ends a block.</p>
+        </motion.div>
         {/* Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
