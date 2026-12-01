@@ -20,3 +20,5 @@
 - [x] Center page and section headings consistently across Guardian pages; preserve readable left-aligned questions, paragraphs and controls, and verify desktop/mobile.
 
 - [x] Add the supplied iOS 27 Screen Time bypass article, readable Markdown table and FAQ guide link; connect all four related posts, update sitemap and verify metadata and phone/desktop flow.
+
+- [x] Add the supplied bedtime iPhone article with eight FAQs, link it from the two requested posts, update the sitemap and verify metadata and phone/desktop layout.

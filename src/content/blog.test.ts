@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import bedtimePost from "./posts/stop-child-using-iphone-after-bedtime";
 import firstPost from "./posts/parental-controls-iphone-without-family-sharing";
 import secondPost from "./posts/nfc-app-blocker-parental-controls-iphone";
 import thirdPost from "./posts/ios-27-screen-time-not-working";
@@ -14,6 +15,28 @@ describe("Guardian blog publication rules", () => {
     expect(posts.map(({ slug }) => slug)).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "nfc-app-blocker-parental-controls-iphone", "parental-controls-iphone-without-family-sharing"]);
     expect(blogSchemas(posts[0])[1].data).toMatchObject({ datePublished: "2026-11-29", dateModified: "2026-11-29" });
     expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain("<loc>https://www.detachguardian.com/blog/how-kids-bypass-screen-time-iphone-ios-27</loc><lastmod>2026-11-29</lastmod>");
+  });
+  it("publishes the bedtime article first with December 2 dates, exact headings and FAQ schema", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost]);
+    expect(posts[0].slug).toBe("stop-child-using-iphone-after-bedtime");
+    expect(blogTitle(posts[0])).toBe("Stop Kids Using iPhone After Bedtime: Parent Guide");
+    const schemas = blogSchemas(posts[0]);
+    expect(schemas.map(({ data }) => data["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas[1].data).toMatchObject({ datePublished: "2026-12-02", dateModified: "2026-12-02" });
+    expect((schemas[2].data.mainEntity as { acceptedAnswer: { text: string } }[]).map((item) => item.acceptedAnswer.text)).toEqual(bedtimePost.faq?.map(({ answer }) => answer));
+    expect(bedtimePost.faq).toHaveLength(8);
+    expect(tableOfContents(posts[0].body).map(({ title }) => title)).toEqual(["Why kids use their iPhone after bedtime", "Start with the conversation, not the lock", "How to set a bedtime lock on iPhone", "Why bedtime locks fail", "When a stronger bedtime lock helps"]);
+    expect(JSON.stringify(bedtimePost)).not.toContain("\u2014");
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain("<loc>https://www.detachguardian.com/blog/stop-child-using-iphone-after-bedtime</loc><lastmod>2026-12-02</lastmod>");
+  });
+  it("shows the bedtime article on the two requested posts and links it to its three related posts", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost]);
+    const related = (slug: string) => relatedPosts(posts.find((post) => post.slug === slug)!, posts).map((post) => post.slug);
+    expect(related("ios-27-screen-time-not-working")).toContain("stop-child-using-iphone-after-bedtime");
+    expect(related("how-kids-bypass-screen-time-iphone-ios-27")).toContain("stop-child-using-iphone-after-bedtime");
+    expect(related("parental-controls-iphone-without-family-sharing")).not.toContain("stop-child-using-iphone-after-bedtime");
+    expect(related("nfc-app-blocker-parental-controls-iphone")).not.toContain("stop-child-using-iphone-after-bedtime");
+    expect(related("stop-child-using-iphone-after-bedtime").sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "parental-controls-iphone-without-family-sharing"]);
   });
   it("links all four published articles to the other three", () => {
     const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost]);
