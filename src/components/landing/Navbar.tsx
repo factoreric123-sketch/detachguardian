@@ -32,6 +32,7 @@ const Navbar = () => {
           <Link to="/" className="hover:text-foreground transition-colors duration-150">Home</Link>
           <Link to="/#features" className="hover:text-foreground transition-colors duration-150">Features</Link>
           <Link to="/#how-it-works" className="hover:text-foreground transition-colors duration-150">How it works</Link>
+          <Link to="/setup" className="hover:text-foreground transition-colors duration-150">Setup Guide</Link>
           <Link to="/detach-faq" className="hover:text-foreground transition-colors duration-150">FAQ</Link>
           <Link
             to="/shop"
@@ -64,6 +65,7 @@ const Navbar = () => {
                 { label: "Home", to: "/" },
                 { label: "Features", to: "/#features" },
                 { label: "How it works", to: "/#how-it-works" },
+                { label: "Setup Guide", to: "/setup" },
                 { label: "FAQ", to: "/detach-faq" },
               ].map((link) => (
                 <Link

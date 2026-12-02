@@ -14,3 +14,4 @@
 - Keep existing checkout and email services unchanged during the content-only conversion; do not display legacy Detach QR activation instructions as Guardian instructions.
 - Validate and store contact submissions through the server in a service-role-only table before email notification; never discard messages when sending credentials fail.
 - Assign confirmation order numbers through the service-role-only `get_or_create_order_number` RPC keyed by Stripe checkout session in both confirmation send paths; a unique nullable confirmation code and per-session transaction lock keep new random numbers collision-safe and retry-stable while preserving historical identity-based numbers privately.
+- Keep the /setup guide a standalone page (never a homepage section) using only the owner's supplied screenshots and copy; save its checklist progress only in browser storage by known item ids, so there is no login and stale ids cannot inflate the count.

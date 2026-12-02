@@ -16,6 +16,7 @@ import ParentalControlsIphone from "./pages/ParentalControlsIphone";
 import AppleScreenTimeComparison from "./pages/AppleScreenTimeComparison";
 import GuardianBlog from "./pages/GuardianBlog";
 import GuardianBlogPost from "./pages/GuardianBlogPost";
+import SetupGuide from "./pages/SetupGuide";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/blog" element={<GuardianBlog />} />
           <Route path="/blog/:slug" element={<GuardianBlogPost />} />
           <Route path="/parental-controls-iphone" element={<ParentalControlsIphone />} />
+          <Route path="/setup" element={<SetupGuide />} />
           <Route path="/vs/apple-screen-time" element={<AppleScreenTimeComparison />} />
           <Route path="/guardian-faq" element={<DetachFaq />} />
           <Route path="/privacy-policy" element={<DetachGuardianPrivacyPolicy />} />
