@@ -23,4 +23,5 @@
 
 - [x] Add the supplied bedtime iPhone article with eight FAQs, link it from the two requested posts, update the sitemap and verify metadata and phone/desktop layout.
 
-- [x] Add the supplied /setup Setup Guide page with saved checklist, PDF download, 14 screenshots, and footer and menu links; verify on phone and desktop.
+- [x] Add the supplied /setup Setup Guide page with 14 screenshots and footer and menu links; verify on phone and desktop.
+- [x] Setup Guide: remove PDF button, Before you begin and Time needed boxes, and checklist; add section links that jump to each part.

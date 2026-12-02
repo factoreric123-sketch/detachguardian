@@ -1,20 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check, Download } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 import { cn } from "@/lib/utils";
-import {
-  SETUP_CHECKLIST_STORAGE_KEY,
-  SETUP_PATH,
-  checklistCounter,
-  parseChecklistProgress,
-  setupChecklist,
-  toggleChecklistItem,
-} from "./setupGuideContent";
-import guidePdf from "@/assets/setup/detach-guardian-setup-guide.pdf.asset.json";
+import { SETUP_PATH, setupSections } from "./setupGuideContent";
 import chooseParent from "@/assets/setup/01-choose-parent.jpg.asset.json";
 import adminCode from "@/assets/setup/02-admin-code.jpg.asset.json";
 import allowScreenTime from "@/assets/setup/03-allow-screen-time.jpg.asset.json";
@@ -84,31 +76,7 @@ const Step = ({ id, number, title, label, children, image }: StepProps) => (
   </section>
 );
 
-const useChecklist = () => {
-  const [done, setDone] = useState<string[]>(() => {
-    try {
-      return parseChecklistProgress(window.localStorage.getItem(SETUP_CHECKLIST_STORAGE_KEY));
-    } catch {
-      return [];
-    }
-  });
-  const toggle = (id: string) => {
-    setDone((current) => {
-      const next = toggleChecklistItem(current, id);
-      try {
-        window.localStorage.setItem(SETUP_CHECKLIST_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Storage can be unavailable (private mode); the checklist still works for this visit.
-      }
-      return next;
-    });
-  };
-  return { done, toggle };
-};
-
 export default function SetupGuide() {
-  const { done, toggle } = useChecklist();
-
   useEffect(() => {
     setCanonical(SETUP_PATH);
     setSocialMeta({
@@ -130,73 +98,28 @@ export default function SetupGuide() {
           {/* Top of page */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight !leading-[1.15]">Set up Detach Guardian</h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto mb-6">Take control of your child's screen time in a few simple steps.</p>
-            <a
-              href={guidePdf.url}
-              download="detach-guardian-setup-guide.pdf"
-              className="inline-flex items-center justify-center gap-2 border border-black/10 bg-white px-5 py-3 rounded-xl font-semibold text-base text-black no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-black/20 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Download className="h-5 w-5" aria-hidden="true" />
-              Download the PDF
-            </a>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto">Take control of your child's screen time in a few simple steps.</p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] mb-6">
-            <section className={card}>
-              <h2 className="text-xl font-bold mb-3 !leading-snug">Before you begin</h2>
-              <ul className={cn(body, "space-y-2")}>
-                {["Have your child's iPhone or iPad with you", "Know its passcode", "Have your Detach Guardian Card nearby"].map((item) => (
-                  <li key={item} className="flex gap-3"><Check className="h-5 w-5 mt-1 shrink-0 text-accent" aria-hidden="true" />{item}</li>
-                ))}
-              </ul>
-            </section>
-            <section className={card}>
-              <h2 className="text-xl font-bold mb-2 !leading-snug">Time needed</h2>
-              <p className="text-3xl font-bold text-foreground mb-2">15 minutes</p>
-              <p className={body}>Do every step on your child's device, not yours.</p>
-            </section>
-          </div>
-
-          {/* Checklist */}
-          <section className={cn(card, "mb-16")} aria-labelledby="checklist-heading">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h2 id="checklist-heading" className="text-2xl font-bold !leading-snug">Your setup checklist</h2>
-              <p className="text-sm font-semibold text-foreground bg-muted rounded-full px-3 py-1" aria-live="polite" data-testid="checklist-counter">{checklistCounter(done)}</p>
-            </div>
-            <ol className="divide-y divide-border">
-              {setupChecklist.map((item, index) => {
-                const checked = done.includes(item.id);
-                return (
-                  <li key={item.id} className="flex items-center gap-3 py-2">
-                    <label className="relative flex flex-1 items-center gap-3 min-h-[48px] cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggle(item.id)}
-                        className="peer sr-only"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
-                          checked ? "border-accent bg-accent text-accent-foreground" : "border-muted-foreground/50",
-                        )}
-                      >
-                        {checked && <Check className="h-5 w-5" strokeWidth={3} />}
-                      </span>
-                      <span className={cn("text-base md:text-[17px] leading-snug", checked ? "text-muted-foreground line-through" : "text-foreground")}>
-                        {index + 1}. {item.label}
-                      </span>
-                    </label>
-                    <a href={`#${item.target}`} className="shrink-0 rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors">
-                      {item.part}
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-            <p className={cn(body, "mt-4")}>Finish all seven before you give the device back. Everything in Part 4 is optional and can wait.</p>
-          </section>
+          {/* Sections: tap one to jump to it */}
+          <nav aria-label="Setup sections" className="mb-16">
+            <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+              {setupSections.map((section) => (
+                <li key={section.target}>
+                  <a
+                    href={`#${section.target}`}
+                    className="group flex min-h-[64px] items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4 no-underline transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <span>
+                      <span className="block text-xs font-bold uppercase tracking-widest text-primary">{section.label}</span>
+                      <span className="block text-base md:text-lg font-semibold text-foreground leading-snug">{section.title}</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Part 1 */}
           <div className="mb-16">
