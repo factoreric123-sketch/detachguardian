@@ -3,24 +3,26 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
+import StoreBadges from "@/components/StoreBadges";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { setCanonical, resetCanonical, setSocialMeta, resetSocialMeta } from "@/lib/canonical";
 import { cn } from "@/lib/utils";
 import { SETUP_PATH, setupSections } from "./setupGuideContent";
-import chooseParent from "@/assets/setup/01-choose-parent.jpg.asset.json";
-import adminCode from "@/assets/setup/02-admin-code.jpg.asset.json";
-import allowScreenTime from "@/assets/setup/03-allow-screen-time.jpg.asset.json";
-import strictMode from "@/assets/setup/04-strict-mode.jpg.asset.json";
-import linkCard from "@/assets/setup/05-link-card.jpg.asset.json";
-import screenTimePasscode from "@/assets/setup/06-screen-time-passcode.jpg.asset.json";
-import startTapButton from "@/assets/setup/07-start-tap-button.jpg.asset.json";
-import startScanCard from "@/assets/setup/08-start-scan-card.jpg.asset.json";
-import startPressAndHold from "@/assets/setup/09-start-press-and-hold.jpg.asset.json";
-import endScanCard from "@/assets/setup/10-end-scan-card.jpg.asset.json";
-import endAdminCode from "@/assets/setup/11-end-admin-code.jpg.asset.json";
-import schedules from "@/assets/setup/12-schedules.jpg.asset.json";
-import modes from "@/assets/setup/13-modes.jpg.asset.json";
-import timer from "@/assets/setup/14-timer.jpg.asset.json";
+import chooseParent from "@/assets/setup/choose-parent.jpg";
+import adminCode from "@/assets/setup/admin-code.jpg";
+import allowScreenTime from "@/assets/setup/allow-screen-time.jpg";
+import pickApps from "@/assets/setup/pick-apps.jpg";
+import strictMode from "@/assets/setup/strict-mode.jpg";
+import linkCard from "@/assets/setup/link-card.jpg";
+import screenTimePasscode from "@/assets/setup/screen-time-passcode.jpg";
+import startTapButton from "@/assets/setup/start-tap-button.jpg";
+import startScanCard from "@/assets/setup/start-scan-card.jpg";
+import startPressAndHold from "@/assets/setup/start-press-and-hold.jpg";
+import endScanCard from "@/assets/setup/end-scan-card.jpg";
+import endAdminCode from "@/assets/setup/end-admin-code.jpg";
+import schedules from "@/assets/setup/schedules.jpg";
+import modes from "@/assets/setup/modes.jpg";
+import timer from "@/assets/setup/timer.jpg";
 
 const body = "text-base md:text-[17px] text-muted-foreground leading-relaxed";
 const textLink = "text-foreground underline underline-offset-4 hover:text-foreground/80";
@@ -28,25 +30,27 @@ const card = "rounded-2xl border border-border bg-card p-5 md:p-7";
 
 const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold text-foreground">{children}</strong>;
 
-type LabelKind = "must" | "recommended" | "optional";
+type LabelKind = "recommended" | "optional";
 const labelStyles: Record<LabelKind, string> = {
-  must: "bg-destructive/15 text-destructive border-destructive/30",
   recommended: "bg-accent/15 text-accent border-accent/30",
   optional: "bg-muted text-muted-foreground border-border",
 };
-const labelText: Record<LabelKind, string> = { must: "Must do", recommended: "Recommended", optional: "Optional" };
+const labelText: Record<LabelKind, string> = { recommended: "Recommended", optional: "Optional" };
 const Label = ({ kind }: { kind: LabelKind }) => (
   <span className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider align-middle", labelStyles[kind])}>
     {labelText[kind]}
   </span>
 );
 
-const Screenshot = ({ src, alt, className }: { src: string; alt: string; className?: string }) => (
+// width and height reserve the space before a picture loads, so the jump links land in the right place
+const Screenshot = ({ src, width, height, alt }: { src: string; width: number; height: number; alt: string }) => (
   <img
     src={src}
+    width={width}
+    height={height}
     alt={alt}
     loading="lazy"
-    className={cn("block w-full h-auto rounded-xl border border-border bg-white", className)}
+    className="block w-full h-auto rounded-xl border border-border bg-white"
   />
 );
 
@@ -60,14 +64,14 @@ const PartHeading = ({ id, part, title, intro, label }: { id: string; part: stri
   </header>
 );
 
-type StepProps = { id?: string; number: number; title: string; label?: LabelKind; children: ReactNode; image?: ReactNode };
-const Step = ({ id, number, title, label, children, image }: StepProps) => (
+type StepProps = { id?: string; number: number; title: string; children: ReactNode; image?: ReactNode };
+const Step = ({ id, number, title, children, image }: StepProps) => (
   <section id={id} className={cn(card, "scroll-mt-20", image && "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,280px)] md:gap-8 md:items-start")}>
     <div>
       <div className="flex items-start gap-3 mb-3">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background text-base font-bold" aria-hidden="true">{number}</span>
         <h3 className="text-xl md:text-2xl font-bold leading-snug pt-0.5">
-          <span className="sr-only">Step {number}. </span>{title}{label && <> <Label kind={label} /></>}
+          <span className="sr-only">Step {number}. </span>{title}
         </h3>
       </div>
       <div className={cn(body, "space-y-3")}>{children}</div>
@@ -98,7 +102,8 @@ export default function SetupGuide() {
           {/* Top of page */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight !leading-[1.15]">Set up Detach Guardian</h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto">Take control of your child's screen time in a few simple steps.</p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto">Takes about 15 minutes. Have your child's iPhone and your card ready.</p>
+            <p className={cn(body, "mt-3 max-w-xl mx-auto")}><B>Using an iPad?</B> iPads can't scan the card. They use a Detach QR code instead. <Link to="/contact" className={textLink}>Contact us</Link> for help.</p>
           </div>
 
           {/* Sections: tap one to jump to it */}
@@ -124,20 +129,22 @@ export default function SetupGuide() {
           {/* Part 1 */}
           <div className="mb-16">
             <PartHeading id="part-1" part="Part 1" title="Set up the app" intro={<>Download <B>Detach Guardian</B> from the App Store on your child's device and open it.</>} />
+            <StoreBadges className="justify-center mb-8" />
             <div className="space-y-4">
-              <Step number={1} title="Choose Parent or guardian" image={<Screenshot src={chooseParent.url} alt="Detach Guardian setup screen asking Who's setting this up?, with Parent or guardian and School options" />}>
+              <Step number={1} title="Choose Parent or guardian" image={<Screenshot src={chooseParent} width={1020} height={842} alt="Detach Guardian setup screen asking Who's setting this up?, with Parent or guardian and School options" />}>
                 <p>Tap <B>Get Started</B>. Select <B>Parent or guardian</B> and tap <B>Continue</B>. Read the next screen and tap <B>Continue</B> again.</p>
               </Step>
-              <Step number={2} title="Create your admin code" image={<Screenshot src={adminCode.url} alt="Create an Admin Code screen with a number keypad for entering 6 digits" />}>
+              <Step number={2} title="Create your admin code" image={<Screenshot src={adminCode} width={1020} height={1629} alt="Create an Admin Code screen with a number keypad for entering 6 digits" />}>
                 <p>Choose 6 numbers, then enter them again. This code unlocks every setting.</p>
                 <p>Don't use a birthday or the iPhone passcode, and don't let your child see it.</p>
               </Step>
-              <Step id="part-1-step-3" number={3} title="Allow Screen Time access" image={<Screenshot src={allowScreenTime.url} alt="Allow Access to Screen Time screen with an Allow button and a Don't Allow link" />}>
-                <p>Tap <B>Allow</B>. When Apple's message appears, tap <B>Continue</B>, then <B>Allow with Passcode</B>, and enter the device's passcode.</p>
+              <Step id="part-1-step-3" number={3} title="Allow Screen Time access" image={<Screenshot src={allowScreenTime} width={1020} height={665} alt="Apple's message saying Detach Guardian would like to access Screen Time, with the Continue button outlined" />}>
+                <p>Tap <B>Continue</B>. When Apple's message appears, tap <B>Continue</B> again, not Don't Allow. Then tap <B>Allow with Passcode</B> and enter the device's passcode.</p>
                 <p>The app needs this to block anything.</p>
               </Step>
-              <Step id="part-1-step-4" number={4} title="Pick the apps to block">
-                <p>Tap <B>Choose Apps</B>. Tick <B>Social</B>, <B>Games</B> and <B>Entertainment</B>, or tap the arrow next to one to pick single apps. Tap <B>Done</B>, then <B>Continue</B>. You can change this later.</p>
+              <Step id="part-1-step-4" number={4} title="Pick the apps to block" image={<Screenshot src={pickApps} width={924} height={1040} alt="Choose Activities list with the Social category outlined and opened to show single apps, and a blue tick button at the top right" />}>
+                <p>Tap <B>Choose Apps</B>. Tick <B>Social</B>, <B>Games</B> and <B>Entertainment</B>, or tap the arrow next to one to pick single apps.</p>
+                <p>Tap the <B>blue tick</B> at the top, or <B>Done</B> on older iPhones. Then tap <B>Continue</B>. You can change this later.</p>
               </Step>
               <Step number={5} title="Finish">
                 <p>When it asks about a schedule, tap <B>Skip for now</B>. Then tap <B>Start Using Guardian</B>.</p>
@@ -147,9 +154,9 @@ export default function SetupGuide() {
 
           {/* Part 2 */}
           <div className="mb-16">
-            <PartHeading id="part-2" part="Part 2" title="Lock it down" intro={<>This stops your child getting around the rules. For steps 1 and 2, tap <B>Admin</B>, enter your admin code and tap <B>Settings</B>.</>} />
+            <PartHeading id="part-2" part="Part 2" title="Lock it down" intro={<><B>Do all 4 before you hand the phone back.</B> They stop your child getting around the rules. For steps 1 and 2, tap <B>Admin</B>, enter your admin code and tap <B>Settings</B>.</>} />
             <div className="space-y-4">
-              <Step id="part-2-step-1" number={1} title="Turn on Strict Mode Always On" label="must" image={<Screenshot src={strictMode.url} alt="Always On settings with Block Adult Content, Strict Mode Always On and Block App Installs switches turned on" />}>
+              <Step id="part-2-step-1" number={1} title="Turn on Strict Mode Always On" image={<Screenshot src={strictMode} width={1020} height={709} alt="Always On settings with Block Adult Content, Strict Mode Always On and Block App Installs switches turned on" />}>
                 <p>It's under <B>Always On</B>. It stops your child deleting the app. Green means on.</p>
                 <p className="pt-1"><B>Also turn on</B> <Label kind="recommended" /></p>
                 <p><B>Block Adult Content</B> blocks adult websites all the time.</p>
@@ -159,10 +166,9 @@ export default function SetupGuide() {
                 id="part-2-step-2"
                 number={2}
                 title="Link your card"
-                label="must"
                 image={
                   <figure>
-                    <Screenshot src={linkCard.url} alt="Detach Card settings showing Only Works With This Card turned on and a Replace Linked Card option" />
+                    <Screenshot src={linkCard} width={1020} height={416} alt="Detach Card settings showing Only Works With This Card turned on and a Replace Linked Card option" />
                     <figcaption className="mt-2 text-center text-sm text-muted-foreground">After your card is linked</figcaption>
                   </figure>
                 }
@@ -171,12 +177,12 @@ export default function SetupGuide() {
                 <p>Check that <B>Only Works With This Card</B> is green, so other Detach cards won't work.</p>
                 <p>Using an iPad? See <a href="#need-help" className={textLink}>Need help?</a> at the bottom of the page.</p>
               </Step>
-              <Step id="part-2-step-3" number={3} title="Set a Screen Time passcode" label="must" image={<Screenshot src={screenTimePasscode.url} alt="iPhone Screen Time settings with Detach Guardian switched on and Lock Screen Time Settings circled" />}>
+              <Step id="part-2-step-3" number={3} title="Set a Screen Time passcode" image={<Screenshot src={screenTimePasscode} width={924} height={712} alt="iPhone Screen Time settings with Detach Guardian switched on and Lock Screen Time Settings outlined" />}>
                 <p>Leave the app and open the iPhone's own <B>Settings</B>. Tap <B>Screen Time</B>, scroll down and tap <B>Lock Screen Time Settings</B>.</p>
                 <p>Choose 4 numbers your child doesn't know. Without this, your child could turn off Detach Guardian's access.</p>
                 <p>On older iPhones it's called <B>Use Screen Time Passcode</B>.</p>
               </Step>
-              <Step number={4} title="Use your own Apple Account for recovery" label="must">
+              <Step number={4} title="Use your own Apple Account for recovery">
                 <p>The iPhone then asks for an Apple Account in case you forget the passcode. Enter <B>yours</B>, not your child's. With theirs, your child could reset it.</p>
               </Step>
             </div>
@@ -189,16 +195,16 @@ export default function SetupGuide() {
               <section className={card}>
                 <div className="flex items-start gap-3 mb-5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background text-base font-bold" aria-hidden="true">1</span>
-                  <h3 className="text-xl md:text-2xl font-bold leading-snug pt-0.5"><span className="sr-only">Step 1. </span>Start a block</h3>
+                  <h3 className="text-xl md:text-2xl font-bold leading-snug pt-0.5"><span className="sr-only">Step 1. </span>Start a session</h3>
                 </div>
                 <div className="grid gap-6 md:grid-cols-3">
                   {[
-                    { src: startTapButton.url, alt: "Detach Guardian Home screen showing a 0h 0m 0s timer and the black Tap or Hold to Detach button", title: "Tap the black button", text: "It's on the Home screen." },
-                    { src: startScanCard.url, alt: "Ready to Scan message asking you to hold the card to the upper back of your phone", title: "Scan your card", text: "Hold it flat against the top back of the iPhone. The apps lock right away." },
-                    { src: startPressAndHold.url, alt: "Detach button filling up with a Keep holding message while it is pressed and held", title: "Or press and hold", text: "No card needed. Your child can do this too, but can't end the block." },
+                    { src: startTapButton, width: 1020, height: 1064, alt: "Detach Guardian Home screen showing a 0h 0m 0s timer and the black Tap or Hold to Detach button", title: "Tap the black button", text: "It's on the Home screen." },
+                    { src: startScanCard, width: 924, height: 960, alt: "Ready to Scan message asking you to hold the card to the upper back of your phone", title: "Scan your card", text: "Hold it flat against the top back of the iPhone. The apps lock right away." },
+                    { src: startPressAndHold, width: 924, height: 960, alt: "Detach button filling up with a Keep holding message while it is pressed and held", title: "Or press and hold", text: "No card needed. Your child can do this too, but can't end the session." },
                   ].map((shot) => (
                     <div key={shot.title} className="max-w-[340px] mx-auto w-full md:max-w-none">
-                      <Screenshot src={shot.src} alt={shot.alt} />
+                      <Screenshot src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} />
                       <h4 className="mt-3 text-lg font-bold text-foreground">{shot.title}</h4>
                       <p className={body}>{shot.text}</p>
                     </div>
@@ -209,15 +215,15 @@ export default function SetupGuide() {
               <section className={card}>
                 <div className="flex items-start gap-3 mb-5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background text-base font-bold" aria-hidden="true">2</span>
-                  <h3 className="text-xl md:text-2xl font-bold leading-snug pt-0.5"><span className="sr-only">Step 2. </span>End a block</h3>
+                  <h3 className="text-xl md:text-2xl font-bold leading-snug pt-0.5"><span className="sr-only">Step 2. </span>End a session</h3>
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="max-w-[300px] mx-auto w-full">
-                    <Screenshot src={endScanCard.url} alt="Ready to Scan message shown over a running block timer, ready for the card to end the block" />
+                    <Screenshot src={endScanCard} width={924} height={1480} alt="Ready to Scan message shown over a running session timer, ready for the card to end the session" />
                     <p className={cn(body, "mt-3")}><B>With your card:</B> tap the button and scan your card again.</p>
                   </div>
                   <div className="max-w-[300px] mx-auto w-full">
-                    <Screenshot src={endAdminCode.url} alt="Admin Access screen with a number keypad for entering the 6-digit admin code" />
+                    <Screenshot src={endAdminCode} width={1020} height={1640} alt="Admin Access screen with a number keypad for entering the 6-digit admin code" />
                     <p className={cn(body, "mt-3")}><B>No card with you?</B> Tap <B>Admin</B>, enter your admin code and tap <B>End Session</B>.</p>
                   </div>
                 </div>
@@ -229,7 +235,7 @@ export default function SetupGuide() {
 
               <section id="quick-test" className="scroll-mt-20 rounded-2xl border border-accent/30 bg-accent/10 p-5 md:p-7">
                 <h3 className="text-xl font-bold text-accent mb-2 !leading-snug">Quick test before you hand it back</h3>
-                <p className={cn(body, "text-foreground/90")}>Start a block and open a blocked app. It should be locked. Then end the block with your card.</p>
+                <p className={cn(body, "text-foreground/90")}>Start a session and open a blocked app. It should be locked. Then end the session with your card.</p>
               </section>
             </div>
           </div>
@@ -239,15 +245,15 @@ export default function SetupGuide() {
             <PartHeading id="part-4" part="Part 4" label="optional" title="Extras" intro={<>You're already set up. Add these whenever you like. They're all in the <B>Admin</B> tab.</>} />
             <div className="grid gap-4 md:grid-cols-3">
               {[
-                { title: "Schedules", src: schedules.url, alt: "Schedules screen listing Focus Time on weekdays and Bedtime every day, with a plus button to create a new schedule", text: [<>Block apps at set times, like school or bedtime.</>, <>Tap <B>+</B>, set the start time and days, and pick a mode. Turn on <B>Timed end</B> to stop at a set time, or leave it off to end with your card.</>] },
-                { title: "More modes", src: modes.url, alt: "Modes screen listing Focus and School modes, with a blue tick on Focus and a plus button to create a new mode", text: [<>A mode is a list of apps and websites to block, like Homework or Weekend.</>, <>Tap <B>+</B> to make one or the pencil to change one. The blue tick shows which one the Home screen uses.</>] },
-                { title: "Timer", src: timer.url, alt: "Timer screen with a mode picker, a time wheel set to 30 minutes and a Start Timer button", text: [<>Give free time that ends on its own.</>, <>Pick a mode and a time, like 30 minutes, and tap <B>Start Timer</B>. When time is up, the apps lock until you end the block.</>] },
+                { title: "Schedules", src: schedules, width: 1020, height: 1215, alt: "Schedules screen listing Focus Time on weekdays and Bedtime every day, with a plus button to create a new schedule", text: [<>Block apps at set times, like school or bedtime.</>, <>Tap <B>+</B>, set the start time and days, and pick a mode. Turn on <B>Timed end</B> to stop at a set time, or leave it off to end with your card.</>] },
+                { title: "More modes", src: modes, width: 1020, height: 1215, alt: "Modes screen listing Focus and School modes, with a blue tick on Focus and a plus button to create a new mode", text: [<>A mode is a list of apps and websites to block, like Homework or Weekend.</>, <>Tap <B>+</B> to make one or the pencil to change one. The blue tick shows which one the Home screen uses.</>] },
+                { title: "Timer", src: timer, width: 1020, height: 1215, alt: "Timer screen with a mode picker, a time wheel set to 30 minutes and a Start Timer button", text: [<>Give free time that ends on its own.</>, <>Pick a mode and a time, like 30 minutes, and tap <B>Start Timer</B>. When time is up, the apps lock until you end the session.</>] },
               ].map((extra) => (
                 <section key={extra.title} className={cn(card, "flex flex-col")}>
                   <h3 className="text-xl font-bold mb-2 !leading-snug">{extra.title}</h3>
                   <div className={cn(body, "space-y-3 mb-5")}>{extra.text.map((t, i) => <p key={i}>{t}</p>)}</div>
                   <div className="mt-auto max-w-[340px] mx-auto w-full md:max-w-none">
-                    <Screenshot src={extra.src} alt={extra.alt} />
+                    <Screenshot src={extra.src} width={extra.width} height={extra.height} alt={extra.alt} />
                   </div>
                 </section>
               ))}
@@ -262,7 +268,7 @@ export default function SetupGuide() {
                 { q: "Apps didn't lock", a: <>Check that your mode has apps in it, and that Detach Guardian is on in the iPhone's <B>Settings › Screen Time</B>.</> },
                 { q: "The card won't scan", a: <>Hold it flat and still against the top back of the iPhone. Take off a thick case.</> },
                 { q: "I'm using an iPad", a: <>iPads can't scan cards. They use a Detach QR code instead. <Link to="/contact" className={textLink}>Contact us</Link> for help.</> },
-                { q: "I can't download an app", a: <>End the block, or turn off <B>Block App Installs</B> for a moment.</> },
+                { q: "I can't download an app", a: <>End the session, or turn off <B>Block App Installs</B> for a moment.</> },
                 { q: "Block Adult Content won't turn on", a: <>A mode has too many websites. Tap the switch to see which one.</> },
                 { q: "I forgot my code or lost my card", a: <><Link to="/contact" className={textLink}>Contact us</Link>.</> },
               ].map(({ q, a }, index, list) => (
