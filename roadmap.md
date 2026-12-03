@@ -25,3 +25,4 @@
 
 - [x] Add the supplied /setup Setup Guide page with 14 screenshots and footer and menu links; verify on phone and desktop.
 - [x] Setup Guide: remove PDF button, Before you begin and Time needed boxes, and checklist; add section links that jump to each part.
+- [x] Add the supplied first iPhone article with eight FAQs, link it from the three requested posts, update the sitemap and verify metadata and phone/desktop layout.

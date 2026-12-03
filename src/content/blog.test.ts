@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import firstIphonePost from "./posts/first-iphone-for-kids-parental-controls-setup-ios-27";
 import bedtimePost from "./posts/stop-child-using-iphone-after-bedtime";
 import firstPost from "./posts/parental-controls-iphone-without-family-sharing";
 import secondPost from "./posts/nfc-app-blocker-parental-controls-iphone";
@@ -37,6 +38,32 @@ describe("Guardian blog publication rules", () => {
     expect(related("parental-controls-iphone-without-family-sharing")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("nfc-app-blocker-parental-controls-iphone")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("stop-child-using-iphone-after-bedtime").sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "parental-controls-iphone-without-family-sharing"]);
+  });
+  it("publishes the first iPhone article first with December 4 dates, exact headings and FAQ schema", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost]);
+    expect(posts[0].slug).toBe("first-iphone-for-kids-parental-controls-setup-ios-27");
+    expect(blogTitle(posts[0])).toBe("First iPhone for Kids: iOS 27 Parental Controls Setup");
+    const schemas = blogSchemas(posts[0]);
+    expect(schemas.map(({ data }) => data["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas[1].data).toMatchObject({ datePublished: "2026-12-04", dateModified: "2026-12-04" });
+    expect((schemas[2].data.mainEntity as { acceptedAnswer: { text: string } }[]).map((item) => item.acceptedAnswer.text)).toEqual(firstIphonePost.faq?.map(({ answer }) => answer));
+    expect(firstIphonePost.faq).toHaveLength(8);
+    expect(tableOfContents(posts[0].body).map(({ title }) => title)).toEqual(["Before you hand over the first iPhone", "iOS 27 parental controls setup checklist", "No Family Sharing? Set it up on the child's iPhone", "What Screen Time will not enforce", "When you want a stronger lock"]);
+    expect(posts[0].body).not.toMatch(/^### /m);
+    expect(JSON.stringify(firstIphonePost)).not.toContain("\u2014");
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain("<loc>https://www.detachguardian.com/blog/first-iphone-for-kids-parental-controls-setup-ios-27</loc><lastmod>2026-12-04</lastmod>");
+  });
+  it("shows the first iPhone article on the three requested posts only, and every internal blog link in it resolves", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost]);
+    const slug = "first-iphone-for-kids-parental-controls-setup-ios-27";
+    const related = (from: string) => relatedPosts(posts.find((post) => post.slug === from)!, posts).map((post) => post.slug);
+    for (const from of ["parental-controls-iphone-without-family-sharing", "ios-27-screen-time-not-working", "how-kids-bypass-screen-time-iphone-ios-27"]) expect(related(from)).toContain(slug);
+    expect(related("nfc-app-blocker-parental-controls-iphone")).not.toContain(slug);
+    expect(related("stop-child-using-iphone-after-bedtime")).not.toContain(slug);
+    expect(related(slug).sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "stop-child-using-iphone-after-bedtime"]);
+    const linked = [...firstIphonePost.body.matchAll(/\]\(\/blog\/([^)]+)\)/g)].map((match) => match[1]);
+    expect(linked).toHaveLength(3);
+    for (const target of linked) expect(posts.map((post) => post.slug)).toContain(target);
   });
   it("links all four published articles to the other three", () => {
     const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost]);
