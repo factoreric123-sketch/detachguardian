@@ -23,6 +23,7 @@ import endAdminCode from "@/assets/setup/end-admin-code.jpg";
 import schedules from "@/assets/setup/schedules.jpg";
 import modes from "@/assets/setup/modes.jpg";
 import timer from "@/assets/setup/timer.jpg";
+import alwaysBlocked from "@/assets/setup/always-blocked.jpg";
 
 const body = "text-base md:text-[17px] text-muted-foreground leading-relaxed";
 const textLink = "text-foreground underline underline-offset-4 hover:text-foreground/80";
@@ -102,11 +103,21 @@ export default function SetupGuide() {
           {/* Top of page */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight !leading-[1.15]">Set up Detach Guardian</h1>
+            <p className={cn(body, "max-w-xl mx-auto")}><B>Watch the video</B> (7 minutes), or <a href="#setup-steps" className={textLink}>read the steps</a> below.</p>
+            {/* Filmed upright, so the player is tall like a phone */}
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/sBvKkEWOPtw?rel=0&playsinline=1"
+              title="How to set up Detach Guardian on your child's device"
+              allow="encrypted-media; fullscreen; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="block w-full max-w-[320px] aspect-[9/16] mx-auto my-6 rounded-2xl border border-border bg-black"
+            />
             <p className={cn(body, "mt-3 max-w-xl mx-auto")}><B>Using an iPad?</B> iPads can't scan the card. They use a Detach QR code instead. <Link to="/contact" className={textLink}>Contact us</Link> for help.</p>
           </div>
 
           {/* Sections: tap one to jump to it */}
-          <nav aria-label="Setup sections" className="mb-16">
+          <nav id="setup-steps" aria-label="Setup sections" className="scroll-mt-24 mb-16">
             <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
               {setupSections.map((section) => (
                 <li key={section.target}>
@@ -155,7 +166,7 @@ export default function SetupGuide() {
           <div className="mb-16">
             <PartHeading id="part-2" part="Part 2" title="Lock it down" intro={<><B>Do all 4 before you hand the phone back.</B> They stop your child getting around the rules. For steps 1 and 2, tap <B>Admin</B>, enter your admin code and tap <B>Settings</B>.</>} />
             <div className="space-y-4">
-              <Step id="part-2-step-1" number={1} title="Turn on Strict Mode Always On" image={<Screenshot src={strictMode} width={1020} height={709} alt="Always On settings with Block Adult Content, Strict Mode Always On and Block App Installs switches turned on" />}>
+              <Step id="part-2-step-1" number={1} title="Turn on Strict Mode Always On" image={<Screenshot src={strictMode} width={1020} height={886} alt="Always On settings with Always Blocked, and the Block Adult Content, Strict Mode Always On and Block App Installs switches turned on" />}>
                 <p>It's under <B>Always On</B>. It stops your child deleting the app. Green means on.</p>
                 <p className="pt-1"><B>Also turn on</B> <Label kind="recommended" /></p>
                 <p><B>Block Adult Content</B> blocks adult websites all the time.</p>
@@ -167,13 +178,14 @@ export default function SetupGuide() {
                 title="Link your card"
                 image={
                   <figure>
-                    <Screenshot src={linkCard} width={1020} height={416} alt="Detach Card settings showing Only Works With This Card turned on and a Replace Linked Card option" />
-                    <figcaption className="mt-2 text-center text-sm text-muted-foreground">After your card is linked</figcaption>
+                    <Screenshot src={linkCard} width={1020} height={607} alt="Detach Card settings showing Only Works With Linked Cards turned on, Card 1 and Card 2, and a Link Another Card option" />
+                    <figcaption className="mt-2 text-center text-sm text-muted-foreground">With two cards linked</figcaption>
                   </figure>
                 }
               >
                 <p>Scroll down to <B>Detach Card</B> and tap <B>Scan Card to Link</B>. Hold the card flat against the <B>top back</B> of the iPhone until it scans.</p>
-                <p>Check that <B>Only Works With This Card</B> is green, so other Detach cards won't work.</p>
+                <p>Two parents? Tap <B>Link Another Card</B> to add theirs.</p>
+                <p>Check that <B>Only Works With Linked Cards</B> is green, so other Detach cards won't work.</p>
                 <p>Using an iPad? See <a href="#need-help" className={textLink}>Need help?</a> at the bottom of the page.</p>
               </Step>
               <Step id="part-2-step-3" number={3} title="Set a Screen Time passcode" image={<Screenshot src={screenTimePasscode} width={924} height={712} alt="iPhone Screen Time settings with Detach Guardian switched on and Lock Screen Time Settings outlined" />}>
@@ -242,11 +254,12 @@ export default function SetupGuide() {
           {/* Part 4 */}
           <div className="mb-16">
             <PartHeading id="part-4" part="Part 4" label="optional" title="Extras" intro={<>You're already set up. Add these whenever you like. They're all in the <B>Admin</B> tab.</>} />
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {[
                 { title: "Schedules", src: schedules, width: 1020, height: 1215, alt: "Schedules screen listing Focus Time on weekdays and Bedtime every day, with a plus button to create a new schedule", text: [<>Block apps at set times, like school or bedtime.</>, <>Tap <B>+</B>, set the start time and days, and pick a mode. Turn on <B>Timed end</B> to stop at a set time, or leave it off to end with your card.</>] },
                 { title: "More modes", src: modes, width: 1020, height: 1215, alt: "Modes screen listing Focus and School modes, with a blue tick on Focus and a plus button to create a new mode", text: [<>A mode is a list of apps and websites to block, like Homework or Weekend.</>, <>Tap <B>+</B> to make one or the pencil to change one. The blue tick shows which one the Home screen uses.</>] },
                 { title: "Timer", src: timer, width: 1020, height: 1215, alt: "Timer screen with a mode picker, a time wheel set to 30 minutes and a Start Timer button", text: [<>Give free time that ends on its own.</>, <>Pick a mode and a time, like 30 minutes, and tap <B>Start Timer</B>. When time is up, the apps lock until you end the session.</>] },
+                { title: "Always Blocked", src: alwaysBlocked, width: 1020, height: 1215, alt: "Always Blocked screen with Apps and Websites lists, and a note saying ending a session doesn't unblock them", text: [<>Keep some apps and websites blocked all the time.</>, <>Go to <B>Settings › Always Blocked</B>, choose them and tap <B>Save</B>. Your card doesn't unblock these, so only add what your child should never use.</>] },
               ].map((extra) => (
                 <section key={extra.title} className={cn(card, "flex flex-col")}>
                   <h3 className="text-xl font-bold mb-2 !leading-snug">{extra.title}</h3>
@@ -268,8 +281,8 @@ export default function SetupGuide() {
                 { q: "The card won't scan", a: <>Hold it flat and still against the top back of the iPhone. Take off a thick case.</> },
                 { q: "I'm using an iPad", a: <>iPads can't scan cards. They use a Detach QR code instead. <Link to="/contact" className={textLink}>Contact us</Link> for help.</> },
                 { q: "I can't download an app", a: <>End the session, or turn off <B>Block App Installs</B> for a moment.</> },
-                { q: "Block Adult Content won't turn on", a: <>A mode has too many websites. Tap the switch to see which one.</> },
-                { q: "I forgot my code or lost my card", a: <><Link to="/contact" className={textLink}>Contact us</Link>.</> },
+                { q: "Block Adult Content won't turn on", a: <>You're blocking too many websites. Tap the switch to see what to change.</> },
+                { q: "I lost a card or forgot my code", a: <>Remove a lost card in <B>Admin › Settings</B>. Forgot your code? <Link to="/contact" className={textLink}>Contact us</Link>.</> },
               ].map(({ q, a }, index, list) => (
                 <AccordionItem key={q} value={q} className={index === list.length - 1 ? "border-b-0" : "border-border"}>
                   <AccordionTrigger className="text-left text-base md:text-lg font-semibold py-5 hover:no-underline">{q}</AccordionTrigger>
