@@ -103,7 +103,7 @@ export default function SetupGuide() {
           {/* Top of page */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight !leading-[1.15]">Set up Detach Guardian</h1>
-            <p className={cn(body, "max-w-xl mx-auto")}><B>Watch the video</B> (7 minutes), or <a href="#setup-steps" className={textLink}>read the steps</a> below.</p>
+            <p className={cn(body, "max-w-xl mx-auto")}><B>Watch the video</B>, or <a href="#setup-steps" className={textLink}>read the steps</a> below.</p>
             {/* Filmed upright, so the player is tall like a phone */}
             <iframe
               src="https://www.youtube-nocookie.com/embed/sBvKkEWOPtw?rel=0&playsinline=1"
