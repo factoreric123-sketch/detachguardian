@@ -102,7 +102,6 @@ export default function SetupGuide() {
           {/* Top of page */}
           <div className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight !leading-[1.15]">Set up Detach Guardian</h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto">Takes about 15 minutes. Have your child's iPhone and your card ready.</p>
             <p className={cn(body, "mt-3 max-w-xl mx-auto")}><B>Using an iPad?</B> iPads can't scan the card. They use a Detach QR code instead. <Link to="/contact" className={textLink}>Contact us</Link> for help.</p>
           </div>
 
