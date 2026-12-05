@@ -2,6 +2,7 @@ import { sendEmailAndLog } from '../_shared/transactional-email-templates/send-a
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { isGuardianOrder } from "../_shared/guardian-order.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,6 +35,14 @@ serve(async (req) => {
 
     if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") {
       return new Response(JSON.stringify({ error: "Payment not completed" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 400,
+      });
+    }
+
+    // The Stripe account is shared with Detach: only confirm Guardian card orders.
+    if (!isGuardianOrder(session.line_items?.data as any)) {
+      return new Response(JSON.stringify({ error: "Not a Detach Guardian order" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 400,
       });

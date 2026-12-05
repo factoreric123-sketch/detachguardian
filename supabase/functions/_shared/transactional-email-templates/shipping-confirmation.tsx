@@ -13,13 +13,13 @@ const ShippingConfirmationEmail = ({ customerName }: ShippingConfirmationProps) 
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>Good news! Your Detach card has been shipped and is officially on its way.</Preview>
+      <Preview>Good news! Your Detach Guardian card has been shipped and is officially on its way.</Preview>
       <Body style={main}>
         <Container style={container}>
           <Text style={text}>{firstName ? `Hi ${firstName},` : 'Hi,'}</Text>
 
           <Text style={text}>
-            Good news! Your Detach card has been shipped and is officially on its way.
+            Good news! Your Detach Guardian card has been shipped and is officially on its way.
           </Text>
 
           <Text style={text}>
@@ -27,17 +27,17 @@ const ShippingConfirmationEmail = ({ customerName }: ShippingConfirmationProps) 
           </Text>
 
           <Text style={text}>
-            In the meantime, remember that you can still use the QR code. You can print it out, tape it to an old card you no longer use, or even attach it to a small piece of cardboard and use it just like your Detach card.
+            In the meantime, remember that you can still use the Detach Guardian QR code from your setup email. You can print it out, tape it to an old card you no longer use, or attach it to a small piece of cardboard and use it just like your Detach Guardian card. On an iPad, keep using the QR code, since an iPad can't read the card.
           </Text>
 
           <Text style={text}>
-            Thank you so much for your order and for supporting Detach. We're excited for you to start using it!
+            Thank you so much for your order and for supporting Detach Guardian. We're excited for you to start using it!
           </Text>
 
           <Text style={closing}>
             Best,<br />
             Eric<br />
-            Detach
+            Detach Guardian
           </Text>
 
           <Hr style={hr} />
@@ -53,7 +53,7 @@ const ShippingConfirmationEmail = ({ customerName }: ShippingConfirmationProps) 
 
 export const template = {
   component: ShippingConfirmationEmail,
-  subject: 'Your Detach Card Has Shipped',
+  subject: 'Your Detach Guardian Card Has Shipped',
   displayName: 'Shipping confirmation',
   previewData: { customerName: 'Jane Doe' },
 } satisfies TemplateEntry

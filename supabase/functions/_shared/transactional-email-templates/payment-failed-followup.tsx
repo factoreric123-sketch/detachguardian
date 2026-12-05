@@ -7,19 +7,19 @@ import type { TemplateEntry } from './registry.ts'
 const PaymentFailedFollowupEmail = () => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Your Detach order didn't go through</Preview>
+    <Preview>Your Detach Guardian order didn't go through</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={h1}>Your Detach order didn't go through</Heading>
+        <Heading style={h1}>Your Detach Guardian order didn't go through</Heading>
 
         <Text style={text}>Hi,</Text>
 
         <Text style={text}>
-          It looks like your payment didn't go through, so your Detach order wasn't completed.
+          It looks like your payment didn't go through, so your Detach Guardian order wasn't completed.
         </Text>
 
         <Text style={text}>
-          If you still want one, you can try again here: https://getdetach.app/
+          If you still want one, you can try again here: https://www.detachguardian.com/shop
         </Text>
 
         <Text style={text}>
@@ -34,7 +34,7 @@ const PaymentFailedFollowupEmail = () => (
         <Text style={text}>
           Thanks,
           <br />
-          Detach
+          Detach Guardian
         </Text>
 
         <Hr style={hr} />
@@ -49,7 +49,7 @@ const PaymentFailedFollowupEmail = () => (
 
 export const template = {
   component: PaymentFailedFollowupEmail,
-  subject: "Your Detach order didn't go through",
+  subject: "Your Detach Guardian order didn't go through",
   displayName: 'Payment failed follow-up',
   previewData: {},
 } satisfies TemplateEntry

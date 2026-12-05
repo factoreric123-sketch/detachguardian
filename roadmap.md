@@ -26,3 +26,7 @@
 - [x] Add the supplied /setup Setup Guide page with 14 screenshots and footer and menu links; verify on phone and desktop.
 - [x] Setup Guide: remove PDF button, Before you begin and Time needed boxes, and checklist; add section links that jump to each part.
 - [x] Add the supplied first iPhone article with eight FAQs, link it from the three requested posts, update the sitemap and verify metadata and phone/desktop layout.
+
+- [x] Guardian emails: use the Guardian QR code, add iPad wording, Guardian branding on shipping and failed-payment emails, and act only on Guardian orders from the shared Stripe account.
+- [ ] Load the Guardian six-digit code list so each setup email includes the QR code with a unique code (waiting on the owner's code list).
+- [ ] Detach site (separate project): make it ignore Guardian card orders so buyers stop getting a second "Detach" confirmation and the Detach QR email (must be done in the Detach project).

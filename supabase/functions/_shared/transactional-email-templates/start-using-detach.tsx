@@ -43,9 +43,9 @@ const StartUsingGuardianEmail = ({ customerName, qrCode, qrImageUrl }: Props) =>
           Add times like homework or bedtime so blocks start on their own.
         </Text>
 
-        {qrImageUrl ? (<>
+        {qrCode && qrImageUrl ? (<>
         <Text style={text}><strong>5. Your Detach Guardian QR code</strong><br />
-          This is the Detach Guardian QR code. An adult scans it in the Detach Guardian app to end a block, the same way a tap of the card does. In Detach Guardian, go to Settings and turn on Use a QR Code{qrCode ? <>, then enter this code: <strong>{qrCode}</strong></> : null}.
+          This is the Detach Guardian QR code. An adult scans it in the Detach Guardian app to end a block, the same way a tap of the card does. In Detach Guardian, go to Settings and turn on Use a QR Code, then enter this code: <strong>{qrCode}</strong>.
         </Text>
 
         <Link href={qrImageUrl}><Img src={qrImageUrl} width="220" height="220" alt="Detach Guardian QR code" style={qrImage} /></Link>
@@ -93,7 +93,7 @@ export const template = {
   component: StartUsingGuardianEmail,
   subject: 'Start Using Detach Guardian Before Your Card Arrives',
   displayName: 'Start using Detach Guardian',
-  previewData: { customerName: 'Jane', qrImageUrl: 'https://vbmlmcdjaiarpegvgcvc.supabase.co/storage/v1/object/public/email-assets/guardian-unlock-qr.png' },
+  previewData: { customerName: 'Jane', qrCode: '123456', qrImageUrl: 'https://vbmlmcdjaiarpegvgcvc.supabase.co/storage/v1/object/public/email-assets/guardian-unlock-qr.png' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

@@ -383,7 +383,7 @@ serve(async (req) => {
                 templateName: "start-using-detach",
                 recipientEmail: customerEmail,
                 idempotencyKey: `start-using-${session.id}-${customerEmail}`,
-                templateData: { customerName, qrImageUrl: imageData.publicUrl, ...(qrCode ? { qrCode } : {}) },
+                templateData: qrCode ? { customerName, qrCode, qrImageUrl: imageData.publicUrl } : { customerName },
               },
             });
             if (startEmailError) console.error("Failed to send start-using email:", startEmailError);
