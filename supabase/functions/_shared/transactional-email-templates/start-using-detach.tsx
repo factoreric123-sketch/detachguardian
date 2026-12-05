@@ -23,11 +23,11 @@ const StartUsingGuardianEmail = ({ customerName, qrCode, qrImageUrl }: Props) =>
         <Text style={text}>{customerName ? `Hi ${customerName},` : 'Hi,'}</Text>
 
         <Text style={text}>
-          You don't have to wait for your card to start protecting your child's iPhone.
+          You don't have to wait for your card. Detach Guardian can start protecting your child's iPhone or iPad today.
         </Text>
 
         <Text style={text}><strong>1. Download the app</strong><br />
-          Install Detach Guardian on your child's iPhone from the{' '}
+          Install Detach Guardian on your child's iPhone or iPad from the{' '}
           <Link href={APP_URL} style={link}><strong>App Store</strong></Link>.
         </Text>
 
@@ -43,17 +43,17 @@ const StartUsingGuardianEmail = ({ customerName, qrCode, qrImageUrl }: Props) =>
           Add times like homework or bedtime so blocks start on their own.
         </Text>
 
-        {qrCode ? (<>
-        <Text style={text}><strong>5. Use the QR code until your card arrives</strong><br />
-          In Detach Guardian, go to Settings and turn on Use a QR Code, then enter this code: <strong>{qrCode}</strong>. Now an adult can end a block by scanning the QR code below instead of tapping the card.
+        {qrImageUrl ? (<>
+        <Text style={text}><strong>5. Your Detach Guardian QR code</strong><br />
+          This is the Detach Guardian QR code. An adult scans it in the Detach Guardian app to end a block, the same way a tap of the card does. In Detach Guardian, go to Settings and turn on Use a QR Code{qrCode ? <>, then enter this code: <strong>{qrCode}</strong></> : null}.
         </Text>
 
-        {qrImageUrl ? (
-          <>
-            <Link href={qrImageUrl}><Img src={qrImageUrl} width="220" height="220" alt="Detach Guardian QR code" style={qrImage} /></Link>
-            <Text style={text}><Link href={qrImageUrl} style={link}>Open the QR code to print it</Link></Text>
-          </>
-        ) : null}
+        <Link href={qrImageUrl}><Img src={qrImageUrl} width="220" height="220" alt="Detach Guardian QR code" style={qrImage} /></Link>
+        <Text style={text}><Link href={qrImageUrl} style={link}>Open the Detach Guardian QR code to print it</Link></Text>
+
+        <Text style={text}>
+          <strong>Setting up an iPad?</strong> Use this QR code. An iPad can't read the card, so scanning the Detach Guardian QR code is how an adult ends a block on an iPad. On an iPhone, you can use the QR code until your card arrives.
+        </Text>
 
         <Text style={text}>
           Keep the printed QR code somewhere your child can't get to it, like your wallet or a locked drawer.
@@ -62,7 +62,7 @@ const StartUsingGuardianEmail = ({ customerName, qrCode, qrImageUrl }: Props) =>
         </>) : null}
 
         <Text style={text}>
-          When your card arrives, use Card Lock to pair it so only that card can end a block.
+          When your card arrives, use Card Lock in Detach Guardian on your child's iPhone to pair it so only that card can end a block.
         </Text>
 
         <Text style={text}>
@@ -93,7 +93,7 @@ export const template = {
   component: StartUsingGuardianEmail,
   subject: 'Start Using Detach Guardian Before Your Card Arrives',
   displayName: 'Start using Detach Guardian',
-  previewData: { customerName: 'Jane', qrCode: '123456' },
+  previewData: { customerName: 'Jane', qrImageUrl: 'https://vbmlmcdjaiarpegvgcvc.supabase.co/storage/v1/object/public/email-assets/guardian-unlock-qr.png' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

@@ -1,5 +1,6 @@
 import { sendEmailAndLog } from '../_shared/transactional-email-templates/send-and-log.ts'
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { GUARDIAN_QR_IMAGE_PATH } from "../_shared/guardian-order.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,7 +45,7 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
-    const { data: img } = supabase.storage.from("email-assets").getPublicUrl("detach-unlock-qr.png");
+    const { data: img } = supabase.storage.from("email-assets").getPublicUrl(GUARDIAN_QR_IMAGE_PATH);
 
     const { error, suppressed } = await sendEmailAndLog(supabase, {
       body: {

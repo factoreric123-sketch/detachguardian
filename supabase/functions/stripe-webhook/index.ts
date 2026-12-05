@@ -3,6 +3,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import QRCode from "npm:qrcode@1.5.4";
+import { GUARDIAN_QR_IMAGE_PATH, isGuardianOrder } from "../_shared/guardian-order.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -66,18 +67,40 @@ serve(async (req) => {
 
     const body = await req.text();
     const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
-    if (!webhookSecret) {
-      console.error("STRIPE_WEBHOOK_SECRET not configured");
-      return new Response(JSON.stringify({ error: "Webhook secret not configured" }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 500,
-      });
-    }
 
-    const event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
+    // Verify the caller: check Stripe's signature when it matches this endpoint's
+    // signing secret; otherwise trust nothing in the payload except the event id and
+    // load that event from Stripe with our own key, so a forged body cannot be acted on.
+    let event: Stripe.Event;
+    try {
+      if (!webhookSecret) throw new Error("no signing secret");
+      event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
+    } catch (_sigError) {
+      let eventId: unknown;
+      try { eventId = JSON.parse(body)?.id; } catch { eventId = null; }
+      if (typeof eventId !== "string" || !/^evt_[A-Za-z0-9]{10,100}$/.test(eventId)) {
+        return new Response(JSON.stringify({ error: "Invalid event" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400,
+        });
+      }
+      event = await stripe.events.retrieve(eventId);
+    }
 
     if (event.type === "payment_intent.payment_failed") {
       const pi = event.data.object as Stripe.PaymentIntent;
+
+      // The Stripe account is shared with Detach: only follow up on Guardian checkouts.
+      const piSessions = await stripe.checkout.sessions.list({
+        payment_intent: pi.id, limit: 1, expand: ["data.line_items"],
+      });
+      if (!isGuardianOrder(piSessions.data[0]?.line_items?.data as any)) {
+        console.log("Failed payment is not for the Guardian card, ignoring:", pi.id);
+        return new Response(JSON.stringify({ received: true, ignored: true }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
 
       // Find an email for the failed attempt: receipt email, the failing payment
       // method's billing details, or the attached customer record.
@@ -177,6 +200,16 @@ serve(async (req) => {
       const fullSession = await stripe.checkout.sessions.retrieve(session.id, {
         expand: ["line_items"],
       });
+
+      // The Stripe account is shared with Detach: ignore orders for other products
+      // so Guardian never emails a Detach customer.
+      if (!isGuardianOrder(fullSession.line_items?.data as any)) {
+        console.log("Order is not for the Guardian card, ignoring:", session.id);
+        return new Response(JSON.stringify({ received: true, ignored: true }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
 
       const customerEmail = fullSession.customer_details?.email;
       const customerName = fullSession.customer_details?.name || "";
@@ -326,7 +359,7 @@ serve(async (req) => {
           });
           // If no code is available, still send the setup email without the QR section.
           const qrCode = !qrError && typeof assigned === "string" && /^\d{6}$/.test(assigned) ? assigned : null;
-          if (!qrCode) console.error("No QR code available for session:", fullSession.id, qrError);
+          if (!qrCode) console.log("No six-digit code available for session:", fullSession.id, qrError);
 
           // Record who this code was sent to so the pool table shows it.
           const { error: poolUpdateError } = !qrCode ? { error: null } : await supabase
@@ -337,7 +370,7 @@ serve(async (req) => {
 
 
           // Everyone shares the same unlock QR image; only the iOS code is unique.
-          const { data: imageData } = supabase.storage.from("email-assets").getPublicUrl("detach-unlock-qr.png");
+          const { data: imageData } = supabase.storage.from("email-assets").getPublicUrl(GUARDIAN_QR_IMAGE_PATH);
 
           const { error: startClaimError } = await supabase
             .from("order_confirmation_sends")
@@ -350,7 +383,7 @@ serve(async (req) => {
                 templateName: "start-using-detach",
                 recipientEmail: customerEmail,
                 idempotencyKey: `start-using-${session.id}-${customerEmail}`,
-                templateData: qrCode ? { customerName, qrCode, qrImageUrl: imageData.publicUrl } : { customerName },
+                templateData: { customerName, qrImageUrl: imageData.publicUrl, ...(qrCode ? { qrCode } : {}) },
               },
             });
             if (startEmailError) console.error("Failed to send start-using email:", startEmailError);

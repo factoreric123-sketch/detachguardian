@@ -1,5 +1,6 @@
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { GUARDIAN_QR_IMAGE_PATH } from "../_shared/guardian-order.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,7 +26,7 @@ Deno.serve(async (req) => {
     // Same idempotent allocator as the webhook, so page and email always show the same code.
     const { data: code, error } = await supabase.rpc("assign_order_qr_code", { _session_id: sessionId });
     if (error || typeof code !== "string") throw error || new Error("No code");
-    const { data: img } = supabase.storage.from("email-assets").getPublicUrl("detach-unlock-qr.png");
+    const { data: img } = supabase.storage.from("email-assets").getPublicUrl(GUARDIAN_QR_IMAGE_PATH);
     return json({ code, qrImageUrl: img.publicUrl });
   } catch (e) {
     console.error("get-order-code error:", e);
