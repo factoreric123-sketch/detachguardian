@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import shortsPost from "./posts/block-youtube-shorts-child-iphone";
 import forgotPost from "./posts/forgot-screen-time-passcode-child-iphone";
 import robloxPost from "./posts/roblox-screen-time-not-working-iphone";
 import firstIphonePost from "./posts/first-iphone-for-kids-parental-controls-setup-ios-27";
@@ -40,6 +41,26 @@ describe("Guardian blog publication rules", () => {
     expect(related("parental-controls-iphone-without-family-sharing")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("nfc-app-blocker-parental-controls-iphone")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("stop-child-using-iphone-after-bedtime").sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "parental-controls-iphone-without-family-sharing"]);
+  });
+  it("publishes the YouTube Shorts article first with December 13 dates, exact headings, FAQ schema and requested related links", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost, robloxPost, forgotPost, shortsPost]);
+    const slug = "block-youtube-shorts-child-iphone";
+    expect(posts[0].slug).toBe(slug);
+    expect(blogTitle(posts[0])).toBe("How to Block YouTube Shorts on a Child's iPhone");
+    expect(blogTitle(posts[0]).length).toBeLessThanOrEqual(55);
+    const schemas = blogSchemas(posts[0]);
+    expect(schemas.map(({ data }) => data["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas[1].data).toMatchObject({ datePublished: "2026-12-13", dateModified: "2026-12-13" });
+    expect((schemas[2].data.mainEntity as { acceptedAnswer: { text: string } }[]).map((item) => item.acceptedAnswer.text)).toEqual(shortsPost.faq?.map(({ answer }) => answer));
+    expect(shortsPost.faq).toHaveLength(8);
+    expect(tableOfContents(posts[0].body).map(({ title }) => title)).toEqual(["Option 1: Set a Shorts limit in the YouTube app", "Option 2: Use a supervised account with Family Link", "Close the browser loophole", "When you need all of YouTube off"]);
+    expect(posts[0].body).not.toMatch(/^(### |[-*] )/m);
+    expect(JSON.stringify(shortsPost)).not.toContain("\u2014");
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain(`<loc>https://www.detachguardian.com/blog/${slug}</loc><lastmod>2026-12-13</lastmod>`);
+    const related = (from: string) => relatedPosts(posts.find((post) => post.slug === from)!, posts).map((post) => post.slug);
+    for (const from of ["stop-child-using-iphone-after-bedtime", "roblox-screen-time-not-working-iphone", "first-iphone-for-kids-parental-controls-setup-ios-27"]) expect(related(from)).toContain(slug);
+    expect(related(slug).sort()).toEqual(["ios-27-screen-time-not-working", "roblox-screen-time-not-working-iphone", "stop-child-using-iphone-after-bedtime"]);
+    for (const [, target] of shortsPost.body.matchAll(/\]\(\/blog\/([^)]+)\)/g)) expect(posts.map((post) => post.slug)).toContain(target);
   });
   it("publishes the forgotten passcode article first with December 11 dates, exact headings, FAQ schema and requested related links", () => {
     const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost, robloxPost, forgotPost]);
