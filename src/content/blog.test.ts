@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import reinstallPost from "./posts/kids-delete-reinstall-apps-reset-screen-time-iphone";
 import shortsPost from "./posts/block-youtube-shorts-child-iphone";
 import forgotPost from "./posts/forgot-screen-time-passcode-child-iphone";
 import robloxPost from "./posts/roblox-screen-time-not-working-iphone";
@@ -41,6 +42,26 @@ describe("Guardian blog publication rules", () => {
     expect(related("parental-controls-iphone-without-family-sharing")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("nfc-app-blocker-parental-controls-iphone")).not.toContain("stop-child-using-iphone-after-bedtime");
     expect(related("stop-child-using-iphone-after-bedtime").sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "parental-controls-iphone-without-family-sharing"]);
+  });
+  it("publishes the delete and reinstall article first with December 17 dates, exact headings, FAQ schema and requested related links", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost, robloxPost, forgotPost, shortsPost, reinstallPost]);
+    const slug = "kids-delete-reinstall-apps-reset-screen-time-iphone";
+    expect(posts[0].slug).toBe(slug);
+    expect(blogTitle(posts[0])).toBe("Kids Deleting Apps to Reset Screen Time? How to Stop It");
+    expect(blogTitle(posts[0]).length).toBeLessThanOrEqual(55);
+    const schemas = blogSchemas(posts[0]);
+    expect(schemas.map(({ data }) => data["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas[1].data).toMatchObject({ datePublished: "2026-12-17", dateModified: "2026-12-17" });
+    expect((schemas[2].data.mainEntity as { acceptedAnswer: { text: string } }[]).map((item) => item.acceptedAnswer.text)).toEqual(reinstallPost.faq?.map(({ answer }) => answer));
+    expect(reinstallPost.faq).toHaveLength(8);
+    expect(tableOfContents(posts[0].body).map(({ title }) => title)).toEqual(["Why deleting an app can reset the limit", "Block deleting and installing apps", "The Home Screen gap", "When settings do not hold"]);
+    expect(posts[0].body).not.toMatch(/^(### |[-*] )/m);
+    expect(JSON.stringify(reinstallPost)).not.toContain("\u2014");
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain(`<loc>https://www.detachguardian.com/blog/${slug}</loc><lastmod>2026-12-17</lastmod>`);
+    const related = (from: string) => relatedPosts(posts.find((post) => post.slug === from)!, posts).map((post) => post.slug);
+    for (const from of ["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "forgot-screen-time-passcode-child-iphone"]) expect(related(from)).toContain(slug);
+    expect(related(slug).sort()).toEqual(["block-youtube-shorts-child-iphone", "forgot-screen-time-passcode-child-iphone", "how-kids-bypass-screen-time-iphone-ios-27"]);
+    for (const [, target] of reinstallPost.body.matchAll(/\]\(\/blog\/([^)]+)\)/g)) expect(posts.map((post) => post.slug)).toContain(target);
   });
   it("publishes the YouTube Shorts article first with December 13 dates, exact headings, FAQ schema and requested related links", () => {
     const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost, robloxPost, forgotPost, shortsPost]);
