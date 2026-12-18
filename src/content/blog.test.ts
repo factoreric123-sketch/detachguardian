@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogSchemas, blogTitle, publishedPosts, relatedPosts, tableOfContents, updateBlogSitemap, type BlogPostInput } from "./blog";
 import bypassPost from "./posts/how-kids-bypass-screen-time-iphone-ios-27";
+import chatgptPost from "./posts/block-chatgpt-ai-chatbots-child-iphone";
 import reinstallPost from "./posts/kids-delete-reinstall-apps-reset-screen-time-iphone";
 import shortsPost from "./posts/block-youtube-shorts-child-iphone";
 import forgotPost from "./posts/forgot-screen-time-passcode-child-iphone";
@@ -146,6 +147,27 @@ describe("Guardian blog publication rules", () => {
     expect(related("stop-child-using-iphone-after-bedtime")).not.toContain(slug);
     expect(related(slug).sort()).toEqual(["how-kids-bypass-screen-time-iphone-ios-27", "ios-27-screen-time-not-working", "stop-child-using-iphone-after-bedtime"]);
     const linked = [...firstIphonePost.body.matchAll(/\]\(\/blog\/([^)]+)\)/g)].map((match) => match[1]);
+    expect(linked).toHaveLength(3);
+    for (const target of linked) expect(posts.map((post) => post.slug)).toContain(target);
+  });
+  it("publishes the ChatGPT article first with December 18 dates, exact headings, FAQ schema and requested related links", () => {
+    const posts = publishedPosts([firstPost, secondPost, thirdPost, bypassPost, bedtimePost, firstIphonePost, robloxPost, forgotPost, shortsPost, reinstallPost, chatgptPost]);
+    const slug = "block-chatgpt-ai-chatbots-child-iphone";
+    expect(posts[0].slug).toBe(slug);
+    expect(blogTitle(posts[0])).toBe("Block ChatGPT & AI Chatbots on Your Child's iPhone");
+    const schemas = blogSchemas(posts[0]);
+    expect(schemas.map(({ data }) => data["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas[1].data).toMatchObject({ datePublished: "2026-12-18", dateModified: "2026-12-18" });
+    expect((schemas[2].data.mainEntity as { acceptedAnswer: { text: string } }[]).map((item) => item.acceptedAnswer.text)).toEqual(chatgptPost.faq?.map(({ answer }) => answer));
+    expect(chatgptPost.faq).toHaveLength(8);
+    expect(tableOfContents(posts[0].body).map(({ title }) => title)).toEqual(["What ChatGPT's parental controls do and do not cover", "Block the ChatGPT app and website on your child's iPhone", "Cover other AI chatbots and wrapper apps", "Check Apple's own ChatGPT switch", "When settings do not hold"]);
+    expect(posts[0].body).not.toMatch(/^(### |[-*] )/m);
+    expect(JSON.stringify(chatgptPost)).not.toContain("\u2014");
+    expect(updateBlogSitemap("<urlset></urlset>", posts)).toContain(`<loc>https://www.detachguardian.com/blog/${slug}</loc><lastmod>2026-12-18</lastmod>`);
+    const related = (from: string) => relatedPosts(posts.find((post) => post.slug === from)!, posts).map((post) => post.slug);
+    for (const from of ["parental-controls-iphone-without-family-sharing", "stop-child-using-iphone-after-bedtime", "block-youtube-shorts-child-iphone"]) expect(related(from)).toContain(slug);
+    expect(related(slug)).toEqual(["block-youtube-shorts-child-iphone", "stop-child-using-iphone-after-bedtime", "ios-27-screen-time-not-working"]);
+    const linked = [...chatgptPost.body.matchAll(/\]\(\/blog\/([^)]+)\)/g)].map((match) => match[1]);
     expect(linked).toHaveLength(3);
     for (const target of linked) expect(posts.map((post) => post.slug)).toContain(target);
   });
